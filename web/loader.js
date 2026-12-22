@@ -11,4 +11,4 @@ window.csFatal = (s) => {
 };
 document.fonts.load('12px "JetBrains Mono"').catch(() => {});
 document.fonts.load('600 12px "JetBrains Mono"').catch(() => {});
-boot().then(hide).catch((e) => window.csFatal(String((e && e.message) || e)));
+boot().then(() => { hide(); document.getElementById('fatal').hidden = true; }).catch((e) => window.csFatal(String((e && e.message) || e)));

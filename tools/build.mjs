@@ -57,30 +57,27 @@ fs.copyFileSync('web/licenses.txt', `${out}/licenses.txt`);
 fs.rmSync(tmp, { recursive: true });
 for (const f of fs.readdirSync(out)) console.log(f, (fs.statSync(`${out}/${f}`).size / 1e6).toFixed(2) + ' MB');
 
-// The same page in one file. Opened from a folder, a browser refuses to load modules next to the page,
-// so every piece travels as text and starts from a blob: URL.
+// The same page in one file. Opened from a folder, a browser refuses to load modules next to the page, and some
+// previews refuse blob: modules, so the code is written straight into the page. Only the engine travels as text.
 const read = (f) => fs.readFileSync(`${out}/${f}`, 'utf8');
-const piece = (id, s) => {
-  if (/<\/script|<!--/i.test(s)) throw new Error(`${id} cannot be embedded in a page`);
-  return `<script type="text/plain" id="lz-${id}">${s}</script>\n`;
+const script = (attrs, s) => {
+  if (/<\/script|<!--/i.test(s)) throw new Error('this script cannot be embedded in a page');
+  return `<script ${attrs}>${s}</script>\n`;
 };
-const start = `<script>
-(() => {
-  const text = (id) => document.getElementById('lz-' + id).textContent;
-  const url = (s, type) => URL.createObjectURL(new Blob([s], { type: type || 'text/javascript' }));
-  window.CS_WORKER = url(text('worker'));
-  const host = url(text('host')), app = url(text('app'));
-  import(url(text('loader').replace('./host.js', host).replace('./app.js', app)));
-  addEventListener('click', (e) => {
-    const a = e.target.closest && e.target.closest('a[href="./licenses.txt"]');
-    if (a) a.href = url(text('licenses'), 'text/plain;charset=utf-8');
-  }, true);
-})();
-</script>
+const setup = `
+const text = (id, type) => URL.createObjectURL(new Blob([document.getElementById(id).textContent], { type }));
+window.CS_WORKER = text('lz-worker', 'text/javascript');
+addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('a[href="./licenses.txt"]');
+  if (a) a.href = text('lz-licenses', 'text/plain;charset=utf-8');
+}, true);
 `;
-const pieces = [['worker', read('engine-worker.js')], ['host', read('host.js')], ['app', read('app.js')], ['loader', read('loader.js')], ['licenses', read('licenses.txt')]];
+const loader = read('loader.js').replace("import './host.js';\n", '').replace("import { boot } from './app.js';\n", 'const boot = window.csBoot;\n');
+if (/^import/m.test(loader)) throw new Error('loader.js has a new import');
+const body = script('type="text/plain" id="lz-worker"', read('engine-worker.js')) + script('type="text/plain" id="lz-licenses"', read('licenses.txt'))
+  + script('type="module"', setup) + script('type="module"', read('host.js')) + script('type="module"', `${read('app.js')}\nwindow.csBoot = boot;\n`) + script('type="module"', loader);
 const single = read('index.html')
   .replace('<link rel="stylesheet" href="./style.css">', () => `<style>${css}</style>`)
-  .replace('<script type="module" src="./loader.js"></script>', () => pieces.map(([id, s]) => piece(id, s)).join('') + start);
+  .replace('<script type="module" src="./loader.js"></script>', () => body);
 fs.writeFileSync('dist/Lazy-Sim.html', single);
 console.log('Lazy-Sim.html', (single.length / 1e6).toFixed(2) + ' MB');
