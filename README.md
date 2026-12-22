@@ -1,5 +1,9 @@
 # Lazy Sim
 
+### [Abrir Lazy Sim en el navegador](https://atselag.github.io/lazy-sim/)
+
+No hay que instalar nada ni crear una cuenta. Funciona en Chrome, Edge y Firefox. La primera vez descarga unos 18 MB.
+
 Simulador de circuitos que corre completo en el navegador: dibujas en una hoja, ngspice resuelve el circuito y ves corrientes, voltajes y formas de onda sobre el mismo dibujo. También corre programas en C de microcontroladores conectados al circuito.
 
 Está escrito en Rust y compilado a WebAssembly. La interfaz es HTML y CSS con [Leptos](https://github.com/leptos-rs/leptos) 0.8; la hoja se dibuja en un Canvas 2D con código propio. El motor es [ngspice](https://ngspice.sourceforge.io/), a través del paquete de npm `eecircuit-engine`. No necesita servidor propio: el resultado es una página web estática.
@@ -49,6 +53,8 @@ Salen dos cosas:
 ```bash
 python3 -m http.server 8000 -d dist/site
 ```
+
+Para actualizar la página pública, compila y corre `sh tools/pages.sh`: sube `dist/site/` a la rama `gh-pages`.
 
 `node tools/build.mjs --debug` compila más rápido y se salta `wasm-opt`. Las variables `CARGO`, `CARGO_TARGET_DIR` y `WASM_BINDGEN` cambian qué ejecutables y qué carpeta se usan.
 
