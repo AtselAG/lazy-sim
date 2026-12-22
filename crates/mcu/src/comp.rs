@@ -297,13 +297,30 @@ impl<'a> Comp<'a> {
         for m in [up.as_str(), "ARDUINO", crate::vm::core_macro(chip)] {
             pre.define(m, "1")
         }
+        for (id, m) in [
+            ("esp32s3", "CONFIG_IDF_TARGET_ESP32S3"),
+            ("esp32c3", "CONFIG_IDF_TARGET_ESP32C3"),
+            ("esp32", "CONFIG_IDF_TARGET_ESP32"),
+            ("stm32f411", "STM32F4"),
+            ("stm32f103", "STM32F1"),
+            ("atmega2560", "__AVR_ATmega2560__"),
+            ("atmega328p", "__AVR_ATmega328P__"),
+            ("attiny85", "__AVR_ATtiny85__"),
+        ] {
+            if id == chip.id {
+                pre.define(m, "1")
+            }
+        }
         if chip.core == "avr" {
             pre.define("F_CPU", &format!("{}UL", chip.mhz * 1e6))
         }
         pre.define("CS_TICK", if code.contains("app_main") { "10" } else { "1" });
         let mut src = String::from(include_str!("prelude/common.h"));
         src.push_str(match chip.core {
-            "stm32" => include_str!("prelude/stm32.h"),
+            "stm32" if chip.id == "stm32f411" => {
+                concat!(include_str!("prelude/stm32f4.h"), include_str!("prelude/stm32.h"))
+            }
+            "stm32" => concat!(include_str!("prelude/stm32f1.h"), include_str!("prelude/stm32.h")),
             "rp2040" => include_str!("prelude/pico.h"),
             "esp32" | "esp8266" => include_str!("prelude/esp.h"),
             "pic" => include_str!("prelude/pic.h"),
@@ -467,7 +484,15 @@ impl<'a> Comp<'a> {
                 .into(),
             )
         }
-        let ram = [("atmega328p", 2048), ("attiny85", 512), ("pic16f877a", 368)];
+        let ram = [
+            ("atmega328p", 2048),
+            ("atmega2560", 8192),
+            ("attiny85", 512),
+            ("pic16f877a", 368),
+            ("pic16f887", 368),
+            ("pic16f628a", 224),
+            ("pic18f4550", 2048),
+        ];
         if let Some((_, k)) = ram.iter().find(|r| r.0 == chip.id && r.1 < c.ram.0) {
             let l = c.ram.2;
             c.hint(
@@ -635,6 +660,10 @@ impl<'a> Comp<'a> {
             "xc",
             "htc",
             "pic16f877a",
+            "pic16f887",
+            "pic16f628a",
+            "pic18f4550",
+            "p18f4550",
             "main",
             "sdkconfig",
             "esp_log",
@@ -4142,7 +4171,7 @@ impl<'a> Comp<'a> {
                     let f = self.name()?;
                     if let (true, Ty::Ptr(x)) = (o == "->", &a.1) {
                         if let Ty::Obj(c @ objs::GPIO..=objs::FLASH) = **x {
-                            let Some(q) = crate::vm::field(c, &f) else {
+                            let Some(q) = crate::vm::field(self.chip, c, &f) else {
                                 return bad(
                                     l,
                                     format!(
@@ -4154,7 +4183,7 @@ impl<'a> Comp<'a> {
                             };
                             let p = match fold(&a.0).and_then(|v| {
                                 if let Val::P(v) = v {
-                                    crate::vm::mmio(v as i64, q)
+                                    crate::vm::mmio(self.chip, v as i64, q)
                                 } else {
                                     None
                                 }

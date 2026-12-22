@@ -1,6 +1,7 @@
 //! Microcontrollers as bare chips. Everything a chip needs (pinout, registers, ADC, PWM, limits, starter
 //! programs) is data in one [`Chip`]; the drawing, the netlist and the program runtime are shared.
 use super::*;
+mod more;
 pub struct Chip {
     pub id: &'static str,
     pub core: &'static str,
@@ -379,7 +380,7 @@ fn avr(c: &mut Chip) {
     }
 }
 pub fn defs() -> Vec<Def> {
-    vec![
+    let mut v = vec![
         build(
             Spec {
                 id: "atmega328p",
@@ -935,7 +936,9 @@ pub fn defs() -> Vec<Def> {
                 }
             },
         ),
-    ]
+    ];
+    v.extend(more::defs());
+    v
 }
 /// Pin positions of the published version, so circuits saved with it still open correctly.
 fn legacy_stm(d: &mut Def) {

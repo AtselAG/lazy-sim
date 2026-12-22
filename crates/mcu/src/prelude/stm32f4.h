@@ -1,0 +1,11 @@
+#define GPIOA ((GPIO_TypeDef *)0x40020000)
+#define GPIOB ((GPIO_TypeDef *)0x40020400)
+#define GPIOC ((GPIO_TypeDef *)0x40020800)
+#define RCC ((RCC_TypeDef *)0x40023800)
+#define FLASH ((FLASH_TypeDef *)0x40023C00)
+void __HAL_RCC_GPIOA_CLK_ENABLE() { RCC->AHB1ENR |= 1; }
+void __HAL_RCC_GPIOB_CLK_ENABLE() { RCC->AHB1ENR |= 2; }
+void __HAL_RCC_GPIOC_CLK_ENABLE() { RCC->AHB1ENR |= 4; }
+void __HAL_RCC_GPIOD_CLK_ENABLE() {}
+void __HAL_RCC_GPIOH_CLK_ENABLE() {}
+void __HAL_RCC_PWR_CLK_ENABLE() {}

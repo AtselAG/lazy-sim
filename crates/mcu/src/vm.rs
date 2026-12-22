@@ -101,6 +101,8 @@ struct Fast {
     seen: (f64, f64),
 }
 /// A pause longer than this ends a burst.
+/// Room for every pin number a chip may use.
+pub const PINS: usize = 96;
 const REST: f64 = 1e-3;
 /// Edges of one pin that ngspice still solves quickly.
 const EDGES: f64 = 2000.0;
@@ -123,9 +125,9 @@ pub struct Vm<'a> {
     line: u32,
     steps: u64,
     cost: f64,
-    mode: [u8; 64],
-    lvl: [bool; 64],
-    ok: [bool; 64],
+    mode: [u8; PINS],
+    lvl: [bool; PINS],
+    ok: [bool; PINS],
     out: Output,
     objs: Vec<Obj>,
     cur: String,
@@ -136,8 +138,10 @@ pub struct Vm<'a> {
     regs: Vec<u32>,
     hw: Hw,
     wake: f64,
-    own: [u8; 64],
-    od: [bool; 64],
+    own: [u8; PINS],
+    /// Clock of the chip, in MHz.
+    mhz: f64,
+    od: [bool; PINS],
     sched: Sched<'a>,
     seed: u64,
     echo: Vec<(u16, u16, f64, f64, bool)>,
@@ -148,7 +152,7 @@ pub struct Vm<'a> {
     sda: u16,
     scl: u16,
     wait: f64,
-    fast: [Fast; 64],
+    fast: [Fast; PINS],
     /// A library is moving the pins.
     lib: bool,
     /// Pins the program gave a mode to, and the line of the first digitalWrite to one it did not.
@@ -172,7 +176,8 @@ pub fn run(chip: &Chip, q: &Input) -> Output {
     if !q.power.is_empty() {
         return o;
     }
-    let mut ok = [false; 64];
+    let mhz = clock(chip, &q.code);
+    let mut ok = [false; PINS];
     for i in &chip.io {
         ok[i.0 as usize] = true
     }
@@ -193,9 +198,10 @@ pub fn run(chip: &Chip, q: &Input) -> Output {
         end,
         line: 0,
         steps: 0,
-        cost: (4.0 / chip.mhz).max(0.25) * 1e-6,
-        mode: [0; 64],
-        lvl: [false; 64],
+        mhz,
+        cost: (4.0 / mhz).max(0.25) * 1e-6,
+        mode: [0; PINS],
+        lvl: [false; PINS],
         ok,
         out: o,
         objs: vec![],
@@ -207,8 +213,8 @@ pub fn run(chip: &Chip, q: &Input) -> Output {
         regs: vec![],
         hw: Hw::default(),
         wake: end,
-        own: [0; 64],
-        od: [false; 64],
+        own: [0; PINS],
+        od: [false; PINS],
         sched: Sched::default(),
         seed: 12345,
         echo: q
@@ -229,7 +235,7 @@ pub fn run(chip: &Chip, q: &Input) -> Output {
         sda: chip.i2c.0,
         scl: chip.i2c.1,
         wait: 1.0,
-        fast: [Fast::default(); 64],
+        fast: [Fast::default(); PINS],
         lib: false,
         modes: 0,
         told: 0,
@@ -482,9 +488,24 @@ impl<'a> Vm<'a> {
         Some(e2)
     }
     // ---- pins ----
+    /// Pins of an AVR with an external interrupt, in the order attachInterrupt numbers them.
+    fn ext(&self) -> &'static [i64] {
+        if self.chip.id == "atmega2560" {
+            &[2, 3, 21, 20, 19, 18]
+        } else {
+            &[2, 3]
+        }
+    }
+    fn int_pin(&self, p: i64) -> i64 {
+        if self.chip.core == "avr" {
+            self.ext().get(p as usize).copied().unwrap_or(p)
+        } else {
+            p
+        }
+    }
     fn pin(&self, v: &Val) -> R<u16> {
         let p = int(v);
-        if (0..64).contains(&p) && self.ok[p as usize] {
+        if (0..PINS as i64).contains(&p) && self.ok[p as usize] {
             Ok(p as u16)
         } else {
             self.err(format!("{} {p}", t("Este chip no tiene el pin", "This chip has no pin")))
@@ -938,7 +959,7 @@ impl<'a> Vm<'a> {
             N::Reg(r) => return Ok(Lv::R(*r)),
             N::RegAt(p, f) => {
                 let a = int(&self.eval(p)?);
-                return match mmio(a, *f) {
+                return match mmio(self.chip, a, *f) {
                     Some(r) => Ok(Lv::R(r)),
                     None => self.err(t(
                         "Ese apuntador no apunta a un puerto GPIO",
@@ -1928,7 +1949,7 @@ impl<'a> Vm<'a> {
             }
             B::attachInterrupt => {
                 let p = n(0);
-                if self.chip.core == "avr" && p > 1 {
+                if self.chip.core == "avr" && p as usize >= self.ext().len() {
                     // the number of an interrupt, not of a pin
                     self.note(format!(
                         "attachInterrupt({p}, …) {} attachInterrupt(digitalPinToInterrupt({p}), …)",
@@ -1936,7 +1957,7 @@ impl<'a> Vm<'a> {
                     ));
                     return Ok(z);
                 }
-                let g = self.pin(&Val::I(if self.chip.core == "avr" { p + 2 } else { p }))?;
+                let g = self.pin(&Val::I(self.int_pin(p)))?;
                 let Val::P(q) = a[1] else {
                     return self.err(t(
                         "attachInterrupt necesita el nombre de una función",
@@ -1954,19 +1975,24 @@ impl<'a> Vm<'a> {
             }
             B::detachInterrupt => {
                 let p = n(0);
-                let g = if self.chip.core == "avr" && p < 2 { p + 2 } else { p } as u16;
+                let g = self.int_pin(p) as u16;
                 self.irq_off(g)
             }
             B::digitalPinToInterrupt => {
                 return Ok(Val::I(if self.chip.core == "avr" {
-                    match n(0) {
-                        2 => 0,
-                        3 => 1,
-                        _ => {
-                            return self.err(t(
-                                "En este chip solo los pines 2 y 3 tienen interrupción",
-                                "On this chip only pins 2 and 3 have interrupts",
-                            ))
+                    let e = self.ext();
+                    match e.iter().position(|p| *p == n(0)) {
+                        Some(k) => k as i64,
+                        None => {
+                            let l: Vec<String> = e.iter().map(|p| p.to_string()).collect();
+                            return self.err(format!(
+                                "{} {}",
+                                t(
+                                    "En este chip solo tienen interrupción los pines",
+                                    "On this chip only these pins have interrupts:"
+                                ),
+                                l.join(", ")
+                            ));
                         }
                     }
                 } else {
@@ -3123,4 +3149,20 @@ fn lead(s: &str) -> f64 {
         }
     }
     s[..e].parse().unwrap_or(0.0)
+}
+
+/// A PIC runs at the crystal its program declares in `_XTAL_FREQ`; the other chips, at their usual clock.
+fn clock(c: &Chip, code: &str) -> f64 {
+    let asked = || {
+        let l = code.lines().map(str::trim).find(|l| l.starts_with("#define") && l.contains("_XTAL_FREQ"))?;
+        let n: String = l
+            .split_once("_XTAL_FREQ")?
+            .1
+            .trim_start_matches([' ', '\t', '('])
+            .chars()
+            .take_while(|c| c.is_ascii_digit())
+            .collect();
+        n.parse::<f64>().ok().map(|f| f / 1e6).filter(|f| (0.03..=64.0).contains(f))
+    };
+    (c.core == "pic").then(asked).flatten().unwrap_or(c.mhz)
 }

@@ -9,6 +9,19 @@ const MEGA: &[&str] = &[
     "MCUCR", "MCUSR", "SREG", "SPCR", "SPSR", "SPDR", "TWBR", "TWSR", "TWAR", "TWDR", "TWCR", "ACSR",
     "WDTCSR", "SMCR", "PRR", "CLKPR",
 ];
+/// ATmega2560: the same blocks plus three more 16-bit timers.
+const M2560: &[&str] = &[
+    "ADMUX", "ADCSRA", "ADCSRB", "ADC", "DIDR0", "DIDR1", "TCCR0A", "TCCR0B", "OCR0A", "OCR0B", "TCNT0",
+    "TIMSK0", "TIFR0", "TCCR1A", "TCCR1B", "TCCR1C", "OCR1A", "OCR1B", "ICR1", "TCNT1", "TIMSK1", "TIFR1",
+    "TCCR2A", "TCCR2B", "OCR2A", "OCR2B", "TCNT2", "TIMSK2", "TIFR2", "GTCCR", "ASSR", "EICRA", "EIMSK",
+    "EIFR", "PCICR", "PCIFR", "PCMSK0", "PCMSK1", "PCMSK2", "UBRR0", "UCSR0A", "UCSR0B", "UCSR0C", "UDR0",
+    "MCUCR", "MCUSR", "SREG", "SPCR", "SPSR", "SPDR", "TWBR", "TWSR", "TWAR", "TWDR", "TWCR", "ACSR",
+    "WDTCSR", "SMCR", "PRR", "CLKPR", "OCR1C", "TCCR3A", "TCCR3B", "TCCR3C", "OCR3A", "OCR3B", "OCR3C",
+    "ICR3", "TCNT3", "TIMSK3", "TIFR3", "TCCR4A", "TCCR4B", "TCCR4C", "OCR4A", "OCR4B", "OCR4C", "ICR4",
+    "TCNT4", "TIMSK4", "TIFR4", "TCCR5A", "TCCR5B", "TCCR5C", "OCR5A", "OCR5B", "OCR5C", "ICR5", "TCNT5",
+    "TIMSK5", "TIFR5", "EICRB", "DIDR2", "PRR0", "PRR1", "XMCRA", "XMCRB", "UBRR1", "UCSR1A", "UCSR1B",
+    "UCSR1C", "UDR1",
+];
 const TINY: &[&str] = &[
     "ADMUX", "ADCSRA", "ADCSRB", "ADC", "DIDR0", "TCCR0A", "TCCR0B", "OCR0A", "OCR0B", "TCNT0", "TCCR1",
     "GTCCR", "OCR1A", "OCR1B", "OCR1C", "TCNT1", "TIMSK", "TIFR", "GIMSK", "GIFR", "PCMSK", "MCUCR", "MCUSR",
@@ -42,6 +55,69 @@ const PIC: &[&str] = &[
     "PIR2",
     "PIE2",
 ];
+/// PIC16F887: like the 877A, with each analog pin chosen in ANSEL and ANSELH.
+const P887: &[&str] = &[
+    "ADCON0",
+    "ADCON1",
+    "ADRES",
+    "ANSEL",
+    "ANSELH",
+    "CCPR1",
+    "CCP1CON",
+    "CCPR2",
+    "CCP2CON",
+    "PR2",
+    "T2CON",
+    "INTCON",
+    "OPTION_REG",
+    "PIE1",
+    "PIR1",
+    "T1CON",
+    "TMR0",
+    "TMR1",
+    "TMR2",
+    "RCSTA",
+    "TXSTA",
+    "SPBRG",
+    "TXREG",
+    "RCREG",
+    "CM1CON0",
+    "CM2CON0",
+    "OSCCON",
+    "OSCTUNE",
+    "WPUB",
+    "IOCB",
+    "PIR2",
+    "PIE2",
+];
+const P628: &[&str] = &[
+    "CCPR1",
+    "CCP1CON",
+    "PR2",
+    "T2CON",
+    "INTCON",
+    "OPTION_REG",
+    "PIE1",
+    "PIR1",
+    "T1CON",
+    "TMR0",
+    "TMR1",
+    "TMR2",
+    "RCSTA",
+    "TXSTA",
+    "SPBRG",
+    "TXREG",
+    "RCREG",
+    "CMCON",
+    "VRCON",
+    "PCON",
+];
+const P4550: &[&str] = &[
+    "ADCON0", "ADCON1", "ADCON2", "ADRES", "CCPR1", "CCP1CON", "CCPR2", "CCP2CON", "PR2", "T0CON", "T1CON",
+    "T2CON", "T3CON", "INTCON", "INTCON2", "INTCON3", "RCON", "PIE1", "PIR1", "IPR1", "PIE2", "PIR2", "IPR2",
+    "TMR0", "TMR1", "TMR2", "TMR3", "RCSTA", "TXSTA", "BAUDCON", "SPBRG", "TXREG", "RCREG", "CMCON",
+    "CVRCON", "OSCCON", "UCON", "UCFG",
+];
 /// STM32F103 blocks: address of the first one, how many, fields in order. A register is 100 + block * 16 + field.
 const STM: &[(objs::Class, i64, i64, &[&str])] = &[
     (objs::GPIO, 0x4001_0800, 3, &["CRL", "CRH", "IDR", "ODR", "BSRR", "BRR", "LCKR"]),
@@ -53,8 +129,35 @@ const STM: &[(objs::Class, i64, i64, &[&str])] = &[
     ),
     (objs::FLASH, 0x4002_2000, 1, &["ACR", "KEYR", "OPTKEYR", "SR", "CR", "AR"]),
 ];
+/// The same for an STM32F411, whose ports have other registers and hang from another bus.
+const STM4: &[(objs::Class, i64, i64, &[&str])] = &[
+    (
+        objs::GPIO,
+        0x4002_0000,
+        3,
+        &["MODER", "OTYPER", "OSPEEDR", "PUPDR", "IDR", "ODR", "BSRR", "LCKR", "AFRL", "AFRH"],
+    ),
+    (
+        objs::RCC,
+        0x4002_3800,
+        1,
+        &[
+            "CR", "PLLCFGR", "CFGR", "CIR", "AHB1RSTR", "AHB2RSTR", "APB1RSTR", "APB2RSTR", "AHB1ENR",
+            "AHB2ENR", "APB1ENR", "APB2ENR", "BDCR", "CSR",
+        ],
+    ),
+    (objs::FLASH, 0x4002_3C00, 1, &["ACR", "KEYR", "OPTKEYR", "SR", "CR", "OPTCR"]),
+];
+fn blocks(c: &Chip) -> &'static [(objs::Class, i64, i64, &'static [&'static str])] {
+    if f4(c) {
+        STM4
+    } else {
+        STM
+    }
+}
 const RCC: usize = 3 * 16;
 const APB2ENR: usize = RCC + 6;
+const AHB1ENR: usize = RCC + 8;
 const PIC_BITS: &[(&str, &str, u8, u8)] = &[
     ("ADCON0", "GO", 2, 1),
     ("ADCON0", "GO_nDONE", 2, 1),
@@ -132,18 +235,117 @@ const PIC_BITS: &[(&str, &str, u8, u8)] = &[
     ("RCSTA", "FERR", 2, 1),
     ("RCSTA", "OERR", 1, 1),
 ];
+/// Bits that sit elsewhere in the PIC16F887.
+const P887_BITS: &[(&str, &str, u8, u8)] = &[
+    ("ADCON0", "GO", 1, 1),
+    ("ADCON0", "GO_nDONE", 1, 1),
+    ("ADCON0", "GO_DONE", 1, 1),
+    ("ADCON0", "nDONE", 1, 1),
+    ("ADCON0", "ADON", 0, 1),
+    ("ADCON0", "CHS", 2, 4),
+    ("ADCON0", "CHS0", 2, 1),
+    ("ADCON0", "CHS1", 3, 1),
+    ("ADCON0", "CHS2", 4, 1),
+    ("ADCON0", "CHS3", 5, 1),
+    ("ADCON0", "ADCS", 6, 2),
+    ("ADCON1", "ADFM", 7, 1),
+    ("ANSEL", "ANS0", 0, 1),
+    ("ANSEL", "ANS1", 1, 1),
+    ("ANSEL", "ANS2", 2, 1),
+    ("ANSEL", "ANS3", 3, 1),
+    ("ANSEL", "ANS4", 4, 1),
+    ("ANSEL", "ANS5", 5, 1),
+    ("ANSEL", "ANS6", 6, 1),
+    ("ANSEL", "ANS7", 7, 1),
+    ("ANSELH", "ANS8", 0, 1),
+    ("ANSELH", "ANS9", 1, 1),
+    ("ANSELH", "ANS10", 2, 1),
+    ("ANSELH", "ANS11", 3, 1),
+    ("ANSELH", "ANS12", 4, 1),
+    ("ANSELH", "ANS13", 5, 1),
+];
+/// And in the PIC18F4550.
+const P4550_BITS: &[(&str, &str, u8, u8)] = &[
+    ("ADCON0", "GO", 1, 1),
+    ("ADCON0", "GO_nDONE", 1, 1),
+    ("ADCON0", "GO_DONE", 1, 1),
+    ("ADCON0", "GODONE", 1, 1),
+    ("ADCON0", "ADON", 0, 1),
+    ("ADCON0", "CHS", 2, 4),
+    ("ADCON0", "CHS0", 2, 1),
+    ("ADCON0", "CHS1", 3, 1),
+    ("ADCON0", "CHS2", 4, 1),
+    ("ADCON0", "CHS3", 5, 1),
+    ("ADCON1", "PCFG", 0, 4),
+    ("ADCON1", "VCFG", 4, 2),
+    ("ADCON2", "ADFM", 7, 1),
+    ("ADCON2", "ACQT", 3, 3),
+    ("ADCON2", "ADCS", 0, 3),
+    ("T0CON", "TMR0ON", 7, 1),
+    ("T0CON", "T08BIT", 6, 1),
+    ("T0CON", "T0CS", 5, 1),
+    ("T0CON", "T0SE", 4, 1),
+    ("T0CON", "PSA", 3, 1),
+    ("T0CON", "T0PS", 0, 3),
+    ("T0CON", "T0PS0", 0, 1),
+    ("T0CON", "T0PS1", 1, 1),
+    ("T0CON", "T0PS2", 2, 1),
+    ("INTCON", "GIEH", 7, 1),
+    ("INTCON", "GIEL", 6, 1),
+    ("INTCON", "INT0IE", 4, 1),
+    ("INTCON", "INT0IF", 1, 1),
+    ("INTCON", "INT0E", 4, 1),
+    ("INTCON", "INT0F", 1, 1),
+    ("INTCON2", "RBPU", 7, 1),
+    ("INTCON2", "nRBPU", 7, 1),
+    ("INTCON2", "INTEDG0", 6, 1),
+    ("RCON", "IPEN", 7, 1),
+    ("T1CON", "RD16", 7, 1),
+];
+/// Bits of a chip's registers: its own first, then the ones every PIC shares.
+fn pic_bit(
+    c: &Chip,
+    ok: impl Fn(&(&str, &str, u8, u8)) -> bool,
+) -> Option<&'static (&'static str, &'static str, u8, u8)> {
+    let own: &[_] = match c.id {
+        "pic16f887" => P887_BITS,
+        "pic18f4550" => P4550_BITS,
+        _ => &[],
+    };
+    let moved = |r: &str| own.iter().any(|b| b.0 == r) && r.starts_with("ADCON");
+    own.iter()
+        .find(|b| ok(b))
+        .or_else(|| PIC_BITS.iter().find(|b| ok(b) && !moved(b.0) && mem_regs(c).contains(&b.0)))
+}
 /// Bit numbers a program may use, as name=bit.
 const AVR_BITS: &str = "ADEN=7 ADSC=6 ADATE=5 ADIF=4 ADIE=3 ADPS2=2 ADPS1=1 ADPS0=0 ADTS2=2 ADTS1=1 ADTS0=0 ADLAR=5 MUX3=3 MUX2=2 MUX1=1 MUX0=0 COM0A1=7 COM0A0=6 COM0B1=5 COM0B0=4 WGM00=0 WGM01=1 WGM02=3 CS00=0 CS01=1 CS02=2 SREG_I=7 ISC00=0 ISC01=1 PCIF=5";
 const MEGA_BITS: &str = "REFS1=7 REFS0=6 COM1A1=7 COM1A0=6 COM1B1=5 COM1B0=4 WGM10=0 WGM11=1 WGM12=3 WGM13=4 ICNC1=7 ICES1=6 CS10=0 CS11=1 CS12=2 COM2A1=7 COM2A0=6 COM2B1=5 COM2B0=4 WGM20=0 WGM21=1 WGM22=3 CS20=0 CS21=1 CS22=2 TOIE0=0 OCIE0A=1 OCIE0B=2 TOIE1=0 OCIE1A=1 OCIE1B=2 ICIE1=5 TOIE2=0 OCIE2A=1 OCIE2B=2 TOV0=0 OCF0A=1 OCF0B=2 TOV1=0 OCF1A=1 OCF1B=2 ICF1=5 TOV2=0 OCF2A=1 OCF2B=2 INT0=0 INT1=1 INTF0=0 INTF1=1 ISC10=2 ISC11=3 PCIE0=0 PCIE1=1 PCIE2=2 PCIF0=0 PCIF1=1 PCIF2=2 PCINT0=0 PCINT1=1 PCINT2=2 PCINT3=3 PCINT4=4 PCINT5=5 PCINT6=6 PCINT7=7 PCINT8=0 PCINT9=1 PCINT10=2 PCINT11=3 PCINT12=4 PCINT13=5 PCINT14=6 PCINT16=0 PCINT17=1 PCINT18=2 PCINT19=3 PCINT20=4 PCINT21=5 PCINT22=6 PCINT23=7 RXCIE0=7 TXCIE0=6 UDRIE0=5 RXEN0=4 TXEN0=3 UCSZ02=2 RXC0=7 TXC0=6 UDRE0=5 FE0=4 DOR0=3 UPE0=2 U2X0=1 UPM01=5 UPM00=4 USBS0=3 UCSZ01=2 UCSZ00=1";
 const TINY_BITS: &str = "REFS1=7 REFS0=6 REFS2=4 CTC1=7 PWM1A=6 COM1A1=5 COM1A0=4 CS13=3 CS12=2 CS11=1 CS10=0 TSM=7 PWM1B=6 COM1B1=5 COM1B0=4 FOC1B=3 FOC1A=2 PSR1=1 PSR0=0 OCIE1A=6 OCIE1B=5 OCIE0A=4 OCIE0B=3 TOIE1=2 TOIE0=1 OCF1A=6 OCF1B=5 OCF0A=4 OCF0B=3 TOV1=2 TOV0=1 INT0=6 PCIE=5 INTF0=6 PCINT0=0 PCINT1=1 PCINT2=2 PCINT3=3 PCINT4=4 PCINT5=5";
+/// What the ATmega2560 adds. Its timers 3, 4 and 5 copy timer 1, so those names are made from it.
+const M2560_BITS: &str = "INT2=2 INT3=3 INT4=4 INT5=5 INT6=6 INT7=7 INTF2=2 INTF3=3 INTF4=4 INTF5=5 INTF6=6 INTF7=7 ISC20=4 ISC21=5 ISC30=6 ISC31=7 ISC40=0 ISC41=1 ISC50=2 ISC51=3 ISC60=4 ISC61=5 ISC70=6 ISC71=7 MUX4=4 MUX5=3 COM1C1=3 COM1C0=2 OCIE1C=3 OCF1C=3 RXCIE1=7 TXCIE1=6 UDRIE1=5 RXEN1=4 TXEN1=3 RXC1=7 TXC1=6 UDRE1=5";
+pub(super) fn big(c: &Chip) -> bool {
+    c.id == "atmega2560"
+}
+pub(super) fn f4(c: &Chip) -> bool {
+    c.id == "stm32f411"
+}
+pub(super) fn p18(c: &Chip) -> bool {
+    c.id.starts_with("pic18")
+}
 pub(super) fn tiny(c: &Chip) -> bool {
     c.id == "attiny85"
 }
 pub(super) fn mem_regs(c: &Chip) -> &'static [&'static str] {
     match c.core {
         "avr" if tiny(c) => TINY,
+        "avr" if big(c) => M2560,
         "avr" => MEGA,
-        "pic" => PIC,
+        "pic" => match c.id {
+            "pic16f887" => P887,
+            "pic16f628a" => P628,
+            "pic18f4550" => P4550,
+            _ => PIC,
+        },
         _ => &[],
     }
 }
@@ -158,6 +360,14 @@ fn wide(c: &Chip, n: &str) -> bool {
     match n {
         "ADC" | "ADRES" | "TMR1" | "CCPR1" | "CCPR2" | "UBRR0" | "ICR1" => true,
         "OCR1A" | "OCR1B" | "TCNT1" => !tiny(c),
+        "OCR1C" => big(c),
+        "TMR0" => p18(c),
+        "TMR3" | "UBRR1" => true,
+        _ if big(c) => {
+            matches!(n.as_bytes().last(), Some(b'3'..=b'5'))
+                && (n.starts_with("ICR") || n.starts_with("TCNT"))
+                || n.starts_with("OCR") && matches!(n.as_bytes()[3], b'3'..=b'5')
+        }
         _ => false,
     }
 }
@@ -182,6 +392,59 @@ pub fn reg_consts(c: &Chip) -> Vec<(String, i64)> {
         "avr" => {
             let mut v = list(AVR_BITS);
             v.extend(list(if tiny(c) { TINY_BITS } else { MEGA_BITS }));
+            if big(c) {
+                v.extend(list(M2560_BITS));
+                for n in 3..6 {
+                    let same = |x: &(String, i64)| {
+                        let k = [
+                            "COM1", "WGM1", "CS1", "TOIE1", "OCIE1", "ICIE1", "TOV1", "OCF1", "ICF1",
+                            "ICNC1", "ICES1",
+                        ]
+                        .iter()
+                        .find(|k| x.0.starts_with(**k))?;
+                        Some((format!("{}{n}{}", &k[..k.len() - 1], &x.0[k.len()..]), x.1))
+                    };
+                    let more: Vec<_> = v.iter().filter_map(same).collect();
+                    v.extend(more)
+                }
+            }
+            v
+        }
+        "stm32" if f4(c) => {
+            let mut v = vec![];
+            for (i, p) in ["A", "B", "C", "D", "E", "H"].iter().zip([0, 1, 2, 3, 4, 7]).map(|(p, i)| (i, p)) {
+                v.push((format!("RCC_AHB1ENR_GPIO{p}EN"), 1i64 << i))
+            }
+            for i in 0..16 {
+                let two = 2 * i;
+                for (k, x) in [
+                    (format!("MODER_MODER{i}"), 3i64 << two),
+                    (format!("MODER_MODER{i}_0"), 1 << two),
+                    (format!("MODER_MODER{i}_1"), 2 << two),
+                    (format!("MODER_MODE{i}"), 3 << two),
+                    (format!("MODER_MODE{i}_0"), 1 << two),
+                    (format!("MODER_MODE{i}_1"), 2 << two),
+                    (format!("MODER_MODE{i}_Pos"), two),
+                    (format!("PUPDR_PUPDR{i}"), 3 << two),
+                    (format!("PUPDR_PUPDR{i}_0"), 1 << two),
+                    (format!("PUPDR_PUPDR{i}_1"), 2 << two),
+                    (format!("PUPDR_PUPD{i}"), 3 << two),
+                    (format!("PUPDR_PUPD{i}_0"), 1 << two),
+                    (format!("PUPDR_PUPD{i}_1"), 2 << two),
+                    (format!("OTYPER_OT{i}"), 1 << i),
+                    (format!("OTYPER_OT_{i}"), 1 << i),
+                    (format!("ODR_OD{i}"), 1 << i),
+                    (format!("ODR_ODR_{i}"), 1 << i),
+                    (format!("IDR_ID{i}"), 1 << i),
+                    (format!("IDR_IDR_{i}"), 1 << i),
+                    (format!("BSRR_BS{i}"), 1 << i),
+                    (format!("BSRR_BS_{i}"), 1 << i),
+                    (format!("BSRR_BR{i}"), 1 << (16 + i)),
+                    (format!("BSRR_BR_{i}"), 1 << (16 + i)),
+                ] {
+                    v.push((format!("GPIO_{k}"), x))
+                }
+            }
             v
         }
         "stm32" => {
@@ -273,7 +536,7 @@ pub fn register(c: &Chip, n: &str) -> Option<(Reg, u8)> {
         if bits {
             return idx(base).map(|i| ((i, 0, 8), 2));
         }
-        if let Some(b) = PIC_BITS.iter().find(|b| b.1 == n) {
+        if let Some(b) = pic_bit(c, |b| b.1 == n) {
             return Some(((idx(b.0)?, b.2, b.3), 0));
         }
     }
@@ -298,7 +561,7 @@ pub fn bit_field(c: &Chip, r: Reg, f: &str) -> Option<Reg> {
         return None;
     }
     let n = mem_regs(c)[r.0 as usize - 100];
-    PIC_BITS.iter().find(|b| b.0 == n && b.1 == f).map(|b| (r.0, b.2, b.3))
+    pic_bit(c, |b| b.0 == n && b.1 == f).map(|b| (r.0, b.2, b.3))
 }
 /// Whether something happens beyond storing the value.
 pub fn modeled(c: &Chip, r: u16) -> bool {
@@ -326,16 +589,32 @@ pub fn modeled(c: &Chip, r: u16) -> bool {
             | "CVRCON"
             | "PIR2"
             | "PIE2"
+            | "OSCCON"
+            | "OSCTUNE"
+            | "WPUB"
+            | "IOCB"
+            | "CM1CON0"
+            | "CM2CON0"
+            | "T3CON"
+            | "INTCON3"
+            | "BAUDCON"
+            | "UCON"
+            | "UCFG"
+            | "UCSR1A"
+            | "UCSR1B"
+            | "UCSR1C"
+            | "UBRR1"
+            | "UDR1"
     )
 }
 /// Field of an STM32 peripheral, for `GPIOA->ODR`.
-pub fn field(c: objs::Class, n: &str) -> Option<u8> {
-    STM.iter().find(|b| b.0 == c)?.3.iter().position(|f| *f == n).map(|i| i as u8)
+pub fn field(chip: &Chip, c: objs::Class, n: &str) -> Option<u8> {
+    blocks(chip).iter().find(|b| b.0 == c)?.3.iter().position(|f| *f == n).map(|i| i as u8)
 }
 /// Register behind a pointer to a peripheral and one of its fields.
-pub fn mmio(addr: i64, f: u8) -> Option<Reg> {
+pub fn mmio(c: &Chip, addr: i64, f: u8) -> Option<Reg> {
     let mut k = 0;
-    for (_, base, n, _) in STM {
+    for (_, base, n, _) in blocks(c) {
         let d = addr - base;
         if d >= 0 && d < n * 0x400 && d % 0x400 == 0 {
             return Some((100 + (k + d as u16 / 0x400) * 16 + f as u16, 0, 32));
@@ -353,8 +632,26 @@ impl<'a> Vm<'a> {
     pub(super) fn reg(&self, n: &str) -> u32 {
         self.regs.get(self.at(n)).copied().unwrap_or(0)
     }
+    /// Register with the pull-up switch (bit 7) and the edge of INT (bit 6) of a PIC.
+    pub(super) fn popt(&self) -> u32 {
+        self.reg(if p18(self.chip) { "INTCON2" } else { "OPTION_REG" })
+    }
     fn pulls_b(&self) -> bool {
-        self.reg("OPTION_REG") & 0x80 == 0
+        self.popt() & 0x80 == 0
+    }
+    /// What makes a pin analog on the PICs where that also blocks reading it as a digital input.
+    fn blind(&self, g: u16) -> Option<&'static str> {
+        let k = || self.chip.adc_map.iter().find(|a| *a.1 == g).map(|a| *a.0 as u32);
+        let (on, how) = match self.chip.id {
+            "pic16f887" => (
+                k().map_or(false, |k| (self.reg("ANSELH") << 8 | self.reg("ANSEL")) >> k & 1 == 1),
+                "ANSEL = 0; ANSELH = 0;",
+            ),
+            "pic18f4550" => (k().map_or(false, |k| k + (self.reg("ADCON1") & 15) < 15), "ADCON1 = 0x0F;"),
+            "pic16f628a" => (g < 4 && self.reg("CMCON") & 7 != 7, "CMCON = 0x07;"),
+            _ => (false, ""),
+        };
+        on.then_some(how)
     }
     pub(super) fn rget(&mut self, r: Reg) -> R<i64> {
         if self.chip.core == "stm32" {
@@ -374,7 +671,23 @@ impl<'a> Vm<'a> {
                 let on = match r.0 % 4 {
                     0 => (self.mode[g as usize] == 1) != (self.chip.core == "pic"),
                     1 => self.lvl[g as usize],
-                    _ => self.rd(g),
+                    _ => match self.blind(g) {
+                        Some(how) => {
+                            // reading a whole port to look at other pins is not a mistake
+                            if r.2 == 1 {
+                                let n = self.chip.name_of(g);
+                                self.note(format!(
+                                    "{n} {} {how}",
+                                    t(
+                                        "arranca como analógico, así que se lee siempre 0. Hazlo digital con",
+                                        "starts as an analog pin, so it always reads 0. Make it digital with"
+                                    )
+                                ))
+                            }
+                            false
+                        }
+                        None => self.rd(g),
+                    },
                 };
                 if on {
                     v |= 1 << i
@@ -414,7 +727,8 @@ impl<'a> Vm<'a> {
                 let on = (x >> (i - r.1)) & 1 == 1;
                 match r.0 % 4 {
                     0 => {
-                        let out = on != pic;
+                        // a whole port written at once may hold pins that can only be inputs
+                        let out = on != pic && !self.chip.in_only.contains(&g);
                         if out && self.mode[g as usize] != 1 {
                             self.set_mode(g, 1)?
                         } else if !out && (self.mode[g as usize] == 1 || !self.out.pins.contains_key(&g)) {
@@ -463,14 +777,20 @@ impl<'a> Vm<'a> {
             Role::UartA => self.regs[i] = old & !2 & !(v & 0x40) | v & 2,
             Role::Adc => self.adc_ctl(old, v)?,
             Role::PicAdc => {
-                if v & 5 == 5 {
-                    let g = self.chip.adc_map.get(&((v >> 3 & 7) as i64)).copied();
+                let old = self.chip.id == "pic16f877a";
+                let (go, ch) = if old { (4, v >> 3 & 7) } else { (2, v >> 2 & 15) };
+                if v & (go | 1) == go | 1 {
+                    let g = self.chip.adc_map.get(&(ch as i64)).copied();
                     self.advance(20e-6)?;
                     let w = g.map_or(0, |g| self.adc(g, 10)) as u32;
                     let (h, f) = (self.at("ADRES"), self.at("PIR1"));
-                    self.regs[h] = if self.reg("ADCON1") & 0x80 != 0 { w } else { w << 6 };
+                    self.regs[h] = if self.reg(if p18(self.chip) { "ADCON2" } else { "ADCON1" }) & 0x80 != 0 {
+                        w
+                    } else {
+                        w << 6
+                    };
                     self.regs[f] |= 0x40;
-                    self.regs[i] &= !4
+                    self.regs[i] &= !go
                 }
             }
             Role::Option => {
@@ -499,8 +819,11 @@ impl<'a> Vm<'a> {
     /// PWM of the PIC's two CCP modules, clocked by timer 2.
     fn ccp(&mut self) -> R<()> {
         let (t2, per) = (self.reg("T2CON"), self.reg("PR2") as f64 + 1.0);
-        let f = self.chip.mhz * 1e6 / (4.0 * per * [1.0, 4.0, 16.0, 16.0][(t2 & 3) as usize]);
-        for (con, l, g) in [("CCP1CON", "CCPR1", 18u16), ("CCP2CON", "CCPR2", 17)] {
+        let f = self.mhz * 1e6 / (4.0 * per * [1.0, 4.0, 16.0, 16.0][(t2 & 3) as usize]);
+        for (con, l, g) in [
+            ("CCP1CON", "CCPR1", if self.chip.id == "pic16f628a" { 11u16 } else { 18 }),
+            ("CCP2CON", "CCPR2", 17),
+        ] {
             let c = self.reg(con);
             if c & 15 != 0 && c & 12 != 12 {
                 self.note(format!(
@@ -521,15 +844,25 @@ impl<'a> Vm<'a> {
     // ---- STM32 ----
     pub(super) fn stm_clock(&mut self, g: u16) {
         if self.chip.core == "stm32" {
-            self.regs[APB2ENR] |= 4 << (g / 16)
+            if f4(self.chip) {
+                self.regs[AHB1ENR] |= 1 << (g / 16)
+            } else {
+                self.regs[APB2ENR] |= 4 << (g / 16)
+            }
         }
     }
     fn clocked(&mut self, b: usize) -> bool {
-        let on = self.regs[APB2ENR] >> (2 + b) & 1 == 1;
+        let new = f4(self.chip);
+        let on = if new { self.regs[AHB1ENR] >> b } else { self.regs[APB2ENR] >> (2 + b) } & 1 == 1;
         if !on {
             let p = [b'A', b'B', b'C'][b] as char;
+            let fix = if new {
+                format!("RCC->AHB1ENR |= RCC_AHB1ENR_GPIO{p}EN;")
+            } else {
+                format!("RCC->APB2ENR |= RCC_APB2ENR_IOP{p}EN;")
+            };
             self.note(format!(
-                "GPIO{p} {} RCC->APB2ENR |= RCC_APB2ENR_IOP{p}EN;",
+                "GPIO{p} {} {fix}",
                 t(
                     "no tiene reloj, así que sus registros no responden. Enciéndelo con",
                     "has no clock, so its registers do not respond. Turn it on with"
@@ -541,10 +874,17 @@ impl<'a> Vm<'a> {
     fn stm_get(&mut self, i: usize) -> i64 {
         let (b, f) = (i / 16, i % 16);
         let mut v = self.regs[i];
+        let new = f4(self.chip);
         if b < 3 {
             if !self.clocked(b) {
                 return 0;
             }
+            // from here on the numbers are those of the F103: 2 IDR, 3 ODR, 4 BSRR, 5 BRR
+            let f = match f {
+                4..=6 if new => f - 2,
+                _ if new => return v as i64,
+                _ => f,
+            };
             if f == 2 {
                 v = 0
             }
@@ -562,7 +902,7 @@ impl<'a> Vm<'a> {
             }
         } else if i == RCC {
             v |= (v & 0x0101_0001) << 1
-        } else if i == RCC + 1 {
+        } else if i == RCC + 1 + new as usize {
             v = v & !12 | (v & 3) << 2
         }
         v as i64
@@ -577,6 +917,16 @@ impl<'a> Vm<'a> {
             return Ok(());
         }
         let pin = |k: usize| (b * 16 + k) as u16;
+        let new = f4(self.chip);
+        let f = match f {
+            4..=6 if new => f - 2,
+            0 | 1 | 3 if new => return self.f4_mode(b, i, x),
+            _ if new => {
+                self.regs[i] = x;
+                return Ok(());
+            }
+            _ => f,
+        };
         match f {
             0 | 1 => {
                 let old = std::mem::replace(&mut self.regs[i], x);
@@ -603,27 +953,50 @@ impl<'a> Vm<'a> {
             }
             2 => {}
             _ => {
-                let odr = b * 16 + 3;
+                let odr = b * 16 + if new { 5 } else { 3 };
                 let cur = self.stm_get(odr) as u32;
-                let new = match f {
+                let next = match f {
                     3 => x & 0xffff,
                     4 => cur & !(x >> 16) | x & 0xffff,
                     5 => cur & !(x & 0xffff),
                     _ => cur,
                 };
-                self.regs[odr] = new;
+                self.regs[odr] = next;
                 for k in 0..16 {
                     let g = pin(k);
                     let q = g as usize;
-                    let on = new >> k & 1 == 1;
+                    let on = next >> k & 1 == 1;
                     if !self.ok[q] || self.lvl[q] == on {
                         continue;
                     }
                     self.wr(g, on)?;
-                    if self.mode[q] != 1 && self.regs[b * 16 + k / 8] >> (4 * (k % 8)) & 15 == 8 {
+                    if !new && self.mode[q] != 1 && self.regs[b * 16 + k / 8] >> (4 * (k % 8)) & 15 == 8 {
                         self.set_mode(g, if on { 2 } else { 0 })?
                     }
                 }
+            }
+        }
+        Ok(())
+    }
+    /// MODER, OTYPER or PUPDR of an STM32F411: only the pins whose bits changed are touched.
+    fn f4_mode(&mut self, b: usize, i: usize, x: u32) -> R<()> {
+        let old = std::mem::replace(&mut self.regs[i], x);
+        let (m, ty, pu) = (self.regs[b * 16], self.regs[b * 16 + 1], self.regs[b * 16 + 3]);
+        for k in 0..16 {
+            let g = (b * 16 + k) as u16;
+            let q = g as usize;
+            let bits = if i % 16 == 1 { 1 << k } else { 3 << (2 * k) };
+            if !self.ok[q] || (old ^ x) & bits == 0 {
+                continue;
+            }
+            self.od[q] = ty >> k & 1 == 1;
+            match m >> (2 * k) & 3 {
+                1 | 2 => {
+                    self.set_mode(g, 1)?;
+                    let v = self.lvl[q];
+                    self.drive(g, v)?
+                }
+                _ => self.set_mode(g, if pu >> (2 * k) & 3 == 1 { 2 } else { 0 })?,
             }
         }
         Ok(())

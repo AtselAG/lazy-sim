@@ -660,11 +660,12 @@ pub fn tabs() -> Vec<Tab> {
         Tab {
             id: "micros",
             name: ("Micros", "Micros"),
-            groups: vec![g(
-                "Microcontroladores",
-                "Microcontrollers",
-                &["atmega328p", "attiny85", "pic16f877a", "esp32", "esp8266", "stm32f103", "rp2040"],
-            )],
+            groups: vec![
+                g("AVR", "AVR", &["atmega328p", "atmega2560", "attiny85"]),
+                g("PIC", "PIC", &["pic16f877a", "pic16f887", "pic16f628a", "pic18f4550"]),
+                g("ESP", "ESP", &["esp32", "esp32s3", "esp32c3", "esp8266"]),
+                g("ARM", "ARM", &["stm32f103", "stm32f411", "rp2040"]),
+            ],
         },
         Tab {
             id: "sensors",

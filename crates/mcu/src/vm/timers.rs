@@ -3,6 +3,12 @@
 //! `wake` is the next moment that needs attention, so a program without interrupts pays one comparison.
 use super::*;
 pub(super) const NEVER: f64 = f64::INFINITY;
+/// Most compare channels a timer has.
+const CH: usize = 3;
+/// Where the flag of a channel sits in `Tim::bits`.
+const FLAG: [usize; CH] = [1, 2, 4];
+/// No pin.
+const NP: u16 = u16::MAX;
 /// Bits of a register: (register index, mask).
 type Bit = (usize, u32);
 /// What touching a register sets off.
@@ -65,12 +71,16 @@ struct Tim {
     post: u64,
     ev: Vec<Ev>,
     cnt: usize,
-    r: [usize; 4],
+    /// Two control registers and the compare values of channels A, B and C.
+    r: [usize; 5],
+    icr: usize,
+    wide: bool,
     flag: usize,
-    bits: [u32; 4],
-    pins: [u16; 2],
-    lv: [bool; 2],
-    tone: [Option<u64>; 2],
+    /// Flags: overflow, compare A, compare B, capture, compare C.
+    bits: [u32; 5],
+    pins: [u16; CH],
+    lv: [bool; CH],
+    tone: [Option<u64>; CH],
 }
 impl Tim {
     fn ticks(&self, t: f64) -> u64 {
@@ -208,6 +218,49 @@ const MEGA: &[Row] = &[
     ("USART_TX", "UCSR0B", 6, "UCSR0A", 6),
     ("ADC", "ADCSRA", 3, "ADCSRA", 4),
 ];
+const M2560: &[Row] = &[
+    ("INT0", "EIMSK", 0, "EIFR", 0),
+    ("INT1", "EIMSK", 1, "EIFR", 1),
+    ("INT2", "EIMSK", 2, "EIFR", 2),
+    ("INT3", "EIMSK", 3, "EIFR", 3),
+    ("INT4", "EIMSK", 4, "EIFR", 4),
+    ("INT5", "EIMSK", 5, "EIFR", 5),
+    ("INT6", "EIMSK", 6, "EIFR", 6),
+    ("INT7", "EIMSK", 7, "EIFR", 7),
+    ("PCINT0", "PCICR", 0, "PCIFR", 0),
+    ("PCINT1", "PCICR", 1, "PCIFR", 1),
+    ("PCINT2", "PCICR", 2, "PCIFR", 2),
+    ("TIMER2_COMPA", "TIMSK2", 1, "TIFR2", 1),
+    ("TIMER2_COMPB", "TIMSK2", 2, "TIFR2", 2),
+    ("TIMER2_OVF", "TIMSK2", 0, "TIFR2", 0),
+    ("TIMER1_CAPT", "TIMSK1", 5, "TIFR1", 5),
+    ("TIMER1_COMPA", "TIMSK1", 1, "TIFR1", 1),
+    ("TIMER1_COMPB", "TIMSK1", 2, "TIFR1", 2),
+    ("TIMER1_COMPC", "TIMSK1", 3, "TIFR1", 3),
+    ("TIMER1_OVF", "TIMSK1", 0, "TIFR1", 0),
+    ("TIMER0_COMPA", "TIMSK0", 1, "TIFR0", 1),
+    ("TIMER0_COMPB", "TIMSK0", 2, "TIFR0", 2),
+    ("TIMER0_OVF", "TIMSK0", 0, "TIFR0", 0),
+    ("USART0_RX", "UCSR0B", 7, "UCSR0A", 7),
+    ("USART0_UDRE", "UCSR0B", 5, "UCSR0A", 5),
+    ("USART0_TX", "UCSR0B", 6, "UCSR0A", 6),
+    ("ADC", "ADCSRA", 3, "ADCSRA", 4),
+    ("TIMER3_CAPT", "TIMSK3", 5, "TIFR3", 5),
+    ("TIMER3_COMPA", "TIMSK3", 1, "TIFR3", 1),
+    ("TIMER3_COMPB", "TIMSK3", 2, "TIFR3", 2),
+    ("TIMER3_COMPC", "TIMSK3", 3, "TIFR3", 3),
+    ("TIMER3_OVF", "TIMSK3", 0, "TIFR3", 0),
+    ("TIMER4_CAPT", "TIMSK4", 5, "TIFR4", 5),
+    ("TIMER4_COMPA", "TIMSK4", 1, "TIFR4", 1),
+    ("TIMER4_COMPB", "TIMSK4", 2, "TIFR4", 2),
+    ("TIMER4_COMPC", "TIMSK4", 3, "TIFR4", 3),
+    ("TIMER4_OVF", "TIMSK4", 0, "TIFR4", 0),
+    ("TIMER5_CAPT", "TIMSK5", 5, "TIFR5", 5),
+    ("TIMER5_COMPA", "TIMSK5", 1, "TIFR5", 1),
+    ("TIMER5_COMPB", "TIMSK5", 2, "TIFR5", 2),
+    ("TIMER5_COMPC", "TIMSK5", 3, "TIFR5", 3),
+    ("TIMER5_OVF", "TIMSK5", 0, "TIFR5", 0),
+];
 const TINY: &[Row] = &[
     ("INT0", "GIMSK", 6, "GIFR", 6),
     ("PCINT0", "GIMSK", 5, "GIFR", 5),
@@ -241,10 +294,14 @@ const OTHER: &[&str] = &[
     "SPM_READY",
     "USI_START",
     "USI_OVF",
+    "USART1_RX",
+    "USART1_UDRE",
+    "USART1_TX",
 ];
 fn rows(c: &Chip) -> &'static [Row] {
     match c.core {
         "avr" if regs::tiny(c) => TINY,
+        "avr" if regs::big(c) => M2560,
         "avr" => MEGA,
         "pic" => PIC,
         _ => &[],
@@ -274,7 +331,12 @@ impl<'a> Vm<'a> {
         let c = self.chip;
         self.regs = vec![0; regs::count(c)];
         let names = regs::mem_regs(c);
-        if c.core == "stm32" {
+        if regs::f4(c) {
+            // the debug pins start in their alternate function
+            self.regs[0] = 0xA800_0000;
+            self.regs[16] = 0x280;
+            self.regs[3 * 16] = 0x83
+        } else if c.core == "stm32" {
             for b in 0..3 {
                 self.regs[b * 16] = 0x4444_4444;
                 self.regs[b * 16 + 1] = 0x4444_4444
@@ -295,11 +357,13 @@ impl<'a> Vm<'a> {
         let mut tims: Vec<Tim> = vec![];
         let mut tim = |r: [&str; 4], cnt: &str, flag: &str, bits: [u32; 4], pins: [u16; 2]| {
             tims.push(Tim {
-                r: r.map(at),
+                r: [at(r[0]), at(r[1]), at(r[2]), at(r[3]), usize::MAX],
+                icr: at("ICR1"),
+                wide: cnt == "TCNT1" && !regs::tiny(c),
                 cnt: at(cnt),
                 flag: at(flag),
-                bits,
-                pins,
+                bits: [bits[0], bits[1], bits[2], bits[3], 0],
+                pins: [pins[0], pins[1], NP],
                 per: 256,
                 lap: 256,
                 top: 255,
@@ -308,8 +372,15 @@ impl<'a> Vm<'a> {
             })
         };
         if c.core == "pic" {
-            init(&[("OPTION_REG", 255), ("PR2", 255), ("TXSTA", 2)]);
-            tim(["OPTION_REG", "", "", ""], "TMR0", "INTCON", [4, 0, 0, 0], [0; 2]);
+            init(&[("OPTION_REG", 255), ("PR2", 255), ("TXSTA", 2), ("ANSEL", 255), ("ANSELH", 63)]);
+            init(&[("T0CON", 255), ("INTCON2", 0xF5), ("CMCON", 7 * regs::p18(c) as u32)]);
+            tim(
+                [if regs::p18(c) { "T0CON" } else { "OPTION_REG" }, "", "", ""],
+                "TMR0",
+                "INTCON",
+                [4, 0, 0, 0],
+                [0; 2],
+            );
             tim(["T1CON", "", "", ""], "TMR1", "PIR1", [1, 0, 0, 0], [0; 2]);
             tim(["T2CON", "PR2", "", ""], "TMR2", "PIR1", [2, 0, 0, 0], [0; 2])
         } else if regs::tiny(c) {
@@ -335,12 +406,44 @@ impl<'a> Vm<'a> {
             }
             tim(["TCCR0A", "TCCR0B", "OCR0A", "OCR0B"], "TCNT0", "TIFR0", [1, 2, 4, 0], [6, 5]);
             tim(["TCCR1A", "TCCR1B", "OCR1A", "OCR1B"], "TCNT1", "TIFR1", [1, 2, 4, 32], [9, 10]);
-            tim(["TCCR2A", "TCCR2B", "OCR2A", "OCR2B"], "TCNT2", "TIFR2", [1, 2, 4, 0], [11, 3])
+            tim(["TCCR2A", "TCCR2B", "OCR2A", "OCR2B"], "TCNT2", "TIFR2", [1, 2, 4, 0], [11, 3]);
+            if regs::big(c) {
+                if arduino {
+                    for (a, b) in [("TCCR3A", "TCCR3B"), ("TCCR4A", "TCCR4B"), ("TCCR5A", "TCCR5B")] {
+                        init(&[(a, 1), (b, 3)])
+                    }
+                }
+                let more = [(3, [5, 2, 3]), (4, [6, 7, 8]), (5, [46, 45, 44])];
+                for (n, pins) in more {
+                    let r = |s: &str| at(&s.replace('n', &n.to_string()));
+                    tims.push(Tim {
+                        r: ["TCCRnA", "TCCRnB", "OCRnA", "OCRnB", "OCRnC"].map(r),
+                        icr: r("ICRn"),
+                        wide: true,
+                        cnt: r("TCNTn"),
+                        flag: r("TIFRn"),
+                        bits: [1, 2, 4, 32, 8],
+                        pins,
+                        per: 256,
+                        lap: 256,
+                        top: 255,
+                        post: 1,
+                        ..Default::default()
+                    })
+                }
+                // the first three sit on other pins, and timer 1 has a third channel
+                tims[0].pins = [13, 4, NP];
+                tims[1].pins = [11, 12, 13];
+                tims[1].r[4] = at("OCR1C");
+                tims[1].bits[4] = 8;
+                tims[2].pins = [10, 9, NP]
+            }
         }
         let role = |n: &str| match n {
-            "TIFR0" | "TIFR1" | "TIFR2" | "TIFR" | "EIFR" | "PCIFR" | "GIFR" => Role::Clear,
-            "EICRA" | "EIMSK" | "PCICR" | "PCMSK0" | "PCMSK1" | "PCMSK2" | "PCMSK" | "GIMSK" | "MCUCR"
-            | "INTCON" => Role::Edges,
+            "TIFR0" | "TIFR1" | "TIFR2" | "TIFR3" | "TIFR4" | "TIFR5" | "TIFR" | "EIFR" | "PCIFR"
+            | "GIFR" => Role::Clear,
+            "EICRA" | "EICRB" | "EIMSK" | "PCICR" | "PCMSK0" | "PCMSK1" | "PCMSK2" | "PCMSK" | "GIMSK"
+            | "MCUCR" | "INTCON" => Role::Edges,
             "SREG" => Role::Sreg,
             "UDR0" | "RCREG" => Role::Data,
             "TXREG" => Role::Send,
@@ -348,15 +451,16 @@ impl<'a> Vm<'a> {
             "ADCSRA" => Role::Adc,
             "ADC" => Role::Conv,
             "ADCON0" => Role::PicAdc,
-            "OPTION_REG" => Role::Option,
+            "OPTION_REG" | "INTCON2" => Role::Option,
             "T1CON" => Role::Timer(1),
             "PR2" | "T2CON" | "CCPR1" | "CCPR2" | "CCP1CON" | "CCP2CON" => Role::Ccp,
-            "ICR1" | "OCR1C" => Role::Timer(1),
+            "ICR1" => Role::Timer(1),
+            "OCR1C" if regs::tiny(c) => Role::Timer(1),
             _ => {
                 let i = at(n);
                 if let Some(k) = tims.iter().position(|t| t.cnt == i) {
                     Role::Count(k)
-                } else if let Some(k) = tims.iter().position(|t| t.r.contains(&i)) {
+                } else if let Some(k) = tims.iter().position(|t| t.r.contains(&i) || t.wide && t.icr == i) {
                     Role::Timer(k)
                 } else {
                     Role::Plain
@@ -373,7 +477,8 @@ impl<'a> Vm<'a> {
                 on: (at(r.1), 1 << r.2),
                 flag: (at(r.3), 1 << r.4),
                 gate: gate(r),
-                keep: c.core == "pic" || matches!(r.0, "USART_RX" | "USART_UDRE"),
+                keep: c.core == "pic"
+                    || matches!(r.0, "USART_RX" | "USART_UDRE" | "USART0_RX" | "USART0_UDRE"),
             })
             .collect();
         self.hw = Hw {
@@ -468,9 +573,9 @@ impl<'a> Vm<'a> {
             for i in &hw.ints {
                 if i.flag.0 == hw.ua && self.armed(i) {
                     let t = match i.name {
-                        "USART_RX" | "RCIF" => self.q.rx.get(self.rx).map_or(NEVER, |x| x.0),
-                        "USART_UDRE" | "TXIF" => hw.tx_free,
-                        "USART_TX" if hw.sent => hw.tx_end,
+                        "USART_RX" | "USART0_RX" | "RCIF" => self.q.rx.get(self.rx).map_or(NEVER, |x| x.0),
+                        "USART_UDRE" | "USART0_UDRE" | "TXIF" => hw.tx_free,
+                        "USART_TX" | "USART0_TX" if hw.sent => hw.tx_end,
                         _ => NEVER,
                     };
                     if t > self.now {
@@ -554,7 +659,7 @@ impl<'a> Vm<'a> {
         if self.chip.core == "avr" {
             self.masked = false
         }
-        self.now += 50e-6 / self.chip.mhz;
+        self.now += 50e-6 / self.mhz;
         if let Some((b, n)) = left {
             self.hw.again += 1;
             if self.hw.again > 50 && self.regs[b.0] & b.1 != 0 {
@@ -706,11 +811,12 @@ impl<'a> Vm<'a> {
     pub(super) fn tim_set(&mut self, k: usize, load: Option<u32>) -> R<()> {
         self.tim_sync(k)?;
         let pic = self.chip.core == "pic";
-        let clk = self.chip.mhz * 1e6;
-        let (r, flag, bits) = {
+        let clk = self.mhz * 1e6;
+        let (r, flag, bits, wide, icr) = {
             let t = &self.hw.tims[k];
-            (t.r, t.flag, t.bits)
+            (t.r, t.flag, t.bits, t.wide, self.regs.get(t.icr).copied().unwrap_or(0))
         };
+        let p18 = regs::p18(self.chip);
         let v = r.map(|i| self.regs.get(i).copied().unwrap_or(0));
         let (a, b) = (v[0], v[1]);
         let mut ext = false;
@@ -718,6 +824,21 @@ impl<'a> Vm<'a> {
         let (hz, top, max, dual, pwm, over, com, post) = if pic {
             let q = clk / 4.0;
             match k {
+                0 if p18 => {
+                    ext = a & 0x20 != 0;
+                    let max = if a & 0x40 != 0 { 255 } else { 65535 };
+                    let div = if a & 8 != 0 { 1.0 } else { (2 << (a & 7)) as f64 };
+                    (
+                        if ext || a & 0x80 == 0 { 0.0 } else { q / div },
+                        max,
+                        max,
+                        false,
+                        false,
+                        true,
+                        [0; CH],
+                        1,
+                    )
+                }
                 0 => {
                     ext = a & 0x20 != 0;
                     (
@@ -727,7 +848,7 @@ impl<'a> Vm<'a> {
                         false,
                         false,
                         true,
-                        [0, 0],
+                        [0; CH],
                         1,
                     )
                 }
@@ -740,7 +861,7 @@ impl<'a> Vm<'a> {
                         false,
                         false,
                         true,
-                        [0, 0],
+                        [0; CH],
                         1,
                     )
                 }
@@ -751,7 +872,7 @@ impl<'a> Vm<'a> {
                     false,
                     false,
                     true,
-                    [0, 0],
+                    [0; CH],
                     (a >> 3 & 15) as u64 + 1,
                 ),
             }
@@ -766,11 +887,10 @@ impl<'a> Vm<'a> {
                 false,
                 pa || pb,
                 pa || pb || top == 255,
-                [a >> 4 & 3, b >> 4 & 3],
+                [a >> 4 & 3, b >> 4 & 3, 0],
                 1,
             )
         } else {
-            let wide = k == 1;
             let cs = (b & 7) as usize;
             ext = k != 2 && cs > 5;
             let div = if k == 2 {
@@ -783,7 +903,7 @@ impl<'a> Vm<'a> {
             let w = if wide { a & 3 | (b >> 3 & 3) << 2 } else { (a & 3) | (b >> 3 & 1) << 2 };
             let oa = v[2];
             let (top, kind) = if wide {
-                let ic = self.reg("ICR1");
+                let ic = icr;
                 match w {
                     1 => (255, 3),
                     2 => (511, 3),
@@ -810,13 +930,15 @@ impl<'a> Vm<'a> {
                 }
             };
             let by_a = if wide { matches!(w, 9 | 11 | 15) } else { w == 5 || w == 7 };
-            let mut com = [a >> 6 & 3, a >> 4 & 3];
+            let mut com = [a >> 6 & 3, a >> 4 & 3, if wide { a >> 2 & 3 } else { 0 }];
             if kind > 1 {
                 if com[0] == 1 && !by_a {
                     com[0] = 0
                 }
-                if com[1] == 1 {
-                    com[1] = 0
+                for c in &mut com[1..] {
+                    if *c == 1 {
+                        *c = 0
+                    }
                 }
             }
             (hz, top, max, kind == 3, kind > 1, kind != 1 || top == max, com, 1)
@@ -824,14 +946,14 @@ impl<'a> Vm<'a> {
         if ext && (!pic || k == 1 || self.reg("INTCON") & 0x20 != 0) {
             self.note(t("El temporizador quedó contando pulsos externos, y eso no se simula: elige el reloj interno", "The timer is set to count outside pulses, which is not simulated: choose the internal clock").into())
         }
-        let cmp = [v[2] as u64, v[3] as u64];
-        let cap = if !pic && k == 1 && bits[3] != 0 { self.reg("ICR1") as u64 } else { u64::MAX };
+        let cmp = [v[2] as u64, v[3] as u64, v[4] as u64];
+        let cap = if wide && bits[3] != 0 { icr as u64 } else { u64::MAX };
         let (top, max) = (top as u64, max as u64);
         let per = if dual { (2 * top).max(1) } else { top + 1 };
         let now = self.now;
         let t = &mut self.hw.tims[k];
         t.laps = if pic && load.is_some() { 0 } else { t.laps + t.wraps(t.n) };
-        for c in 0..2 {
+        for c in 0..CH {
             if let Some(s) = t.tone[c].take() {
                 t.lv[c] = (t.n - s) / t.per % 2 == 0
             }
@@ -868,8 +990,8 @@ impl<'a> Vm<'a> {
         if cap == top {
             t.ev.push(Ev { at: top + 1, flag: (flag, bits[3]), out: None })
         }
-        for c in 0..2 {
-            if bits[1 + c] == 0 {
+        for c in 0..CH {
+            if bits[FLAG[c]] == 0 {
                 continue;
             }
             let x = cmp[c];
@@ -879,7 +1001,7 @@ impl<'a> Vm<'a> {
                 3 if !pwm => Some((c, 2)),
                 _ => None,
             };
-            let flag = (flag, bits[1 + c]);
+            let flag = (flag, bits[FLAG[c]]);
             if dual && x > top {
                 continue;
             }
@@ -888,14 +1010,14 @@ impl<'a> Vm<'a> {
                 t.ev.push(Ev { at: 2 * top + 1 - x, flag, out: None })
             }
         }
-        for c in 0..2 {
-            if bits[1 + c] == 0 {
+        for c in 0..CH {
+            if bits[FLAG[c]] == 0 {
                 continue;
             }
             let t = &self.hw.tims[k];
             let g = t.pins[c];
             let q = g as usize;
-            let id = (k * 2 + c + 1) as u8;
+            let id = (k * CH + c + 1) as u8;
             if com[c] == 0 {
                 if self.own[q] == id {
                     self.own[q] = 0;
@@ -956,7 +1078,8 @@ impl<'a> Vm<'a> {
                 .iter()
                 .position(|p| *p == g)
                 .map(|c| (k, c))
-                .filter(|x| !(regs::tiny(self.chip) && *x == (1, 0)))
+                // pins two timers share go to the other one, as in the Arduino core
+                .filter(|x| !(regs::tiny(self.chip) && *x == (1, 0) || regs::big(self.chip) && *x == (1, 2)))
         })
     }
     fn com(&self, k: usize, c: usize) -> (usize, u32) {
@@ -973,7 +1096,7 @@ impl<'a> Vm<'a> {
         if o == 0 {
             return Ok(());
         }
-        let (k, c) = ((o - 1) / 2, (o - 1) % 2);
+        let (k, c) = ((o - 1) / CH, (o - 1) % CH);
         let (r, s) = self.com(k, c);
         self.regs[r] &= !(3 << s);
         self.tim_set(k, None)?;
@@ -1003,17 +1126,17 @@ impl<'a> Vm<'a> {
     }
     /// The pin became an output while a timer owns it.
     pub(super) fn oc_show(&mut self, g: u16) -> R<()> {
-        let k = (self.own[g as usize] as usize - 1) / 2;
+        let k = (self.own[g as usize] as usize - 1) / CH;
         self.tim_set(k, None)?;
         self.plan();
         Ok(())
     }
     pub(super) fn oc_level(&self, g: u16) -> bool {
         let o = self.own[g as usize] as usize - 1;
-        let t = &self.hw.tims[o / 2];
-        match t.tone[o % 2] {
+        let t = &self.hw.tims[o / CH];
+        match t.tone[o % CH] {
             Some(s) => (t.ticks(self.now).max(s) - s) / t.per % 2 == 0,
-            None => t.lv[o % 2],
+            None => t.lv[o % CH],
         }
     }
     // ---- pin edges ----
@@ -1036,7 +1159,7 @@ impl<'a> Vm<'a> {
             let i = self.at("INTCON");
             let seen = self.irq.iter().any(|q| q.pin == 8);
             if int || seen || self.regs[i] & 0x10 != 0 {
-                want.push((8, if self.reg("OPTION_REG") & 0x40 != 0 { 3 } else { 2 }, (i, 2)))
+                want.push((8, if self.popt() & 0x40 != 0 { 3 } else { 2 }, (i, 2)))
             }
             if self.regs[i] & 8 != 0 {
                 for g in 12..16 {
@@ -1045,12 +1168,22 @@ impl<'a> Vm<'a> {
             }
         } else {
             let small = regs::tiny(self.chip);
-            let (en, isc) = if small {
+            let big = regs::big(self.chip);
+            let (en, isc) = if big {
+                (self.reg("EIMSK"), self.reg("EICRB") << 8 | self.reg("EICRA"))
+            } else if small {
                 (self.reg("GIMSK") >> 6, self.reg("MCUCR"))
             } else {
                 (self.reg("EIMSK"), self.reg("EICRA"))
             };
-            for (n, g) in if small { &[(0, 2u16)][..] } else { &[(0, 2), (1, 3)][..] } {
+            let outs = [(0, 21u16), (1, 20), (2, 19), (3, 18), (4, 2), (5, 3), (6, 71), (7, 72)];
+            for (n, g) in if big {
+                &outs[..]
+            } else if small {
+                &[(0, 2)][..]
+            } else {
+                &[(0, 2), (1, 3)][..]
+            } {
                 let m = (isc >> (2 * n) & 3) as i64;
                 if en >> n & 1 != 0 || m != 0 {
                     want.push((*g, m, if small { (self.at("GIFR"), 64) } else { (self.at("EIFR"), 1 << n) }))
@@ -1063,11 +1196,17 @@ impl<'a> Vm<'a> {
                 if v == 0 {
                     continue;
                 }
-                if let Some(p) = self.chip.ports.iter().find(|p| p.0 == l) {
+                let own = self.chip.ports.iter().find(|p| p.0 == l).map(|p| p.1);
+                let bits = match k {
+                    1 if big => Some([0, 15, 14, 80, 81, 82, 83, 84]),
+                    2 if big => Some(std::array::from_fn(|i| 62 + i as i32)),
+                    _ => own,
+                };
+                if let Some(p) = bits {
                     for i in 0..8 {
-                        if v >> i & 1 == 1 && p.1[i] >= 0 {
+                        if v >> i & 1 == 1 && p[i] >= 0 {
                             want.push((
-                                p.1[i] as u16,
+                                p[i] as u16,
                                 1,
                                 if small { (self.at("GIFR"), 32) } else { (self.at("PCIFR"), 1 << k) },
                             ))
@@ -1142,11 +1281,12 @@ impl<'a> Vm<'a> {
         }
     }
     fn adc_time(&self) -> f64 {
-        13e-6 * (1 << (self.regs[self.hw.adcsra] & 7).max(1)) as f64 / self.chip.mhz
+        13e-6 * (1 << (self.regs[self.hw.adcsra] & 7).max(1)) as f64 / self.mhz
     }
     fn adc_take(&mut self) {
         let m = self.reg("ADMUX");
-        let g = self.chip.adc_map.get(&((m & 15) as i64)).copied();
+        let ch = if regs::big(self.chip) { m & 7 | self.reg("ADCSRB") & 8 } else { m & 15 };
+        let g = self.chip.adc_map.get(&(ch as i64)).copied();
         let v = g.map_or(0, |g| self.adc(g, 10)) as u32;
         let i = self.hw.adc;
         self.regs[i] = if m & 0x20 != 0 { v << 6 } else { v }
@@ -1170,7 +1310,7 @@ impl<'a> Vm<'a> {
     // ---- serial port ----
     pub(super) fn uart_put(&mut self, c: u8) {
         let pic = self.chip.core == "pic";
-        let clk = self.chip.mhz * 1e6;
+        let clk = self.mhz * 1e6;
         let (on, dt) = if pic {
             let s = self.reg("TXSTA");
             (
@@ -1232,8 +1372,13 @@ impl<'a> Vm<'a> {
                     "timerBegin needs a frequency from 1 Hz to 80 MHz",
                 ));
             }
-            if self.hw.esp.len() >= 4 {
-                return self.err(t("El ESP32 solo tiene 4 temporizadores", "The ESP32 only has 4 timers"));
+            let most = if self.chip.id == "esp32c3" { 2 } else { 4 };
+            if self.hw.esp.len() >= most {
+                return self.err(format!(
+                    "{} {most} {}",
+                    t("Este chip solo tiene", "This chip only has"),
+                    t("temporizadores", "timers")
+                ));
             }
             self.hw.esp.push(Esp {
                 hz,

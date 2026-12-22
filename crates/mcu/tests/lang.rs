@@ -121,7 +121,10 @@ fn libraries() {
 }
 #[test]
 fn every_starter_program_runs() {
-    for id in ["atmega328p", "attiny85", "pic16f877a", "esp32", "esp8266", "stm32f103", "rp2040"] {
+    let ids: Vec<String> =
+        parts::with(|r| r.defs.values().filter(|d| d.chip.is_some()).map(|d| d.id.to_string()).collect());
+    assert!(ids.len() >= 14);
+    for id in &ids {
         let c = parts::get(id).unwrap().chip.clone().unwrap();
         for (n, code) in (c.sketches)() {
             let o = go(id, &code);
