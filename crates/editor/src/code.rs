@@ -173,3 +173,43 @@ mod tests {
         assert_eq!(indent("  if (x) {", 10), "    ");
     }
 }
+
+/// Where a text appears in the program, as byte positions, without overlaps.
+pub fn find(s: &str, what: &str, exact: bool) -> Vec<usize> {
+    if what.is_empty() {
+        return vec![];
+    }
+    if exact {
+        return s.match_indices(what).map(|m| m.0).collect();
+    }
+    // only the letters of ASCII change, so the positions stay the same
+    let (s, what) = (s.to_ascii_lowercase(), what.to_ascii_lowercase());
+    s.match_indices(&what).map(|m| m.0).collect()
+}
+/// Change every appearance. Gives the new text and how many there were.
+pub fn replace_all(s: &str, what: &str, new: &str, exact: bool) -> (String, usize) {
+    let at = find(s, what, exact);
+    let (mut o, mut from) = (String::with_capacity(s.len()), 0);
+    for i in &at {
+        o += &s[from..*i];
+        o += new;
+        from = i + what.len()
+    }
+    (o + &s[from..], at.len())
+}
+
+#[cfg(test)]
+mod search {
+    use super::*;
+    #[test]
+    fn finds_and_replaces() {
+        let s = "int Led = 5; // led año\nled(LED);";
+        assert_eq!(find(s, "led", true).len(), 2);
+        assert_eq!(find(s, "led", false).len(), 4);
+        assert_eq!(replace_all(s, "led", "foco", true).0, "int Led = 5; // foco año\nfoco(LED);");
+        // the new text may contain the old one
+        assert_eq!(replace_all("aa", "a", "aa", true), ("aaaa".into(), 2));
+        assert_eq!(find("aaa", "aa", true), [0]);
+        assert!(find(s, "", true).is_empty())
+    }
+}

@@ -13,6 +13,7 @@
 //! of this runs in ordinary tests.
 pub mod code;
 pub mod courses;
+pub mod debug;
 pub mod file;
 pub mod host;
 pub mod instruments;

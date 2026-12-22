@@ -307,3 +307,18 @@ fn every_chip_drives_a_real_load() {
         assert!(hi > 0.9 * c.vnom && lo < 0.1, "{id} {}: {lo} {hi}", c.name_of(g))
     }
 }
+
+/// The clock example, on the display and over the same bus.
+#[test]
+fn the_clock_shows_its_time() {
+    let e = examples::all().into_iter().find(|e| e.id == "clock").unwrap();
+    let r = Engine::new().tran(&e.doc).res.unwrap();
+    let l = e.doc.comps.iter().find(|p| p.ty == "lcdi2c").unwrap();
+    match r.frame(&l.id, 2.6) {
+        Some(parts::Frame::Text(t, _)) => {
+            assert_eq!(t[0].trim(), "01/01/2027");
+            assert_eq!(t[1].trim(), "12:00:02")
+        }
+        x => panic!("{x:?}"),
+    }
+}

@@ -143,3 +143,55 @@ fn pins_are_unique_and_known() {
         }
     })
 }
+
+#[test]
+fn atmega32_keeps_its_old_registers() {
+    // timer 0 in fast PWM from its single control register: 64/256 at 16 MHz / 64 / 256
+    let o = go("atmega32", "int main(void) { DDRB = 0xFF; TCCR0 = (1 << WGM00) | (1 << WGM01) | (1 << COM01) | (1 << CS01) | (1 << CS00); OCR0 = 63; while (1); }", 0.01);
+    let (d, f) = pwm(&o, 3);
+    assert!((d - 0.25).abs() < 1e-6 && (f - 976.5625).abs() < 0.01, "{d} {f}");
+    let o = go("atmega32", "ISR(TIMER1_COMPA_vect) { PORTB ^= 1; } ISR(TIMER2_COMP_vect) { PORTB ^= 2; } int main(void) { DDRB = 3; TCCR1B = (1 << WGM12) | (1 << CS12); OCR1A = 6249; TCCR2 = (1 << WGM21) | (1 << CS22) | (1 << CS21) | (1 << CS20); OCR2 = 155; TIMSK = (1 << OCIE1A) | (1 << OCIE2); sei(); while (1); }", 1.01);
+    assert_eq!(ups(&o, 0), 5);
+    // 156 counts of 64 us are 9.984 ms
+    assert_eq!(ups(&o, 1), 51);
+    let o = go("atmega32", "void enviar(char c) { while (!(UCSRA & (1 << UDRE))); UDR = c; } int main(void) { UBRRH = 0; UBRRL = 103; UCSRB = (1 << TXEN) | (1 << RXEN); UCSRC = (1 << URSEL) | (3 << UCSZ0); enviar('o'); enviar('k'); enviar('\\n'); while (1); }", 0.1);
+    assert_eq!(o.serial[0].1, "ok");
+    let o = with("atmega16", "int main(void) { DDRC = 0xFF; ADMUX = (1 << REFS0) | 2; ADCSRA = (1 << ADEN) | 7; ADCSRA |= (1 << ADSC); while (ADCSRA & (1 << ADSC)); PORTC = ADC >> 2; while (1); }", 0.05, &[26]);
+    assert!(o.error.is_none(), "{:?}", o.error);
+    assert_eq!(ups(&o, 16), 1);
+    // Arduino side: every PWM pin of the package
+    let o = go(
+        "atmega32",
+        "void setup() { analogWrite(3, 64); analogWrite(12, 64); analogWrite(13, 64); analogWrite(15, 64); } void loop() {}",
+        0.01,
+    );
+    for p in [3, 12, 13, 15] {
+        assert!((pwm(&o, p).0 - 0.25).abs() < 0.01, "{p}")
+    }
+}
+#[test]
+fn atmega32_interrupts() {
+    let c = parts::get("atmega32").unwrap().chip.clone().unwrap();
+    let t: Vec<f64> = (0..=1000).map(|i| i as f64 * 1e-3).collect();
+    let v: Vec<f64> = t.iter().map(|t| if (t * 10.0).fract() < 0.5 { 5.0 } else { 0.0 }).collect();
+    let (t, v) = (Rc::new(t), Rc::new(v));
+    for (pin, set, vect) in [
+        (10, "MCUCR |= (1 << ISC01); GICR |= (1 << INT0);", "INT0_vect"),
+        (11, "MCUCR |= (1 << ISC11) | (1 << ISC10); GICR |= (1 << INT1);", "INT1_vect"),
+        (2, "GICR |= (1 << INT2);", "INT2_vect"),
+    ] {
+        let code = format!("volatile int n = 0; ISR({vect}) {{ n++; PORTC ^= 1; }} int main(void) {{ DDRC = 1; {set} sei(); while (1); }}");
+        let o = run(
+            &c,
+            &Input {
+                code,
+                end: 1.0,
+                t: Some(t.clone()),
+                pv: [(pin, v.clone())].into(),
+                ..Default::default()
+            },
+        );
+        assert!(o.error.is_none(), "{:?}", o.error);
+        assert!((4..=5).contains(&ups(&o, 16)), "{vect} {}", ups(&o, 16))
+    }
+}

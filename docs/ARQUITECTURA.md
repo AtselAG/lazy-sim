@@ -165,4 +165,8 @@ El detalle y las alternativas están en [DECISIONES.md](DECISIONES.md). En corto
 - **Rust.** El mismo núcleo corre en el navegador y en las pruebas.
 - **Leptos con HTML y CSS.** El navegador ya resuelve texto, foco, selección, teclado del teléfono y accesibilidad.
 - **Canvas 2D para la hoja.** Se repinta entera en cada cuadro, con cientos de puntos de corriente en movimiento.
-- **Interpretar C.** Un solo intérprete cubre catorce micros y puede explicar errores con su línea. A cambio, no sirve para probar temporización fina.
+- **Interpretar C.** Un solo intérprete cubre dieciséis micros y puede explicar errores con su línea. A cambio, no sirve para probar temporización fina.
+
+## Paso a paso
+
+El programa no se detiene: se graba. `Cosim` guarda lo que recibió cada chip en la última pasada (`Outcome::asks`). Al entrar al paso a paso, `editor/src/debug.rs` vuelve a correr ese programa con `Input::trace`, y `mcu/src/vm/trace.rs` anota cada línea con su tiempo y las variables que cambiaron. Moverse es cambiar de índice en esa lista, así que retroceder cuesta lo mismo que avanzar, y la hoja solo tiene que mostrar el tiempo de esa línea. La grabación no cambia el resultado (`mcu/tests/trace.rs` lo revisa) y guarda hasta 30 000 líneas; si se llena, sigue desde donde quedó.

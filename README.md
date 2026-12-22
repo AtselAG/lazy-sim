@@ -10,15 +10,15 @@ Está escrito en Rust y compilado a WebAssembly. La interfaz es HTML y CSS con [
 
 ## Qué hace
 
-- **Dibujo.** 149 componentes: pasivos, semiconductores, integrados, lógica, sensores, salidas, bloques de control y automatización trifásica. Arrastrar y soltar, cables que rodean las piezas, selección por área, deshacer y bloques propios. Funciona con mouse y con pantalla táctil.
+- **Dibujo.** 154 componentes: pasivos, semiconductores, integrados, lógica, sensores, salidas, bloques de control y automatización trifásica. Arrastrar y soltar, cables que rodean las piezas, selección por área, deshacer y bloques propios. Funciona con mouse y con pantalla táctil.
 - **Simulación.** Se repite cada vez que cambias algo. Perillas, interruptores y sensores se mueven mientras corre. La corriente se anima sobre los cables y su color sigue al voltaje.
 - **12 instrumentos.** Osciloscopio, multímetro, Bode, espectro y THD, analizador lógico, modo XY, barrido de un valor, tolerancias (Monte Carlo), barrido DC, tabla de verdad con mapa de Karnaugh, teoría de circuitos (nodos, Thévenin, superposición, fasores y potencia) y respuesta al escalón.
-- **Microcontroladores.** 14, como chip solo, sin placa: ATmega328P, ATmega2560, ATtiny85, PIC16F877A, PIC16F887, PIC16F628A, PIC18F4550, ESP32, ESP32-S3, ESP32-C3, ESP8266, STM32F103, STM32F411 y RP2040. Editor, puerto serie, temporizadores, interrupciones y 121 programas de inicio.
-- **Materias.** 13 cursos, de Circuitos Eléctricos a Automatización, con sus ejemplos, instrumentos y piezas. Hay 50 ejemplos en total.
+- **Microcontroladores.** 16, como chip solo, sin placa: ATmega328P, ATmega2560, ATmega32, ATmega16, ATtiny85, PIC16F877A, PIC16F887, PIC16F628A, PIC18F4550, ESP32, ESP32-S3, ESP32-C3, ESP8266, STM32F103, STM32F411 y RP2040. Editor, puerto serie, temporizadores, interrupciones y 146 programas de inicio. Se recorren línea por línea, hacia adelante y hacia atrás, con el valor de cada variable y el circuito detenido en ese momento. Los sensores MPU6050, BMP280 y DS1307 contestan por I²C con sus librerías o leyendo registros.
+- **Materias.** 13 cursos, de Circuitos Eléctricos a Automatización, con sus ejemplos, instrumentos y piezas. Hay 52 ejemplos en total.
 - **Piezas reales.** 140 diodos, LEDs y transistores comunes, 13 op-amps y 8 reguladores. Puedes cargar tu propia librería de LTspice o pegar un `.model` o `.subckt`. Detalles en [docs/MODELOS.md](docs/MODELOS.md).
 - **Ventanas y teclado.** Los paneles cambian de tamaño y el editor de programas se puede soltar, mover y agrandar. Todos los atajos se ven y se cambian en el menú.
 - **Revisión.** Avisa de cables sueltos, límites excedidos y errores del programa con su línea.
-- **Archivos.** Proyectos en `.csim` (JSON con versión), y exportación a PNG, SVG, netlist SPICE y lista de materiales. Interfaz en español e inglés, con cinco temas.
+- **Archivos.** Proyectos en `.csim` (JSON con versión), links que abren el circuito completo, y exportación a PNG, SVG, netlist SPICE y lista de materiales. Interfaz en español e inglés, con cinco temas.
 
 ## Hasta dónde llega
 

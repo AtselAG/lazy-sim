@@ -37,7 +37,17 @@ fn esp(c: &mut Chip) {
 }
 
 pub(super) fn defs() -> Vec<Def> {
-    vec![mega(), pic887(), pic628(), pic4550(), s3(), c3(), f411()]
+    vec![
+        mega(),
+        m32("atmega32", "ATmega32"),
+        m32("atmega16", "ATmega16"),
+        pic887(),
+        pic628(),
+        pic4550(),
+        s3(),
+        c3(),
+        f411(),
+    ]
 }
 
 fn mega() -> Def {
@@ -201,6 +211,95 @@ fn mega() -> Def {
                     avr_c('B', 7),
                     mega_timer(),
                     avr_uart(),
+                ]
+            }
+        },
+    )
+}
+
+/// ATmega16 and ATmega32: the same package and registers, with different memory.
+/// Pins are numbered as in MightyCore, which is how the Arduino environment programs them.
+fn m32(id: &'static str, name: &'static str) -> Def {
+    build(
+        Spec {
+            id,
+            name,
+            hw: 5,
+            t: vec![],
+            b: vec![],
+            l: vec![
+                ("PB0 0", Io(0)),
+                ("PB1 1", Io(1)),
+                ("PB2 INT2", Io(2)),
+                ("PB3 ~3", Io(3)),
+                ("PB4 4", Io(4)),
+                ("PB5 5", Io(5)),
+                ("PB6 6", Io(6)),
+                ("PB7 7", Io(7)),
+                ("RST", Rst),
+                ("VCC", Vcc),
+                ("GND", Gnd),
+                ("XTAL2", Nc),
+                ("XTAL1", Nc),
+                ("PD0 RX", Io(8)),
+                ("PD1 TX", Io(9)),
+                ("PD2 INT0", Io(10)),
+                ("PD3 INT1", Io(11)),
+                ("PD4 ~12", Io(12)),
+                ("PD5 ~13", Io(13)),
+                ("PD6 14", Io(14)),
+            ],
+            r: vec![
+                ("A0 PA0", Io(24)),
+                ("A1 PA1", Io(25)),
+                ("A2 PA2", Io(26)),
+                ("A3 PA3", Io(27)),
+                ("A4 PA4", Io(28)),
+                ("A5 PA5", Io(29)),
+                ("A6 PA6", Io(30)),
+                ("A7 PA7", Io(31)),
+                ("AREF", Nc),
+                ("GND", Gnd),
+                ("AVCC", Vcc),
+                ("23 PC7", Io(23)),
+                ("22 PC6", Io(22)),
+                ("21 PC5", Io(21)),
+                ("20 PC4", Io(20)),
+                ("19 PC3", Io(19)),
+                ("18 PC2", Io(18)),
+                ("SDA PC1", Io(17)),
+                ("SCL PC0", Io(16)),
+                ("~15 PD7", Io(15)),
+            ],
+        },
+        |c| {
+            c.ports = vec![('A', port(24, 8)), ('B', port(0, 8)), ('C', port(16, 8)), ('D', port(8, 8))];
+            avr(c);
+            c.vmin = 4.5;
+            c.iq = 0.012;
+            for i in 0..8 {
+                c.consts.insert(format!("A{i}"), 24 + i);
+                c.adc_map.insert(i, 24 + i as u16);
+            }
+            c.consts.insert("LED_BUILTIN".into(), 0);
+            c.adc = seq(24..32);
+            c.adc_hint = "PA0–PA7";
+            for (p, f) in [(3, 980.0), (12, 490.0), (13, 490.0), (15, 490.0)] {
+                c.pwm.insert(p, f);
+            }
+            c.i2c = (17, 16);
+            c.sketches = || {
+                vec![
+                    avr_c('B', 0),
+                    m32_ctc(),
+                    m32_pwm(),
+                    m32_adc(),
+                    m32_int(),
+                    m32_uart(),
+                    blink("0", 500),
+                    button("10", "0"),
+                    fade("13"),
+                    i2c_lcd(),
                 ]
             }
         },
@@ -679,4 +778,19 @@ fn pic18_timer() -> Sk {
 }
 fn f4_regs() -> Sk {
     sk("GPIO con registros", "GPIO with registers", format!("// {}\n#include \"stm32f4xx_hal.h\"\n\nint main(void) {{\n  HAL_Init();\n  RCC->AHB1ENR |= RCC_AHB1ENR_GPIOCEN;   // {}\n  GPIOC->MODER &= ~(3 << 26);\n  GPIOC->MODER |= (1 << 26);             // {}\n  while (1) {{\n    GPIOC->BSRR = 1 << 13;\n    HAL_Delay(200);\n    GPIOC->BSRR = 1 << (13 + 16);\n    HAL_Delay(200);\n  }}\n}}\n", t("LED en PC13, sin HAL_GPIO", "LED on PC13, without HAL_GPIO"), t("reloj del puerto C", "clock of port C"), t("PC13 como salida", "PC13 as output")))
+}
+fn m32_ctc() -> Sk {
+    sk("Timer 1 en CTC (registros)", "Timer 1 in CTC (registers)", format!("// {}\n#include <avr/io.h>\n#include <avr/interrupt.h>\n\nISR(TIMER1_COMPA_vect) {{\n  PORTB ^= (1 << PB0);\n}}\n\nint main(void) {{\n  DDRB |= (1 << PB0);\n  TCCR1B = (1 << WGM12) | (1 << CS12);   // CTC, 16 MHz / 256\n  OCR1A = 6249;                          // 100 ms\n  TIMSK |= (1 << OCIE1A);\n  sei();\n  while (1) {{ }}\n}}\n", t("PB0 cambia cada 100 ms sin usar delay", "PB0 toggles every 100 ms without delay")))
+}
+fn m32_pwm() -> Sk {
+    sk("PWM con registros", "PWM with registers", format!("// {}\n#include <avr/io.h>\n#include <util/delay.h>\n\nint main(void) {{\n  DDRB |= (1 << PB3);\n  TCCR0 = (1 << WGM00) | (1 << WGM01) | (1 << COM01) | (1 << CS01);\n  while (1) {{\n    for (int i = 0; i < 256; i += 5) {{\n      OCR0 = i;\n      _delay_ms(10);\n    }}\n  }}\n}}\n", t("Sube el brillo de un LED en PB3 (OC0)", "Fades up an LED on PB3 (OC0)")))
+}
+fn m32_adc() -> Sk {
+    sk("ADC con registros", "ADC with registers", format!("// {}\n#include <avr/io.h>\n#include <util/delay.h>\n\nint main(void) {{\n  DDRC = 0xFF;\n  ADMUX = (1 << REFS0);                  // AVCC, {} 0\n  ADCSRA = (1 << ADEN) | (1 << ADPS2) | (1 << ADPS1) | (1 << ADPS0);\n  while (1) {{\n    ADCSRA |= (1 << ADSC);\n    while (ADCSRA & (1 << ADSC));\n    PORTC = ADC >> 2;\n    _delay_ms(20);\n  }}\n}}\n", t("Muestra en PORTC los 8 bits altos de PA0", "Shows the top 8 bits of PA0 on PORTC"), t("canal", "channel")))
+}
+fn m32_int() -> Sk {
+    sk("Interrupción externa INT0 (registros)", "External interrupt INT0 (registers)", format!("// {}\n#include <avr/io.h>\n#include <avr/interrupt.h>\n\nISR(INT0_vect) {{\n  PORTB ^= (1 << PB0);\n}}\n\nint main(void) {{\n  DDRB |= (1 << PB0);\n  PORTD |= (1 << PD2);       // {}\n  MCUCR |= (1 << ISC01);     // {}\n  GICR |= (1 << INT0);\n  sei();\n  while (1) {{ }}\n}}\n", t("Un botón entre PD2 y tierra cambia el LED de PB0", "A button between PD2 and ground toggles the LED on PB0"), t("resistencia interna", "pull-up"), t("al bajar", "falling edge")))
+}
+fn m32_uart() -> Sk {
+    sk("UART con registros", "UART with registers", "#include <avr/io.h>\n#include <util/delay.h>\n#define UBRR_9600 (F_CPU / 16 / 9600 - 1)\n\nvoid enviar(char c) {\n  while (!(UCSRA & (1 << UDRE)));\n  UDR = c;\n}\n\nvoid texto(const char *s) {\n  while (*s) enviar(*s++);\n}\n\nint main(void) {\n  UBRRH = UBRR_9600 >> 8;\n  UBRRL = UBRR_9600;\n  UCSRB = (1 << TXEN);\n  UCSRC = (1 << URSEL) | (1 << UCSZ1) | (1 << UCSZ0);\n  while (1) {\n    texto(\"Hola\\n\");\n    _delay_ms(500);\n  }\n}\n".into())
 }

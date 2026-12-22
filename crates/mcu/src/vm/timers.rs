@@ -261,6 +261,23 @@ const M2560: &[Row] = &[
     ("TIMER5_COMPC", "TIMSK5", 3, "TIFR5", 3),
     ("TIMER5_OVF", "TIMSK5", 0, "TIFR5", 0),
 ];
+const M32: &[Row] = &[
+    ("INT0", "GICR", 6, "GIFR", 6),
+    ("INT1", "GICR", 7, "GIFR", 7),
+    ("INT2", "GICR", 5, "GIFR", 5),
+    ("TIMER2_COMP", "TIMSK", 7, "TIFR", 7),
+    ("TIMER2_OVF", "TIMSK", 6, "TIFR", 6),
+    ("TIMER1_CAPT", "TIMSK", 5, "TIFR", 5),
+    ("TIMER1_COMPA", "TIMSK", 4, "TIFR", 4),
+    ("TIMER1_COMPB", "TIMSK", 3, "TIFR", 3),
+    ("TIMER1_OVF", "TIMSK", 2, "TIFR", 2),
+    ("TIMER0_COMP", "TIMSK", 1, "TIFR", 1),
+    ("TIMER0_OVF", "TIMSK", 0, "TIFR", 0),
+    ("USART_RXC", "UCSR0B", 7, "UCSR0A", 7),
+    ("USART_UDRE", "UCSR0B", 5, "UCSR0A", 5),
+    ("USART_TXC", "UCSR0B", 6, "UCSR0A", 6),
+    ("ADC", "ADCSRA", 3, "ADCSRA", 4),
+];
 const TINY: &[Row] = &[
     ("INT0", "GIMSK", 6, "GIFR", 6),
     ("PCINT0", "GIMSK", 5, "GIFR", 5),
@@ -302,6 +319,7 @@ fn rows(c: &Chip) -> &'static [Row] {
     match c.core {
         "avr" if regs::tiny(c) => TINY,
         "avr" if regs::big(c) => M2560,
+        "avr" if regs::m32(c) => M32,
         "avr" => MEGA,
         "pic" => PIC,
         _ => &[],
@@ -390,6 +408,22 @@ impl<'a> Vm<'a> {
             }
             tim(["TCCR0A", "TCCR0B", "OCR0A", "OCR0B"], "TCNT0", "TIFR", [2, 16, 8, 0], [0, 1]);
             tim(["TCCR1", "GTCCR", "OCR1A", "OCR1B"], "TCNT1", "TIFR", [4, 64, 32, 0], [1, 4])
+        } else if regs::m32(c) {
+            init(&[("UCSR0A", 0x20), ("UCSR0C", 0x86)]);
+            if arduino {
+                let on = [
+                    ("TCCR0", 0x4B),
+                    ("TIMSK", 1),
+                    ("TCCR1A", 1),
+                    ("TCCR1B", 3),
+                    ("TCCR2", 0x44),
+                    ("ADCSRA", 0x87),
+                ];
+                init(&on)
+            }
+            tim(["TCCR0", "", "OCR0", ""], "TCNT0", "TIFR", [1, 2, 0, 0], [3, NP]);
+            tim(["TCCR1A", "TCCR1B", "OCR1A", "OCR1B"], "TCNT1", "TIFR", [4, 16, 8, 32], [13, 12]);
+            tim(["TCCR2", "", "OCR2", ""], "TCNT2", "TIFR", [64, 128, 0, 0], [15, NP])
         } else {
             init(&[("UCSR0A", 0x20), ("UCSR0C", 6)]);
             if arduino {
@@ -442,8 +476,8 @@ impl<'a> Vm<'a> {
         let role = |n: &str| match n {
             "TIFR0" | "TIFR1" | "TIFR2" | "TIFR3" | "TIFR4" | "TIFR5" | "TIFR" | "EIFR" | "PCIFR"
             | "GIFR" => Role::Clear,
-            "EICRA" | "EICRB" | "EIMSK" | "PCICR" | "PCMSK0" | "PCMSK1" | "PCMSK2" | "PCMSK" | "GIMSK"
-            | "MCUCR" | "INTCON" => Role::Edges,
+            "GICR" | "MCUCSR" | "EICRA" | "EICRB" | "EIMSK" | "PCICR" | "PCMSK0" | "PCMSK1" | "PCMSK2"
+            | "PCMSK" | "GIMSK" | "MCUCR" | "INTCON" => Role::Edges,
             "SREG" => Role::Sreg,
             "UDR0" | "RCREG" => Role::Data,
             "TXREG" => Role::Send,
@@ -478,7 +512,7 @@ impl<'a> Vm<'a> {
                 flag: (at(r.3), 1 << r.4),
                 gate: gate(r),
                 keep: c.core == "pic"
-                    || matches!(r.0, "USART_RX" | "USART_UDRE" | "USART0_RX" | "USART0_UDRE"),
+                    || matches!(r.0, "USART_RX" | "USART_RXC" | "USART_UDRE" | "USART0_RX" | "USART0_UDRE"),
             })
             .collect();
         self.hw = Hw {
@@ -573,9 +607,11 @@ impl<'a> Vm<'a> {
             for i in &hw.ints {
                 if i.flag.0 == hw.ua && self.armed(i) {
                     let t = match i.name {
-                        "USART_RX" | "USART0_RX" | "RCIF" => self.q.rx.get(self.rx).map_or(NEVER, |x| x.0),
+                        "USART_RX" | "USART_RXC" | "USART0_RX" | "RCIF" => {
+                            self.q.rx.get(self.rx).map_or(NEVER, |x| x.0)
+                        }
                         "USART_UDRE" | "USART0_UDRE" | "TXIF" => hw.tx_free,
-                        "USART_TX" | "USART0_TX" if hw.sent => hw.tx_end,
+                        "USART_TX" | "USART_TXC" | "USART0_TX" if hw.sent => hw.tx_end,
                         _ => NEVER,
                     };
                     if t > self.now {
@@ -891,6 +927,12 @@ impl<'a> Vm<'a> {
                 1,
             )
         } else {
+            // the ATmega32 packs mode, output and clock in one register: spread them as in the others
+            let (a, b) = if regs::m32(self.chip) && !wide {
+                ((a >> 4 & 3) << 6 | (a >> 3 & 1) << 1 | a >> 6 & 1, a & 7)
+            } else {
+                (a, b)
+            };
             let cs = (b & 7) as usize;
             ext = k != 2 && cs > 5;
             let div = if k == 2 {
@@ -1086,6 +1128,8 @@ impl<'a> Vm<'a> {
         let r = self.hw.tims[k].r;
         if regs::tiny(self.chip) && k == 1 {
             (r[c], 4)
+        } else if regs::m32(self.chip) && k != 1 {
+            (r[0], 4)
         } else {
             (r[0], 6 - 2 * c as u32)
         }
@@ -1171,22 +1215,38 @@ impl<'a> Vm<'a> {
             let big = regs::big(self.chip);
             let (en, isc) = if big {
                 (self.reg("EIMSK"), self.reg("EICRB") << 8 | self.reg("EICRA"))
+            } else if regs::m32(self.chip) {
+                // INT2 only knows edges: 0 falling, 1 rising
+                let two = 2 | self.reg("MCUCSR") >> 6 & 1;
+                let g = self.reg("GICR");
+                (g >> 6 & 3 | (g >> 5 & 1) << 2, self.reg("MCUCR") & 15 | two << 4)
             } else if small {
                 (self.reg("GIMSK") >> 6, self.reg("MCUCR"))
             } else {
                 (self.reg("EIMSK"), self.reg("EICRA"))
             };
             let outs = [(0, 21u16), (1, 20), (2, 19), (3, 18), (4, 2), (5, 3), (6, 71), (7, 72)];
+            let old = regs::m32(self.chip);
             for (n, g) in if big {
                 &outs[..]
             } else if small {
                 &[(0, 2)][..]
+            } else if old {
+                &[(0, 10), (1, 11), (2, 2)][..]
             } else {
                 &[(0, 2), (1, 3)][..]
             } {
                 let m = (isc >> (2 * n) & 3) as i64;
-                if en >> n & 1 != 0 || m != 0 {
-                    want.push((*g, m, if small { (self.at("GIFR"), 64) } else { (self.at("EIFR"), 1 << n) }))
+                // INT2 always has an edge chosen, so only its own switch turns it on
+                if en >> n & 1 != 0 || m != 0 && !(old && *n == 2) {
+                    let flag = if small {
+                        (self.at("GIFR"), 64)
+                    } else if old {
+                        (self.at("GIFR"), [64, 128, 32][*n as usize])
+                    } else {
+                        (self.at("EIFR"), 1 << n)
+                    };
+                    want.push((*g, m, flag))
                 }
             }
             for (k, l, m) in

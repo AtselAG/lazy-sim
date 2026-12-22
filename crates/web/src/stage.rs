@@ -92,7 +92,8 @@ fn frame(cx: Cx, canvas: NodeRef<html::Canvas>, now: f64, last: f64) {
         // a panel that just opened over the circuit: move the circuit to where it can be seen
         // on a wide screen the side panel only makes the selected part move (see `reveal`)
         let grew = |k: usize| a.edge[k] < cover[k] - 60.0;
-        let opened = grew(0) || grew(3) || (a.narrow && grew(2));
+        let code = a.code_for.is_some() && a.prefs.code_win.docked();
+        let opened = grew(0) || grew(3) || ((a.narrow || code) && grew(2));
         opened && a.press.is_none() && !a.carry && a.under(cover)
     });
     if hides {
@@ -195,6 +196,13 @@ fn key_down(cx: Cx, e: ev::KeyboardEvent) {
         // saving works while writing too, and the browser doesn't offer to save the page
         e.prevent_default();
         cx.act(|a| a.keep());
+        return;
+    }
+    let act = cx.peek(|a| a.act_for(&spelled));
+    if let (true, Some(k @ (Act::Debug | Act::Step(_)))) = (typing(), act) {
+        // stepping works from inside the program
+        e.prevent_default();
+        cx.act(|a| a.run(k));
         return;
     }
     if typing() || taken(&key) {
@@ -307,7 +315,15 @@ pub fn Stage(cx: Cx) -> impl IntoView {
         cx.extra.update_value(|x| {
             x.touches.remove(&e.pointer_id());
         });
-        cx.act(|a| a.lift(at(&e), add(&e)))
+        cx.act(|a| {
+            // the right button drags the sheet, or opens the menu if it did not move
+            let still = a.press.map_or(false, |f| (f.0 - at(&e).0).hypot(f.1 - at(&e).1) < 5.0);
+            let armed = std::mem::take(&mut a.spent);
+            a.lift(at(&e), add(&e));
+            if e.button() == 2 && still && !armed {
+                a.context(at(&e))
+            }
+        })
     };
     let wheel = move |e: ev::WheelEvent| {
         e.prevent_default();
@@ -388,7 +404,13 @@ pub fn Stage(cx: Cx) -> impl IntoView {
             }
             on:pointerleave=move |_| cx.quiet(|a| if !a.carry { a.hover = None })
             on:wheel=wheel
-            on:contextmenu=move |e| e.prevent_default()
+            on:contextmenu=move |e| {
+                e.prevent_default();
+                // a finger held still on the sheet
+                if cx.peek(|a| a.touch && a.press.is_some()) {
+                    cx.act(|a| a.context((e.client_x() as f32, e.client_y() as f32)))
+                }
+            }
         />
     }
 }

@@ -9,6 +9,7 @@ El código propio de Lazy Sim es GPL-3.0-or-later. Esto es lo que usa de otros y
 | [Leptos](https://github.com/leptos-rs/leptos) 0.8.23 | Interfaz | MIT | `Cargo.toml` del crate |
 | [wasm-bindgen, js-sys, web-sys](https://github.com/wasm-bindgen/wasm-bindgen) | Puente entre Rust y JavaScript | MIT o Apache-2.0 | `Cargo.toml` del crate |
 | [serde, serde_json](https://github.com/serde-rs) | Formato de archivo | MIT o Apache-2.0 | `Cargo.toml` del crate |
+| [miniz_oxide](https://github.com/Frommi/miniz_oxide), [base64](https://github.com/marshallpierce/rust-base64) | Circuitos dentro de un link | MIT, Zlib o Apache-2.0 | `Cargo.toml` del crate |
 | [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) 2.242 | Fuente, en `crates/web/assets/` | SIL Open Font License 1.1 | Su repositorio |
 | [binaryen](https://github.com/WebAssembly/binaryen) | `wasm-opt`, solo al compilar | Apache-2.0 | `package.json` del paquete |
 

@@ -49,8 +49,11 @@ window.csHost = {
   play(samples) { try { audio = audio || new AudioContext(); audio.resume(); if (src) { try { src.stop(); } catch (_) {} } const b = audio.createBuffer(1, samples.length, 44100); b.copyToChannel(samples, 0); src = audio.createBufferSource(); src.buffer = b; src.loop = true; src.connect(audio.destination); src.start(); return true; } catch (_) { return false; } },
   hush() { if (src) { try { src.stop(); } catch (_) {} src = null; } },
   copy(t) { try { navigator.clipboard.writeText(t).catch(() => {}); } catch (_) {} },
-  hash: () => { const h = location.hash.slice(1); return h.startsWith('c=') ? h.slice(2) : ''; },
+  // the circuit of a shared link; the address is cleaned so a reload keeps what was edited since
+  hash: () => { const h = location.hash.slice(1); if (!h.startsWith('c=')) return ''; try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {} return h.slice(2); },
   now: () => Date.now(),
   dark: () => !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches),
   touch: () => !!(window.matchMedia && matchMedia('(pointer: coarse)').matches),
 };
+// a shared link pasted in a page that is already open
+addEventListener('hashchange', () => { if (location.hash.startsWith('#c=')) location.reload(); });

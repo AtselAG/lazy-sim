@@ -9,6 +9,27 @@ const MEGA: &[&str] = &[
     "MCUCR", "MCUSR", "SREG", "SPCR", "SPSR", "SPDR", "TWBR", "TWSR", "TWAR", "TWDR", "TWCR", "ACSR",
     "WDTCSR", "SMCR", "PRR", "CLKPR",
 ];
+/// ATmega16 and 32. Their serial port keeps here the names of the newer chips; `old_name` translates.
+const M32: &[&str] = &[
+    "ADMUX", "ADCSRA", "ADC", "SFIOR", "TCCR0", "OCR0", "TCNT0", "TCCR1A", "TCCR1B", "OCR1A", "OCR1B",
+    "ICR1", "TCNT1", "TCCR2", "OCR2", "TCNT2", "TIMSK", "TIFR", "ASSR", "GICR", "GIFR", "MCUCR", "MCUCSR",
+    "UBRR0", "UCSR0A", "UCSR0B", "UCSR0C", "UDR0", "SREG", "SPCR", "SPSR", "SPDR", "TWBR", "TWSR", "TWAR",
+    "TWDR", "TWCR", "ACSR", "WDTCR",
+];
+fn old_name(n: &str) -> &str {
+    match n {
+        "UCSRA" => "UCSR0A",
+        "UCSRB" => "UCSR0B",
+        "UCSRC" => "UCSR0C",
+        "UDR" => "UDR0",
+        "UBRRL" => "UBRR0L",
+        "UBRRH" => "UBRR0H",
+        "UBRR" => "UBRR0",
+        "GIMSK" => "GICR",
+        "MCUSR" => "MCUCSR",
+        _ => n,
+    }
+}
 /// ATmega2560: the same blocks plus three more 16-bit timers.
 const M2560: &[&str] = &[
     "ADMUX", "ADCSRA", "ADCSRB", "ADC", "DIDR0", "DIDR1", "TCCR0A", "TCCR0B", "OCR0A", "OCR0B", "TCNT0",
@@ -323,6 +344,10 @@ const MEGA_BITS: &str = "REFS1=7 REFS0=6 COM1A1=7 COM1A0=6 COM1B1=5 COM1B0=4 WGM
 const TINY_BITS: &str = "REFS1=7 REFS0=6 REFS2=4 CTC1=7 PWM1A=6 COM1A1=5 COM1A0=4 CS13=3 CS12=2 CS11=1 CS10=0 TSM=7 PWM1B=6 COM1B1=5 COM1B0=4 FOC1B=3 FOC1A=2 PSR1=1 PSR0=0 OCIE1A=6 OCIE1B=5 OCIE0A=4 OCIE0B=3 TOIE1=2 TOIE0=1 OCF1A=6 OCF1B=5 OCF0A=4 OCF0B=3 TOV1=2 TOV0=1 INT0=6 PCIE=5 INTF0=6 PCINT0=0 PCINT1=1 PCINT2=2 PCINT3=3 PCINT4=4 PCINT5=5";
 /// What the ATmega2560 adds. Its timers 3, 4 and 5 copy timer 1, so those names are made from it.
 const M2560_BITS: &str = "INT2=2 INT3=3 INT4=4 INT5=5 INT6=6 INT7=7 INTF2=2 INTF3=3 INTF4=4 INTF5=5 INTF6=6 INTF7=7 ISC20=4 ISC21=5 ISC30=6 ISC31=7 ISC40=0 ISC41=1 ISC50=2 ISC51=3 ISC60=4 ISC61=5 ISC70=6 ISC71=7 MUX4=4 MUX5=3 COM1C1=3 COM1C0=2 OCIE1C=3 OCF1C=3 RXCIE1=7 TXCIE1=6 UDRIE1=5 RXEN1=4 TXEN1=3 RXC1=7 TXC1=6 UDRE1=5";
+const M32_BITS: &str = "REFS1=7 REFS0=6 MUX4=4 FOC0=7 WGM00=6 COM01=5 COM00=4 WGM01=3 CS02=2 CS01=1 CS00=0 COM1A1=7 COM1A0=6 COM1B1=5 COM1B0=4 WGM11=1 WGM10=0 ICNC1=7 ICES1=6 WGM13=4 WGM12=3 CS12=2 CS11=1 CS10=0 FOC2=7 WGM20=6 COM21=5 COM20=4 WGM21=3 CS22=2 CS21=1 CS20=0 OCIE2=7 TOIE2=6 TICIE1=5 OCIE1A=4 OCIE1B=3 TOIE1=2 OCIE0=1 TOIE0=0 OCF2=7 TOV2=6 ICF1=5 OCF1A=4 OCF1B=3 TOV1=2 OCF0=1 TOV0=0 INT1=7 INT0=6 INT2=5 INTF1=7 INTF0=6 INTF2=5 ISC11=3 ISC10=2 ISC01=1 ISC00=0 ISC2=6 RXC=7 TXC=6 UDRE=5 FE=4 DOR=3 PE=2 U2X=1 MPCM=0 RXCIE=7 TXCIE=6 UDRIE=5 RXEN=4 TXEN=3 UCSZ2=2 URSEL=7 UMSEL=6 UPM1=5 UPM0=4 USBS=3 UCSZ1=2 UCSZ0=1 UCPOL=0 PUD=2 ADTS2=7 ADTS1=6 ADTS0=5";
+pub(super) fn m32(c: &Chip) -> bool {
+    matches!(c.id, "atmega32" | "atmega16")
+}
 pub(super) fn big(c: &Chip) -> bool {
     c.id == "atmega2560"
 }
@@ -339,6 +364,7 @@ pub(super) fn mem_regs(c: &Chip) -> &'static [&'static str] {
     match c.core {
         "avr" if tiny(c) => TINY,
         "avr" if big(c) => M2560,
+        "avr" if m32(c) => M32,
         "avr" => MEGA,
         "pic" => match c.id {
             "pic16f887" => P887,
@@ -391,7 +417,13 @@ pub fn reg_consts(c: &Chip) -> Vec<(String, i64)> {
     match c.core {
         "avr" => {
             let mut v = list(AVR_BITS);
-            v.extend(list(if tiny(c) { TINY_BITS } else { MEGA_BITS }));
+            v.extend(list(if tiny(c) {
+                TINY_BITS
+            } else if m32(c) {
+                M32_BITS
+            } else {
+                MEGA_BITS
+            }));
             if big(c) {
                 v.extend(list(M2560_BITS));
                 for n in 3..6 {
@@ -541,6 +573,7 @@ pub fn register(c: &Chip, n: &str) -> Option<(Reg, u8)> {
         }
     }
     let n = if n == "ADCW" { "ADC" } else { n };
+    let n = if m32(c) { old_name(n) } else { n };
     if let Some(i) = idx(n) {
         let w = wide(c, n);
         return Some(((i, 0, if w { 16 } else { 8 }), w as u8));

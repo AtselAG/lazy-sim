@@ -186,6 +186,7 @@ fn Rail(cx: Cx) -> impl IntoView {
         view! { <Tool icon name=named(es, en, id) on run /> }
     };
     let tab = move |id: &'static str, icon: &'static str, es, en, key| {
+        let tag = if id == "sources" { "open-parts" } else { "open-micros" };
         let on = Signal::derive(move || {
             cx.see(|a| a.open.parts.as_deref().map_or(false, |p| (p == "micros") == (id == "micros")))
         });
@@ -193,7 +194,7 @@ fn Rail(cx: Cx) -> impl IntoView {
             let was = on.get_untracked();
             cx.act(|a| a.open.parts = if was { None } else { Some(id.into()) });
         };
-        view! { <Tool icon name=named(es, en, key) on run /> }
+        view! { <Tool id=tag icon name=named(es, en, key) on run /> }
     };
     view! {
         <nav class="rail" aria-label=t("Herramientas", "Tools")>
@@ -211,6 +212,7 @@ fn Rail(cx: Cx) -> impl IntoView {
             />
             <hr />
             <Tool
+                id="open-scope"
                 icon="scope"
                 name=Signal::derive(move || cx.see(|a| a.tip(t("Instrumentos", "Instruments"), "scope")))
                 on=Signal::derive(move || cx.see(|a| a.open.dock))

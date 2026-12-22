@@ -1,6 +1,9 @@
 //! Keyboard shortcuts. To add one: a variant in `Act`, a row in `ACTS` and what it does in `App::run`.
 //! A shortcut is written as `Ctrl+Shift+Z`; the ones the person changes are kept in `Prefs::keys`.
-use crate::state::{App, Screen, Section, Tool};
+use crate::{
+    debug::Move,
+    state::{App, Screen, Section, Tool, Under},
+};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Act {
@@ -31,6 +34,8 @@ pub enum Act {
     Real,
     Examples,
     Keys,
+    Debug,
+    Step(Move),
     Put(&'static str),
 }
 use Act::*;
@@ -98,6 +103,17 @@ pub const ACTS: &[Group] = &[
             r(Real, "real", "Simulación real", "Real parts", &[]),
             r(Examples, "examples", "Ejemplos", "Examples", &["E"]),
             r(Keys, "keys", "Atajos de teclado", "Keyboard shortcuts", &["?"]),
+        ],
+    ),
+    (
+        ("Programa paso a paso", "Program step by step"),
+        &[
+            r(Debug, "debug", "Entrar o salir del paso a paso", "Start or leave step by step", &["F9"]),
+            r(Step(Move::Over), "over", "Siguiente línea", "Next line", &["F10"]),
+            r(Step(Move::Into), "into", "Entrar a la función", "Into the function", &["F7"]),
+            r(Step(Move::Out), "out-of", "Salir de la función", "Out of the function", &["Shift+F7"]),
+            r(Step(Move::Back), "back", "Línea anterior", "Previous line", &["Shift+F10"]),
+            r(Step(Move::Mark), "to-mark", "Hasta la siguiente marca", "To the next mark", &["F8"]),
         ],
     ),
     (
@@ -269,9 +285,21 @@ impl App {
             }
             Real => self.screen = Screen::Menu(Section::Real),
             Examples => self.screen = Screen::Menu(Section::Examples),
+            Debug => self.walk(),
+            Step(m) => self.step(m),
             Keys => self.screen = Screen::Menu(Section::Keys),
             Put(ty) => self.arm(ty),
         }
+    }
+    /// Step by step in the open program, or in the one that would open.
+    pub fn walk(&mut self) {
+        if self.code_for.is_none() {
+            self.show_code()
+        }
+        let Some(id) = self.code_for.clone() else { return };
+        self.debug(&id);
+        self.prefs.under = if self.debug.is_some() { Under::Steps } else { Under::Nothing };
+        self.save_prefs()
     }
     /// Open the program of the selected chip, or of the only one there is; close it if it was open.
     pub fn show_code(&mut self) {

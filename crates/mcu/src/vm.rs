@@ -9,11 +9,14 @@ use std::{
     collections::{BTreeMap, HashMap, VecDeque},
     rc::Rc,
 };
+mod i2c;
 mod regs;
 mod tasks;
 mod timers;
+mod trace;
 pub use regs::{bit_field, core_macro, field, mmio, modeled, reg_consts, register};
 pub use timers::vector;
+pub use trace::{Stop1, Trace};
 use {tasks::*, timers::*};
 #[derive(Clone, Default)]
 pub struct Input {
@@ -29,6 +32,8 @@ pub struct Input {
     pub devs: Vec<Dev>,
     pub rx: Vec<(f64, u8)>,
     pub i2c: Vec<i64>,
+    /// Record the run line by line from this moment on, up to so many lines.
+    pub trace: Option<(f64, usize)>,
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct Log {
@@ -48,12 +53,15 @@ pub struct Output {
     pub logs: Vec<Log>,
     pub notes: Vec<(u32, String)>,
     pub steps: u64,
+    pub trace: Trace,
 }
 pub enum Stop {
     End,
     Err(String, u32),
 }
 type R<T> = Result<T, Stop>;
+/// Frame, top of the stack, line and function to go back to.
+type Back = (usize, usize, u32, usize, u64);
 enum Flow {
     Go,
     Break,
@@ -80,7 +88,7 @@ enum Obj {
     Stepper { p: Vec<u16>, n: f64, w: f64, k: i64 },
     Keypad { m: usize, r: Vec<u16>, c: Vec<u16>, last: i64, t: f64, init: bool },
     Eeprom,
-    Wire { to: i64, buf: Vec<u8> },
+    Wire { to: i64, buf: Vec<u8>, got: std::collections::VecDeque<u8> },
     Spi,
     Accel { mode: i64, p: Vec<u16>, pos: i64, tgt: i64, v: f64, vmax: f64, a: f64, next: f64 },
 }
@@ -116,6 +124,13 @@ pub struct Vm<'a> {
     ring: usize,
     heap: Vec<(usize, usize)>,
     fb: usize,
+    /// The function that is running.
+    fun: usize,
+    /// Which call is running: a number that never repeats.
+    calls: u64,
+    serial: u64,
+    trace: Trace,
+    slaves: HashMap<i64, i2c::Slave>,
     top: usize,
     depth: usize,
     /// Statements inside statements that are running, in all the calls.
@@ -191,6 +206,11 @@ pub fn run(chip: &Chip, q: &Input) -> Output {
         chip,
         q,
         fb: 0,
+        fun: 0,
+        calls: 0,
+        serial: 0,
+        trace: Trace::default(),
+        slaves: HashMap::new(),
         top: 0,
         depth: 0,
         nest: 0,
@@ -260,6 +280,8 @@ pub fn run(chip: &Chip, q: &Input) -> Output {
         }
     }
     vm.out.steps = vm.steps;
+    vm.trace.done();
+    vm.out.trace = std::mem::take(&mut vm.trace);
     vm.out
 }
 fn num(v: &Val) -> f64 {
@@ -492,6 +514,8 @@ impl<'a> Vm<'a> {
     fn ext(&self) -> &'static [i64] {
         if self.chip.id == "atmega2560" {
             &[2, 3, 21, 20, 19, 18]
+        } else if regs::m32(self.chip) {
+            &[10, 11, 2]
         } else {
             &[2, 3]
         }
@@ -1042,7 +1066,7 @@ impl<'a> Vm<'a> {
         }
     }
     /// Make room for a function and copy its arguments. Returns its body and what `leave` needs to go back.
-    fn enter(&mut self, f: usize, a: Vec<Val>) -> R<(&'a St, (usize, usize, u32))> {
+    fn enter(&mut self, f: usize, a: Vec<Val>) -> R<(&'a St, Back)> {
         let p = self.p;
         let fun = &p.funcs[f];
         let Some(b) = &fun.body else {
@@ -1059,9 +1083,12 @@ impl<'a> Vm<'a> {
             ));
         }
         self.depth += 1;
-        let back = (self.fb, self.top, self.line);
+        let back = (self.fb, self.top, self.line, self.fun, self.calls);
         let top = self.top;
         self.fb = top;
+        self.fun = f;
+        self.serial += 1;
+        self.calls = self.serial;
         self.top = top + fun.size;
         if self.mem.len() < self.top {
             self.mem.resize(self.top, 0)
@@ -1074,7 +1101,9 @@ impl<'a> Vm<'a> {
         }
         Ok((b, back))
     }
-    fn leave(&mut self, b: (usize, usize, u32)) {
+    fn leave(&mut self, b: Back) {
+        self.fun = b.3;
+        self.calls = b.4;
         self.fb = b.0;
         self.top = b.1;
         self.line = b.2;
@@ -1084,7 +1113,11 @@ impl<'a> Vm<'a> {
         let mut i = from;
         while let Some((l, s)) = v.get(i) {
             if *l > 0 {
-                self.line = *l
+                self.line = *l;
+                if self.q.trace.is_some() && !matches!(s, St::Block(_) | St::Label(_) | St::Nop | St::Do(..))
+                {
+                    self.mark(*l, false)
+                }
             }
             i += 1;
             match self.exec(s)? {
@@ -1097,6 +1130,13 @@ impl<'a> Vm<'a> {
             }
         }
         Ok(Flow::Go)
+    }
+    /// Back at the top of a loop. One that only waits is a single stop, however long it takes.
+    fn lap(&mut self, l: u32, b: &St) {
+        self.line = l;
+        if self.q.trace.is_some() && !empty(b) {
+            self.mark(l, true)
+        }
     }
     fn exec(&mut self, s: &St) -> R<Flow> {
         self.nest += 1;
@@ -1126,17 +1166,21 @@ impl<'a> Vm<'a> {
                 }
             }
             St::While(N::C(v), b) if truth(v) && empty(b) => self.idle()?,
-            St::While(c, b) => loop {
-                self.tick(self.cost)?;
-                if !truth(&self.eval(c)?) {
-                    break;
+            St::While(c, b) => {
+                let l = self.line;
+                loop {
+                    self.tick(self.cost)?;
+                    if !truth(&self.eval(c)?) {
+                        break;
+                    }
+                    match self.exec(b)? {
+                        Flow::Break => break,
+                        f @ (Flow::Ret(_) | Flow::Goto(_)) => return Ok(f),
+                        _ => {}
+                    }
+                    self.lap(l, b)
                 }
-                match self.exec(b)? {
-                    Flow::Break => break,
-                    f @ (Flow::Ret(_) | Flow::Goto(_)) => return Ok(f),
-                    _ => {}
-                }
-            },
+            }
             St::Do(b, c) => loop {
                 match self.exec(b)? {
                     Flow::Break => break,
@@ -1153,6 +1197,7 @@ impl<'a> Vm<'a> {
                 self.idle()?
             }
             St::For(a, c, st, b) => {
+                let l = self.line;
                 self.exec(a)?;
                 loop {
                     self.tick(self.cost)?;
@@ -1169,6 +1214,7 @@ impl<'a> Vm<'a> {
                     if let Some(s) = st {
                         self.eval(s)?;
                     }
+                    self.lap(l, b)
                 }
             }
             St::Switch(e, cs, v) => {
@@ -2357,7 +2403,7 @@ impl<'a> Vm<'a> {
                 init: false,
             },
             objs::EEPROM => Obj::Eeprom,
-            objs::WIRE => Obj::Wire { to: 0, buf: vec![] },
+            objs::WIRE => Obj::Wire { to: 0, buf: vec![], got: Default::default() },
             objs::SPI => Obj::Spi,
             objs::ACCEL => {
                 let mode = n(0);
@@ -2404,9 +2450,6 @@ impl<'a> Vm<'a> {
         self.lcd_out(en, true)?;
         self.lcd_out(en, false)?;
         self.advance(40e-6)
-    }
-    fn i2c_ok(&self, addr: i64) -> bool {
-        self.q.i2c.contains(&addr)
     }
     fn method(&mut self, c: objs::Class, m: &str, i: usize, a: Vec<Val>) -> R<Val> {
         let mut o = std::mem::replace(&mut self.objs[i], Obj::Spi);
@@ -2997,7 +3040,7 @@ impl<'a> Vm<'a> {
                 "begin" | "commit" => return Ok(Val::I(1)),
                 _ => {}
             },
-            Obj::Wire { to, buf } => match m {
+            Obj::Wire { to, buf, got } => match m {
                 "begin" => {
                     if a.len() > 1 {
                         self.sda = self.pin(&a[0])?;
@@ -3007,21 +3050,36 @@ impl<'a> Vm<'a> {
                 }
                 "setSDA" => self.sda = self.pin(&a[0])?,
                 "setSCL" => self.scl = self.pin(&a[0])?,
+                "available" => return Ok(Val::I(got.len() as i64)),
+                "read" => return Ok(Val::I(got.pop_front().map_or(-1, |b| b as i64))),
                 "beginTransmission" => {
                     *to = n(0);
                     buf.clear()
                 }
                 "write" => {
-                    self.tick(25.0 * us)?;
-                    buf.push(n(0) as u8);
-                    return Ok(Val::I(1));
+                    // a buffer and its length, or one byte
+                    let mut many = vec![n(0) as u8];
+                    if let (Some(Val::P(p)), true) = (a.first(), a.len() > 1) {
+                        let end = p.saturating_add(n(1).max(0) as usize).min(self.mem.len());
+                        many = self.mem.get(*p..end).map_or(vec![], |m| m.to_vec())
+                    }
+                    self.tick(25.0 * us * many.len() as f64)?;
+                    let k = many.len() as i64;
+                    buf.extend(many);
+                    return Ok(Val::I(k));
                 }
                 "endTransmission" => {
                     self.tick(100.0 * us)?;
+                    self.i2c_put(*to, buf);
+                    buf.clear();
                     return Ok(Val::I(if self.i2c_ok(*to) { 0 } else { 2 }));
                 }
-                "requestFrom" | "available" => return Ok(z),
-                "read" => return Ok(Val::I(-1)),
+                "requestFrom" => {
+                    let k = n(1).clamp(0, 128);
+                    self.tick((50 + 25 * k) as f64 * us)?;
+                    *got = self.i2c_get(n(0), k as usize).unwrap_or_default().into();
+                    return Ok(Val::I(got.len() as i64));
+                }
                 _ => {}
             },
             Obj::Spi => {

@@ -27,6 +27,8 @@ pub struct Outcome {
     pub ms: f64,
     pub settled: bool,
     pub netlist: String,
+    /// What each program was given in the last pass, to run it again and record it.
+    pub asks: HashMap<String, Input>,
 }
 #[derive(Clone, PartialEq, Default)]
 struct Power {
@@ -48,6 +50,7 @@ pub struct Cosim {
     ms: f64,
     prev: Option<(V, HashMap<String, V>)>,
     reads: usize,
+    asks: HashMap<String, Input>,
 }
 impl Cosim {
     pub fn new(
@@ -70,6 +73,7 @@ impl Cosim {
             ms: 0.0,
             prev: None,
             reads: 0,
+            asks: HashMap::new(),
         }
     }
     fn deck(&mut self) {
@@ -178,9 +182,11 @@ impl Cosim {
                 devs: c.devs.clone(),
                 rx: self.rx.get(&c.id).cloned().unwrap_or_default(),
                 i2c: c.periph.iter().map(|p| p.addr).collect(),
+                trace: None,
             };
             let o = run(&ch, &q);
             self.reads += o.reads;
+            self.asks.insert(c.id.clone(), q);
             next.insert(c.id.clone(), o);
             self.used.insert(c.id.clone(), pw);
         }
@@ -206,6 +212,7 @@ impl Cosim {
         if !ok {
             out.err = check::friendly(&raw.errors);
             out.chips = std::mem::take(&mut self.outs);
+            out.asks = std::mem::take(&mut self.asks);
             return Step::Done(Box::new(out));
         }
         let mut res = Res::new(raw, if tran { self.job.end } else { f64::MAX });
@@ -300,6 +307,7 @@ impl Cosim {
         out.issues.sort_by_key(|i| i.level);
         out.res = Some(res);
         out.chips = std::mem::take(&mut self.outs);
+        out.asks = std::mem::take(&mut self.asks);
         Step::Done(Box::new(out))
     }
 }

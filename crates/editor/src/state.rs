@@ -1,5 +1,6 @@
 //! The open circuit, its history, the selection, the projects and the preferences, with every action on them.
 use crate::{
+    debug::Debug,
     file,
     host::Host,
     instruments::{Inst, Kind},
@@ -17,7 +18,7 @@ use cs_core::{
 };
 use serde::{Deserialize, Serialize};
 use std::{
-    collections::{BTreeMap, HashMap, HashSet},
+    collections::{BTreeMap, BTreeSet, HashMap, HashSet},
     rc::Rc,
 };
 
@@ -88,6 +89,20 @@ pub struct Prefs {
     pub side_w: f32,
     pub code_w: f32,
     pub code_win: Win,
+    /// Size of the letters of the program, in pixels.
+    pub code_px: f32,
+    /// What shows under the program, and how tall it is.
+    pub under: Under,
+    pub under_h: f32,
+}
+
+/// The lower half of the program window.
+#[derive(Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default, Debug)]
+pub enum Under {
+    #[default]
+    Nothing,
+    Serial,
+    Steps,
 }
 
 /// How the program window is shown: beside the sheet, floating at `at` (x, y, width, height), or over everything.
@@ -121,6 +136,9 @@ impl Default for Prefs {
             side_w: 302.0,
             code_w: 536.0,
             code_win: Win::default(),
+            code_px: 13.0,
+            under: Under::Nothing,
+            under_h: 190.0,
         }
     }
 }
@@ -215,6 +233,15 @@ pub struct App {
     pub toast: Option<(String, f64)>,
     pub time: f64,
     pub code_for: Option<String>,
+    /// The program being walked through, and the lines marked in each chip.
+    pub debug: Option<Debug>,
+    pub breaks: HashMap<String, BTreeSet<u32>>,
+    /// This press of the right button already did something: it dropped the part being placed.
+    pub spent: bool,
+    /// Where the right-click menu is open.
+    pub menu: Option<(f32, f32)>,
+    /// Page of the first tour, if it is on screen.
+    pub tour: Option<usize>,
     pub inst: Inst,
     pub study: Study,
     pub spice: String,
@@ -240,6 +267,8 @@ impl App {
         if let Some(s) = read(LIBRARY).filter(|s| !s.is_empty()) {
             cs_core::real::restore(&s)
         }
+        // someone who never opened the program here, and did not come to see a shared circuit
+        let first = read(PREFS).is_none() && read(NOW).is_none() && shared.is_empty();
         let list = read(PROJECTS).and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default();
         let now = read(NOW).and_then(|s| serde_json::from_str::<Proj>(&s).ok());
         let old = read("circuitsim.doc").and_then(|s| serde_json::from_str::<Doc>(&s).ok());
@@ -272,6 +301,11 @@ impl App {
             toast: None,
             time: 0.0,
             code_for: None,
+            debug: None,
+            breaks: HashMap::new(),
+            spent: false,
+            menu: None,
+            tour: None,
             inst: Inst::default(),
             study: Study::default(),
             spice: String::new(),
@@ -304,6 +338,7 @@ impl App {
             let e = examples::all().remove(0);
             a.load(e.doc.clone(), e.name(), None)
         }
+        a.tour = first.then_some(0);
         a
     }
     pub fn say(&mut self, s: impl Into<String>) {
@@ -343,6 +378,9 @@ impl App {
         self.fit = true;
         self.sim.reset();
         self.code_for = None;
+        self.debug = None;
+        self.breaks.clear();
+        self.menu = None;
         self.inst.clear();
         self.study = Study::new(self.study.topic);
         self.armed = None;
@@ -500,6 +538,31 @@ impl App {
         } else {
             None
         }
+    }
+    /// Open the menu of what is under the pointer, selecting it unless it was already.
+    pub fn context(&mut self, p: (f32, f32)) {
+        self.cancel();
+        self.armed = None;
+        self.sticky = None;
+        let w = self.view.from(p);
+        let part = self.part_hit(w).map(|p| p.id.clone());
+        let wire = self.wires_at(w, if self.touch { 0.6 } else { 0.35 }).first().map(|x| x.1);
+        match (part, wire) {
+            (Some(id), _) if self.sel.contains(&id) => {}
+            (Some(id), _) => {
+                self.clear_sel();
+                self.sel.insert(id);
+            }
+            (_, Some(w)) if self.wsel.contains(&w) => {}
+            (_, Some(w)) => {
+                self.clear_sel();
+                self.wsel = wires::cable(&self.doc, w)
+            }
+            _ => self.clear_sel(),
+        }
+        self.hover = Some(p);
+        self.menu = Some(p);
+        self.rev += 1
     }
     pub fn delete(&mut self) {
         self.settle();

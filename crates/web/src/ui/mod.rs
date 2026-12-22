@@ -1,5 +1,6 @@
 //! The panels. Each file is one area of the screen; [`Root`] puts them together.
 mod code;
+mod context;
 mod dock;
 mod icons;
 mod inspector;
@@ -8,6 +9,8 @@ mod menu;
 mod parts;
 mod real;
 mod shell;
+mod steps;
+mod tour;
 mod window;
 
 use crate::{cx::Cx, stage::Stage, symbol};
@@ -47,6 +50,10 @@ pub fn Root() -> impl IntoView {
                     <Show when=move || cx.see(|a| a.screen != Screen::Edit)>
                         <menu::Menu cx />
                     </Show>
+                    <Show when=move || cx.see(|a| a.tour.is_some() && a.screen == Screen::Edit)>
+                        <tour::Tour cx />
+                    </Show>
+                    <context::Context cx />
                     <shell::Toast cx />
                 }
             }}

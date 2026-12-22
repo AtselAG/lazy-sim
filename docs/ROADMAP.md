@@ -4,7 +4,7 @@ Ordenado por valor para quien usa el simulador. Dificultad: **baja** (una tarde,
 
 ## Primero
 
-1. **Sensores I2C con registros** (MPU6050, BMP280, DS1307). Hoy `Wire` solo confirma si hay un dispositivo: `requestFrom` regresa 0 y `read` regresa -1. *Se toca:* un `Dev` nuevo en `core/src/parts/mod.rs`, la pieza en `sensors.rs`, su paso por `ChipCtx` en `compile.rs` y el caso `Obj::Wire` en `mcu/src/vm.rs`. *Dificultad:* media.
+1. **Más dispositivos I2C.** Ya contestan MPU6050, BMP280 y DS1307, pero solo por `Wire`: no por los registros TWI del AVR ni por `HAL_I2C`. *Se toca:* un caso en `register` (`mcu/src/vm/i2c.rs`), la pieza en `core/src/parts/sensors.rs` y su librería en `mcu/src/prelude/i2c_libs.h`. *Dificultad:* baja por dispositivo.
 2. **Colas, semáforos y avisos de FreeRTOS.** Las tareas del ESP32 ya corren (`mcu/src/vm/tasks.rs`), pero hoy se comunican solo con variables `volatile`. *Se toca:* `tasks.rs` y `mcu/src/api.rs`. *Dificultad:* media.
 3. **Temporizadores del STM32.** Hoy tiene pines, `RCC` y `HAL_GPIO`; los `TIM`, el ADC y el UART del HAL dan un error que lo explica. En el PIC faltan captura y comparación, y ningún temporizador cuenta pulsos externos. *Se toca:* `mcu/src/vm/regs.rs` y `timers.rs`. *Dificultad:* alta.
 4. **Descripción de la hoja para lectores de pantalla.** Menús y paneles son HTML; el circuito no se puede leer. Una lista de piezas, conexiones y mediciones puede salir de `Def::info`. *Se toca:* una función en `core` y `web/src/stage.rs`. *Dificultad:* media. Editar sin ver la hoja sería otro proyecto.

@@ -10,3 +10,6 @@ cs-core.workspace = true
 cs-mcu.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+# circuits inside a link travel compressed
+miniz_oxide = "0.8"
+base64 = "0.22"

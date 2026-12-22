@@ -164,7 +164,8 @@ impl App {
         let at = Self::grid(w);
         if b == Button::Other || self.tool == Tool::Pan {
             if b == Button::Other && self.armed.is_some() {
-                self.armed = None
+                self.armed = None;
+                self.spent = true
             } else {
                 self.drag = Drag::Pan
             }

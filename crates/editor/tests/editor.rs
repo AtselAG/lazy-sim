@@ -362,3 +362,37 @@ fn old_preferences_still_load() {
     assert_eq!((a.prefs.dock_h, a.prefs.parts_w), (300.0, 376.0));
     assert!(a.prefs.code_win.docked() && a.prefs.keys.is_empty())
 }
+
+/// A link holds the whole circuit, stays short, and old links still open.
+#[test]
+fn links_go_both_ways() {
+    for e in examples::all() {
+        let s = file::share(&e.doc);
+        assert!(s.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_'), "{}", e.id);
+        assert!(s.len() < 6000, "{} {}", e.id, s.len());
+        let h = Rc::new(Fake::default());
+        let mut a = App::new(h.clone(), false, "");
+        a.load(e.doc.clone(), "x", None);
+        let b = App::new(Rc::new(Fake::default()), false, &s);
+        assert_eq!(serde_json::to_value(&a.doc).unwrap(), serde_json::to_value(&b.doc).unwrap(), "{}", e.id);
+        assert!(b.tour.is_none(), "who opens a link came to see that circuit")
+    }
+    let d = examples::all().remove(0).doc;
+    let old: String = serde_json::to_string(&d).unwrap().bytes().map(|b| format!("%{b:02X}")).collect();
+    assert_eq!(file::unshare(&old), Some(d));
+    assert_eq!(file::unshare("zzzz"), None);
+}
+#[test]
+fn the_right_button_selects_what_it_points_at() {
+    let h = Rc::new(Fake::default());
+    let mut a = App::new(h.clone(), false, "");
+    assert_eq!(a.tour, Some(0));
+    a.size = (1200.0, 800.0);
+    let r = a.doc.comps.iter().find(|p| p.id == "R1").unwrap().clone();
+    a.context(a.view.to(r.x as f32, r.y as f32));
+    assert!(a.menu.is_some() && a.one().map(|p| p.id.as_str()) == Some("R1"));
+    a.context(a.view.to(-30.0, -30.0));
+    assert!(a.sel.is_empty() && a.wsel.is_empty());
+    a.save_prefs();
+    assert_eq!(App::new(h, false, "").tour, None, "the tour is only for the first time")
+}

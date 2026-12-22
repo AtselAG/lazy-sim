@@ -450,6 +450,9 @@ pub fn defs() -> Vec<Def> {
                         sensor("A0", "5.0", 1023),
                         lcd(),
                         i2c_lcd(),
+                        clock(),
+                        motion(),
+                        weather(),
                         dht("2"),
                         neo("6"),
                         interrupt("2", "13"),
@@ -658,6 +661,8 @@ pub fn defs() -> Vec<Def> {
                         knob("34", "18", 4095, "ESP32Servo.h"),
                         sensor("34", "3.3", 4095),
                         oled(),
+                        motion(),
+                        weather(),
                         dht("4"),
                         neo("5"),
                         interrupt("4", "2"),
@@ -1063,4 +1068,13 @@ fn pico() -> Sk {
 }
 pub fn oled() -> Sk {
     sk("Pantalla OLED", "OLED display", "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nAdafruit_SSD1306 oled(128, 64, &Wire, -1);\nint x = 0;\n\nvoid setup() {\n  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n}\n\nvoid loop() {\n  oled.clearDisplay();\n  oled.setTextColor(SSD1306_WHITE);\n  oled.setTextSize(2);\n  oled.setCursor(10, 6);\n  oled.print(\"Circuit\");\n  oled.setTextSize(1);\n  oled.setCursor(10, 28);\n  oled.print(millis());\n  oled.print(\" ms\");\n  oled.drawRect(0, 0, 128, 64, SSD1306_WHITE);\n  oled.fillCircle(10 + x, 50, 6, SSD1306_WHITE);\n  oled.display();\n  x = (x + 6) % 108;\n  delay(20);\n}\n".into())
+}
+pub fn motion() -> Sk {
+    sk("Inclinación (MPU6050)", "Tilt (MPU6050)", format!("// {}\n#include <Wire.h>\n#include <Adafruit_MPU6050.h>\n#include <Adafruit_Sensor.h>\n\nAdafruit_MPU6050 mpu;\n\nvoid setup() {{\n  Serial.begin(115200);\n  if (!mpu.begin()) {{\n    Serial.println(\"{}\");\n    while (1) delay(10);\n  }}\n}}\n\nvoid loop() {{\n  sensors_event_t a, g, temp;\n  mpu.getEvent(&a, &g, &temp);\n  float angulo = atan2(a.acceleration.x, a.acceleration.z) * 57.3;\n  Serial.print(\"X: \");\n  Serial.print(a.acceleration.x);\n  Serial.print(\"  {}: \");\n  Serial.println(angulo, 1);\n  delay(200);\n}}\n", t("Mueve la aceleración del sensor y mira el ángulo", "Move the acceleration of the sensor and watch the angle"), t("No encuentro el MPU6050", "MPU6050 not found"), t("Angulo", "Angle")))
+}
+pub fn weather() -> Sk {
+    sk("Presión y altitud (BMP280)", "Pressure and altitude (BMP280)", format!("// {}\n#include <Wire.h>\n#include <Adafruit_BMP280.h>\n\nAdafruit_BMP280 bmp;\n\nvoid setup() {{\n  Serial.begin(115200);\n  if (!bmp.begin(0x76)) {{\n    Serial.println(\"{}\");\n    while (1) delay(10);\n  }}\n}}\n\nvoid loop() {{\n  Serial.print(bmp.readTemperature(), 1);\n  Serial.print(\" C  \");\n  Serial.print(bmp.readPressure() / 100, 1);\n  Serial.print(\" hPa  \");\n  Serial.print(bmp.readAltitude(1013.25), 0);\n  Serial.println(\" m\");\n  delay(500);\n}}\n", t("Lee el sensor cada medio segundo", "Reads the sensor twice a second"), t("No encuentro el BMP280", "BMP280 not found")))
+}
+pub fn clock() -> Sk {
+    sk("Reloj con DS1307 y LCD", "Clock with DS1307 and LCD", "#include <Wire.h>\n#include <RTClib.h>\n#include <LiquidCrystal_I2C.h>\n\nRTC_DS1307 rtc;\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nchar texto[17];\n\nvoid setup() {\n  rtc.begin();\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n  DateTime n = rtc.now();\n  sprintf(texto, \"%02d/%02d/%04d\", n.day(), n.month(), n.year());\n  lcd.setCursor(3, 0);\n  lcd.print(texto);\n  sprintf(texto, \"%02d:%02d:%02d\", n.hour(), n.minute(), n.second());\n  lcd.setCursor(4, 1);\n  lcd.print(texto);\n  delay(250);\n}\n".into())
 }

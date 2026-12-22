@@ -67,6 +67,34 @@ pub fn Grip(
     }
 }
 
+/// The line between the program and what shows under it.
+#[component]
+pub fn Split(cx: Cx) -> impl IntoView {
+    let from = RwSignal::new(None::<(f32, f32)>);
+    let put = move |h: f32| cx.act(|a| a.prefs.under_h = h.clamp(90.0, (a.size.1 - 300.0).max(100.0)));
+    let end = move || {
+        if from.get_untracked().is_some() {
+            from.set(None);
+            cx.act(|a| a.save_prefs())
+        }
+    };
+    view! {
+        <div class="split" role="separator" tabindex="0" aria-orientation="horizontal" aria-label=t("Alto de esta parte", "Height of this part")
+            on:pointerdown=move |e| { hold(&e); from.set(Some((e.client_y() as f32, cx.peek(|a| a.prefs.under_h)))) }
+            on:pointermove=move |e| if let Some((y, h)) = from.get_untracked() { put(h + y - e.client_y() as f32) }
+            on:pointerup=move |_| end()
+            on:pointercancel=move |_| end()
+            on:keydown=move |e| {
+                let d = match e.key().as_str() { "ArrowUp" => 20.0, "ArrowDown" => -20.0, _ => return };
+                e.prevent_default();
+                e.stop_propagation();
+                put(cx.peek(|a| a.prefs.under_h) + d);
+                cx.act(|a| a.save_prefs())
+            }
+        ></div>
+    }
+}
+
 /// Smallest program window that still shows its buttons and some code.
 const SMALL: (f32, f32) = (360.0, 240.0);
 

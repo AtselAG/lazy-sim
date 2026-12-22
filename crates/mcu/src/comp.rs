@@ -174,6 +174,34 @@ pub struct Prog {
     pub notes: Vec<(u32, String)>,
     pub vectors: HashMap<String, usize>,
     pub tasks: bool,
+    /// The program's own variables, for the editor to show.
+    pub syms: Vec<Sym>,
+}
+/// Where a variable lives and how to write its value.
+pub struct Sym {
+    pub name: String,
+    /// Function it belongs to, None for a global one.
+    pub func: Option<usize>,
+    /// A `static` of a function: its place is fixed.
+    pub stat: bool,
+    pub at: usize,
+    pub size: usize,
+    /// Lines where it exists: after its declaration, to the end of its block.
+    pub from: u32,
+    pub to: u32,
+    pub show: Show,
+    /// It holds a String somewhere.
+    pub text: bool,
+    ty: Ty,
+    deep: usize,
+}
+pub enum Show {
+    Val(Ck),
+    Chr(Ck),
+    Text(usize),
+    Arr(Box<Show>, usize, usize),
+    Struct(Vec<(String, usize, Show)>),
+    Other(&'static str),
 }
 #[derive(Clone)]
 struct Var {
@@ -217,6 +245,9 @@ struct Struct {
 }
 type Args = Vec<(Ty, String, Option<Vec<Tok>>)>;
 pub struct Comp<'a> {
+    syms: Vec<Sym>,
+    /// Function being compiled.
+    cf: Option<usize>,
     tk: Rc<Vec<Tok>>,
     i: usize,
     chip: &'a Chip,
@@ -306,6 +337,8 @@ impl<'a> Comp<'a> {
             ("atmega2560", "__AVR_ATmega2560__"),
             ("atmega328p", "__AVR_ATmega328P__"),
             ("attiny85", "__AVR_ATtiny85__"),
+            ("atmega32", "__AVR_ATmega32__"),
+            ("atmega16", "__AVR_ATmega16__"),
         ] {
             if id == chip.id {
                 pre.define(m, "1")
@@ -326,6 +359,9 @@ impl<'a> Comp<'a> {
             "pic" => include_str!("prelude/pic.h"),
             _ => include_str!("prelude/avr.h"),
         });
+        if ["MPU6050", "BMP280", "RTClib"].iter().any(|l| code.contains(l)) {
+            src.push_str(include_str!("prelude/i2c_libs.h"))
+        }
         let prelude = pre.run(&src, false)?;
         let user = pre.run(code, true)?;
         // the program's own functions and names win over library ones
@@ -358,6 +394,8 @@ impl<'a> Comp<'a> {
             strs: HashMap::new(),
             depth: 0,
             tasks: false,
+            syms: vec![],
+            cf: None,
         };
         let u = |bits, s| Ty::Int(bits, s);
         let near = c.ib;
@@ -487,6 +525,8 @@ impl<'a> Comp<'a> {
         let ram = [
             ("atmega328p", 2048),
             ("atmega2560", 8192),
+            ("atmega32", 2048),
+            ("atmega16", 1024),
             ("attiny85", 512),
             ("pic16f877a", 368),
             ("pic16f887", 368),
@@ -525,6 +565,11 @@ impl<'a> Comp<'a> {
                 ),
             );
         }
+        let mut syms = std::mem::take(&mut c.syms);
+        for s in &mut syms {
+            s.size = c.size_of(&s.ty);
+            s.show = c.shape(&s.ty, &mut s.text)
+        }
         let neg = c.neg();
         c.notes.sort_by_key(|n| n.0);
         Ok(Prog {
@@ -539,10 +584,12 @@ impl<'a> Comp<'a> {
             notes: c.notes,
             vectors: c.vectors,
             tasks: c.tasks,
+            syms,
         })
     }
     fn function_body(&mut self, f: usize) -> Res<()> {
         self.scopes = vec![HashMap::new()];
+        self.cf = Some(f);
         self.top = 0;
         self.size = 0;
         self.ret = self.funcs[f].ret.clone();
@@ -558,6 +605,7 @@ impl<'a> Comp<'a> {
             let k = if matches!(ty, Ty::Struct(_)) { None } else { Some(self.ck(&ty)) };
             let sz = self.size_of(&ty);
             self.funcs[f].cells.push((at, sz, k));
+            self.note_sym(&n, &ty, &Place::L(at), false);
             self.scopes[0].insert(n, Var { ty, at: Place::L(at), k: None, ct: false, ext: false });
         }
         let l = self.funcs[f].line;
@@ -685,6 +733,12 @@ impl<'a> Comp<'a> {
             "gfxfont",
             "conio",
             "pic",
+            "Adafruit_MPU6050",
+            "Adafruit_Sensor",
+            "Adafruit_BMP280",
+            "MPU6050",
+            "I2Cdev",
+            "RTClib",
         ];
         for (h, l) in asked {
             let n = h.trim_end_matches(".hpp").trim_end_matches(".h");
@@ -2206,11 +2260,69 @@ impl<'a> Comp<'a> {
         a
     }
     fn put(&mut self, global: bool, n: String, ty: Ty, at: Place, ct: bool) {
+        self.note_sym(&n, &ty, &at, global);
         let v = Var { ty, at, k: None, ct, ext: false };
         if global || self.scopes.is_empty() {
             self.globals.insert(n, v);
         } else {
             self.scopes.last_mut().unwrap().insert(n, v);
+        }
+    }
+    /// Write down a variable of the program (not one of the library) so it can be shown.
+    fn note_sym(&mut self, n: &str, ty: &Ty, at: &Place, global: bool) {
+        let args = self.cf.is_some() && self.scopes.len() == 1 && !global;
+        let line = if args { self.funcs[self.cf.unwrap()].line } else { self.prev_line() };
+        let (at, stat) = match at {
+            Place::L(a) => (*a, false),
+            Place::G(a) => (*a, true),
+            Place::K(_) => return,
+        };
+        let func = if global || self.scopes.is_empty() { None } else { self.cf };
+        if line == 0 || n.is_empty() || func.map_or(false, |f| self.funcs[f].line == 0) {
+            return;
+        }
+        self.syms.push(Sym {
+            name: n.into(),
+            func,
+            stat,
+            at,
+            size: 0,
+            from: if args { 0 } else { line },
+            to: u32::MAX,
+            show: Show::Other(""),
+            text: false,
+            ty: ty.clone(),
+            deep: self.scopes.len(),
+        })
+    }
+    /// Close a block: what was declared in it ends here.
+    fn shut(&mut self) {
+        self.scopes.pop();
+        let (l, d, f) = (self.prev_line(), self.scopes.len(), self.cf);
+        for s in self.syms.iter_mut().rev().take_while(|s| s.func == f && f.is_some()) {
+            if s.deep > d && s.to == u32::MAX {
+                s.to = l
+            }
+        }
+    }
+    fn shape(&self, y: &Ty, text: &mut bool) -> Show {
+        match y {
+            Ty::Char(_) => Show::Chr(self.ck(y)),
+            Ty::Int(8, _) => Show::Val(self.ck(y)),
+            Ty::Arr(e, n) if matches!(**e, Ty::Char(_)) => Show::Text(*n),
+            Ty::Arr(e, n) => Show::Arr(Box::new(self.shape(e, text)), self.step(e), *n),
+            Ty::Struct(s) => {
+                let f = self.structs[*s].f.iter().filter(|f| f.bit.is_none());
+                Show::Struct(f.map(|f| (f.n.clone(), f.at, self.shape(&f.y, text))).collect())
+            }
+            Ty::Str => {
+                *text = true;
+                Show::Val(Ck::S)
+            }
+            Ty::Obj(_) => Show::Other(t("objeto", "object")),
+            Ty::Fun(_) => Show::Other(t("función", "function")),
+            Ty::Void => Show::Other("void"),
+            _ => Show::Val(self.ck(y)),
         }
     }
     /// Remember the value of a constant.
@@ -2487,7 +2599,7 @@ impl<'a> Comp<'a> {
                 v.push((l, s))
             }
         }
-        self.scopes.pop();
+        self.shut();
         self.top = top;
         self.path.pop();
         self.depth -= 1;
@@ -2517,7 +2629,7 @@ impl<'a> Comp<'a> {
         } else {
             St::Block(vec![(l, self.stmt()?)])
         };
-        self.scopes.pop();
+        self.shut();
         self.path.pop();
         self.depth -= 1;
         Ok(Box::new(s))
@@ -2659,7 +2771,7 @@ impl<'a> Comp<'a> {
                             (l, St::Ex(self.set(N::Local(base), from, &ptr))),
                         ];
                         let body = self.body()?;
-                        self.scopes.pop();
+                        self.shut();
                         self.top = top;
                         let i = N::LdL(ix, self.ck(&it));
                         return Ok(St::For(
@@ -2686,7 +2798,7 @@ impl<'a> Comp<'a> {
                 self.need(")")?;
                 self.stray("for", l);
                 let bd = self.body()?;
-                self.scopes.pop();
+                self.shut();
                 self.top = top;
                 Ok(St::For(Box::new(a), c, s, bd))
             }
@@ -2730,7 +2842,7 @@ impl<'a> Comp<'a> {
                         v.push((l, s))
                     }
                 }
-                self.scopes.pop();
+                self.shut();
                 self.path.pop();
                 self.depth -= 1;
                 self.top = top;

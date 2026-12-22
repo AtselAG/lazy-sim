@@ -1,6 +1,7 @@
 //! The central menu. To add a page: a variant in `Section` and a row in `SECTIONS` (cs-editor), an icon in
 //! [`icon`] and an arm in [`page`].
 use super::{
+    context::copy_link,
     dock::name_of,
     inspector::{issue, view_options},
     keys::Keys,
@@ -67,7 +68,7 @@ fn page(cx: Cx, s: Section) -> AnyView {
         Section::Export => view! { <Export cx /> }.into_any(),
         Section::Settings => view! { <Settings cx /> }.into_any(),
         Section::Keys => view! { <Keys cx /> }.into_any(),
-        Section::Help => view! { <Help /> }.into_any(),
+        Section::Help => view! { <Help cx /> }.into_any(),
     }
 }
 
@@ -503,8 +504,19 @@ fn Export(cx: Cx) -> impl IntoView {
     });
     let keep = Callback::new(move |_| cx.act(|a| a.keep()));
     let cloud = cx.peek(|a| a.host.cloud().is_some());
+    let shown = RwSignal::new(false);
+    let pick = |e: leptos::ev::FocusEvent| event_target::<web_sys::HtmlInputElement>(&e).select();
     view! {
         {row(t("Circuito (.csim)", "Circuit (.csim)"), t("Para abrirlo aquí otra vez, en cualquier dispositivo", "To open it here again, on any device"), Callback::new(move |_| download(cx)))}
+        {row(t("Copiar un link", "Copy a link"), t("Quien lo abra ve tu circuito y lo puede editar por su cuenta", "Whoever opens it sees your circuit and can edit their own copy"), Callback::new(move |_| { cx.act(copy_link); shown.set(true) }))}
+        {move || shown.get().then(|| {
+            let l = cx.see(|a| file::link(&a.doc));
+            let long = l.len() > 8000;
+            view! {
+                <input class="share" readonly aria-label=t("Link del circuito", "Link of the circuit") prop:value=l on:focus=pick />
+                {long.then(|| view! { <p class="quiet">{t("Es largo: algunos chats lo cortan. Si pasa, manda el archivo .csim.", "It is long: some chats cut it. If that happens, send the .csim file.")}</p> })}
+            }
+        })}
         {row(t("Guardar en Proyectos", "Save in Projects"), if cloud { t("Queda en tu cuenta y en tus otros dispositivos", "It stays in your account and on your other devices") } else { t("Queda en este navegador", "It stays in this browser") }, keep)}
         {row(t("Imagen PNG", "PNG image"), t("Para un reporte o una presentación, con el tema actual", "For a report or a deck, in the present theme"), png)}
         {row(t("Dibujo SVG", "SVG drawing"), t("Fondo blanco y sin perder calidad al ampliar", "White background, sharp at any size"), text("svg", "image/svg+xml", |a| export::svg(&a.doc)))}
@@ -559,7 +571,7 @@ fn Settings(cx: Cx) -> impl IntoView {
 }
 
 #[component]
-fn Help() -> impl IntoView {
+fn Help(cx: Cx) -> impl IntoView {
     let es = is_es();
     let sheet = [
         ("Arrastrar desde Componentes", "coloca una pieza", "Drag from Parts", "places a part"),
@@ -601,6 +613,7 @@ fn Help() -> impl IntoView {
         ),
         ("Rueda o dos dedos", "acerca y aleja", "Wheel or two fingers", "zooms"),
         ("Espacio y arrastrar", "mueve la hoja", "Space and drag", "moves the sheet"),
+        ("Clic derecho", "abre el menú de lo que esté ahí", "Right click", "opens the menu of what is there"),
     ];
     let touch = [
         ("Tocar una pieza y luego la hoja", "la coloca", "Tap a part, then the sheet", "places it"),
@@ -633,6 +646,7 @@ fn Help() -> impl IntoView {
         "Programs are interpreted; the chip's machine code is not run. WiFi, Bluetooth and networking are not simulated. ICs use behavioural models with typical data. There is no PCB design."
     };
     view! {
+        <button class="btn" on:click=move |_| cx.act(|a| { a.screen = Screen::Edit; a.tour = Some(0) })>{t("Ver el recorrido", "Take the tour")}</button>
         <h3>{t("Hoja", "Sheet")}</h3>
         {super::inspector::table(sheet.iter().map(|r| if es { (r.0.into(), r.1.into()) } else { (r.2.into(), r.3.into()) }).collect())}
         <h3>{t("En el celular", "On a phone")}</h3>

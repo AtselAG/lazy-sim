@@ -12,7 +12,7 @@ use cs_core::{
 };
 use cs_mcu::{
     cosim::{Cosim, Outcome, Step},
-    Output,
+    Input, Output,
 };
 use std::{
     collections::{HashMap, VecDeque},
@@ -35,6 +35,8 @@ pub struct Sim {
     pub log: Vec<String>,
     pub issues: Vec<Issue>,
     pub chips: HashMap<String, Output>,
+    /// What each program was given in the last run.
+    pub asks: HashMap<String, Input>,
     pub ms: f64,
     pub passes: usize,
     pub now: f64,
@@ -61,6 +63,7 @@ impl Default for Sim {
             log: vec![],
             issues: vec![],
             chips: HashMap::new(),
+            asks: HashMap::new(),
             ms: 0.0,
             passes: 0,
             now: 0.0,
@@ -213,6 +216,7 @@ impl App {
         let s = &mut self.sim;
         s.issues = o.issues;
         s.chips = o.chips;
+        s.asks = o.asks;
         s.ms = o.ms;
         s.passes = o.passes;
         s.log = o.log;
@@ -224,6 +228,7 @@ impl App {
         } else {
             s.res = None
         }
+        self.redebug()
     }
     fn play(&mut self, dt: f64) {
         let s = &mut self.sim;

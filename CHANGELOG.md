@@ -2,6 +2,16 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Las versiones siguen [SemVer](https://semver.org/lang/es/).
 
+## [5.2.0] - 2026-12-22
+
+- Programas paso a paso, en las dos direcciones, con variables y marcas en las líneas.
+- Consola serie debajo del código, buscar y reemplazar, y tamaño de letra.
+- Sensores MPU6050, BMP280 y reloj DS1307 por I²C.
+- ATmega32 y ATmega16.
+- Menú de clic derecho en piezas, cables y hoja.
+- Links que abren el circuito completo.
+- Recorrido corto la primera vez.
+
 ## [5.1.0] - 2026-12-22
 
 - Se llama Lazy Sim. Hay página pública y una versión de un solo archivo.

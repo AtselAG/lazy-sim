@@ -1,4 +1,5 @@
 //! The `.csim` file: JSON with a format name and a version, so old files keep opening.
+use base64::{engine::general_purpose::URL_SAFE_NO_PAD, Engine as _};
 use cs_core::doc::Doc;
 use serde::{Deserialize, Serialize};
 
@@ -54,14 +55,26 @@ fn upgrade(v: serde_json::Value, _from: u32) -> serde_json::Value {
     v
 }
 
-/// The circuit as text for a link.
+/// Page that opens shared links.
+pub const PAGE: &str = "https://atselag.github.io/lazy-sim/";
+
+/// The circuit as text for a link: compressed, with every value written so a later version reads the same.
 pub fn share(doc: &Doc) -> String {
     let s = serde_json::to_string(doc).unwrap_or_default();
-    let plain = |b: &u8| b.is_ascii_alphanumeric() || b"-_.~".contains(b);
-    s.bytes().map(|b| if plain(&b) { (b as char).to_string() } else { format!("%{b:02X}") }).collect()
+    let z = miniz_oxide::deflate::compress_to_vec(s.as_bytes(), 9);
+    format!("z{}", URL_SAFE_NO_PAD.encode(z))
+}
+pub fn link(doc: &Doc) -> String {
+    format!("{PAGE}#c={}", share(doc))
 }
 
+/// The circuit of a link. Versions before 5.2 wrote it without compressing.
 pub fn unshare(s: &str) -> Option<Doc> {
+    if let Some(z) = s.strip_prefix('z') {
+        let b = URL_SAFE_NO_PAD.decode(z).ok()?;
+        let b = miniz_oxide::inflate::decompress_to_vec_with_limit(&b, 8 << 20).ok()?;
+        return serde_json::from_slice(&b).ok();
+    }
     let b = s.as_bytes();
     let (mut o, mut i) = (vec![], 0);
     while i < b.len() {

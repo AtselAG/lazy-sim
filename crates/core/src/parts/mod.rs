@@ -149,8 +149,24 @@ pub fn lv(n: &str) -> String {
 /// Peripheral data a chip's program can read (sensors with a digital protocol).
 #[derive(Clone, Debug, PartialEq)]
 pub enum Dev {
-    Sonar { trig: u16, echo: u16, d: f64 },
-    Dht { pin: u16, t: f64, h: f64 },
+    Sonar {
+        trig: u16,
+        echo: u16,
+        d: f64,
+    },
+    Dht {
+        pin: u16,
+        t: f64,
+        h: f64,
+    },
+    /// A sensor on the I2C bus: what it measures goes in `v`, in the order its model expects.
+    I2c {
+        kind: &'static str,
+        sda: u16,
+        scl: u16,
+        addr: i64,
+        v: [f64; 7],
+    },
 }
 /// Raw waveforms for parts that decode them after the run (servo, stepper, LCD).
 pub struct Post<'a> {
@@ -661,7 +677,7 @@ pub fn tabs() -> Vec<Tab> {
             id: "micros",
             name: ("Micros", "Micros"),
             groups: vec![
-                g("AVR", "AVR", &["atmega328p", "atmega2560", "attiny85"]),
+                g("AVR", "AVR", &["atmega328p", "atmega2560", "atmega32", "atmega16", "attiny85"]),
                 g("PIC", "PIC", &["pic16f877a", "pic16f887", "pic16f628a", "pic18f4550"]),
                 g("ESP", "ESP", &["esp32", "esp32s3", "esp32c3", "esp8266"]),
                 g("ARM", "ARM", &["stm32f103", "stm32f411", "rp2040"]),
@@ -671,6 +687,7 @@ pub fn tabs() -> Vec<Tab> {
             id: "sensors",
             name: ("Sensores", "Sensors"),
             groups: vec![
+                g("Por I²C", "On I²C", &["mpu6050", "bmp280", "ds1307"]),
                 g("Ambiente", "Environment", &["tmp36", "dht22", "ldr", "ntc", "soil", "gas"]),
                 g("Presencia", "Presence", &["hcsr04", "pir", "irobst", "touch"]),
                 g("Mando", "Controls", &["joystick", "pot", "keypad", "button"]),

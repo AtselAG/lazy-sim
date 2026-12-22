@@ -6,7 +6,6 @@ use super::*;
 const ROOM: usize = 64_000;
 const MAIN: usize = 400_000;
 const SLICE: f64 = 1e-3;
-type Back = (usize, usize, u32);
 enum Fr<'a> {
     Body(&'a [(u32, St)], usize),
     While(&'a N, &'a St),
@@ -18,6 +17,7 @@ enum Fr<'a> {
 }
 struct Task<'a> {
     fr: Vec<Fr<'a>>,
+    fun: usize,
     fb: usize,
     top: usize,
     lim: usize,
@@ -73,6 +73,7 @@ impl<'a> Vm<'a> {
         let (fb, end) = (self.fb, self.top);
         self.sched.all.push(Task {
             fr,
+            fun: self.fun,
             fb,
             top: end,
             lim: top + MAIN,
@@ -102,6 +103,7 @@ impl<'a> Vm<'a> {
                 let t = &mut s.all[k];
                 t.ran = s.turn;
                 s.lim = t.lim;
+                self.fun = t.fun;
                 self.fb = t.fb;
                 self.top = t.top;
                 self.depth = t.depth;
@@ -138,6 +140,7 @@ impl<'a> Vm<'a> {
             let (fb, top, depth, line) = (self.fb, self.top, self.depth, self.line);
             let t = &mut self.sched.all[k];
             t.fr = fr;
+            t.fun = self.fun;
             t.fb = fb;
             t.top = top;
             t.depth = depth;
@@ -155,7 +158,10 @@ impl<'a> Vm<'a> {
                 if let Some((l, s)) = v.get(*i) {
                     *i += 1;
                     if *l > 0 {
-                        self.line = *l
+                        self.line = *l;
+                        if !matches!(s, St::Block(_) | St::Label(_) | St::Nop | St::Do(..)) {
+                            self.mark(*l, false)
+                        }
                     }
                     return self.begin(fr, s);
                 }
@@ -366,9 +372,11 @@ impl<'a> Vm<'a> {
                 if let Some((o, _, Some(k))) = f.cells.first() {
                     self.set(fb + o, *k, a[3].clone())?
                 }
+                let fun = n(0) as usize - 1;
                 let core = if b == B::xTaskCreatePinnedToCore { n(6) & 1 } else { 0 };
                 self.sched.all.push(Task {
-                    fr: vec![Fr::Call((fb, fb, f.line)), Fr::Body(v, 0)],
+                    fr: vec![Fr::Call((fb, fb, f.line, fun, 0)), Fr::Body(v, 0)],
+                    fun,
                     fb,
                     top,
                     lim: fb + ROOM,

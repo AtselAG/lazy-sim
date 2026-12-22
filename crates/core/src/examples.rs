@@ -274,6 +274,42 @@ pub fn all() -> Vec<Example> {
         ("Puente H con L293D", "El motor cambia de sentido cada medio segundo"),
         ("H-bridge with an L293D", "The motor reverses every half second"),
     ));
+    let mut b = B::new("4");
+    let u = b.p(
+        "atmega328p",
+        12,
+        12,
+        0,
+        &[("code", &code("atmega328p", "Reloj con DS1307 y LCD", "Clock with DS1307 and LCD"))],
+    );
+    let l = b.p("lcdi2c", 36, 8, 0, &[]);
+    let r = b.p("ds1307", 30, 18, 0, &[]);
+    b.ties(u, &[("VCC", "5V"), ("GND", "GND"), ("A4 PC4", "SDA"), ("A5 PC5", "SCL")]);
+    b.ties(l, &[("VCC", "5V"), ("GND", "GND"), ("SDA", "SDA"), ("SCL", "SCL")]);
+    b.ties(r, &[("VCC", "5V"), ("GND", "GND"), ("SDA", "SDA"), ("SCL", "SCL")]);
+    v.push(b.done(
+        "clock",
+        "mcu",
+        ("Reloj con DS1307 y LCD", "Los dos comparten el bus I²C"),
+        ("Clock with DS1307 and LCD", "Both share the I²C bus"),
+    ));
+    let mut b = B::new("4");
+    let u = b.p(
+        "atmega328p",
+        12,
+        12,
+        0,
+        &[("code", &code("atmega328p", "Inclinación (MPU6050)", "Tilt (MPU6050)"))],
+    );
+    let m = b.p("mpu6050", 32, 12, 0, &[]);
+    b.ties(u, &[("VCC", "5V"), ("GND", "GND"), ("A4 PC4", "SDA"), ("A5 PC5", "SCL")]);
+    b.ties(m, &[("VCC", "5V"), ("GND", "GND"), ("SDA", "SDA"), ("SCL", "SCL")]);
+    v.push(b.done(
+        "tilt",
+        "mcu",
+        ("Inclinación con MPU6050", "Cambia su aceleración y mira la consola"),
+        ("Tilt with MPU6050", "Change its acceleration and watch the console"),
+    ));
     let mut b = B::new("2");
     let u = b.p("esp32", 12, 12, 0, &[("code", &code("esp32", "Pantalla OLED", "OLED display"))]);
     b.ties(u, &[("3V3", "3.3V"), ("IO21", "SDA"), ("IO22", "SCL")]);
