@@ -1,4 +1,4 @@
-//! The Circuit Sim interface.
+//! The Lazy Sim interface.
 //!
 //! - [`cx`]: how panels read and change the editor.
 //! - [`stage`]: the sheet, its pointer events and the frame loop.

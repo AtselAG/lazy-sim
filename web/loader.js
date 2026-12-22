@@ -6,7 +6,7 @@ const hide = () => { const b = document.getElementById('boot'); if (b) b.remove(
 window.csFatal = (s) => {
   const f = document.getElementById('fatal');
   f.hidden = false;
-  f.textContent = 'Circuit Sim se detuvo: ' + s + '\nTu circuito está guardado. Recarga la página para seguir.';
+  f.textContent = 'Lazy Sim se detuvo: ' + s + '\nTu circuito está guardado. Recarga la página para seguir.';
   hide();
 };
 document.fonts.load('12px "JetBrains Mono"').catch(() => {});

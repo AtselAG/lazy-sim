@@ -1,4 +1,4 @@
-# Circuit Sim
+# Lazy Sim
 
 Simulador de circuitos que corre completo en el navegador: dibujas en una hoja, ngspice resuelve el circuito y ves corrientes, voltajes y formas de onda sobre el mismo dibujo. También corre programas en C de microcontroladores conectados al circuito.
 

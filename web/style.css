@@ -1,4 +1,4 @@
-/* Circuit Sim. Colours come from the theme (crates/web/src/theme.rs) as CSS variables.
+/* Lazy Sim. Colours come from the theme (crates/web/src/theme.rs) as CSS variables.
    Everything floats over the sheet: pills for actions, panels for content. */
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #16181d; }

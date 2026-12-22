@@ -74,6 +74,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: circuit-sim
+          name: lazy-sim
           path: dist/site
           if-no-files-found: error

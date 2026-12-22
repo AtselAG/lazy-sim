@@ -1,4 +1,4 @@
-//! Circuit Sim core: documents, the part registry, netlists for ngspice and everything computed from the
+//! Lazy Sim core: documents, the part registry, netlists for ngspice and everything computed from the
 //! results. No UI and no browser code, so all of it is testable with `cargo test`.
 pub mod analysis;
 pub mod boolean;

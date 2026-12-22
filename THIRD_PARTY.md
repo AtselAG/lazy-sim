@@ -1,6 +1,6 @@
 # Componentes de terceros
 
-El código propio de Circuit Sim es GPL-3.0-or-later. Esto es lo que usa de otros y conserva su licencia. «Verificado» dice de dónde salió el dato.
+El código propio de Lazy Sim es GPL-3.0-or-later. Esto es lo que usa de otros y conserva su licencia. «Verificado» dice de dónde salió el dato.
 
 | Componente | Uso | Licencia | Verificado |
 | --- | --- | --- | --- |
@@ -24,4 +24,4 @@ La librería que cada persona carga conserva su propia licencia y no forma parte
 
 ## Al publicar la página
 
-La página es una copia de Circuit Sim y de ngspice. Quien la reciba tiene derecho a los avisos de `licenses.txt` y al código fuente correspondiente: la página enlaza a los dos desde Ayuda.
+La página es una copia de Lazy Sim y de ngspice. Quien la reciba tiene derecho a los avisos de `licenses.txt` y al código fuente correspondiente: la página enlaza a los dos desde Ayuda.

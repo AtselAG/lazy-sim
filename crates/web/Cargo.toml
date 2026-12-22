@@ -3,7 +3,7 @@ name = "cs-web"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "The Circuit Sim interface: Leptos for the panels, Canvas 2D for the sheet"
+description = "The Lazy Sim interface: Leptos for the panels, Canvas 2D for the sheet"
 
 [lib]
 crate-type = ["cdylib"]

@@ -2,6 +2,7 @@
 use cs_core::doc::Doc;
 use serde::{Deserialize, Serialize};
 
+/// The old name of the program. It stays, so the files people already saved still open.
 pub const FORMAT: &str = "circuit-sim";
 /// Raise this when a change needs a step in [`upgrade`].
 pub const VERSION: u32 = 1;
@@ -18,7 +19,7 @@ struct File {
 pub enum Fail {
     /// Not a circuit at all.
     Unknown,
-    /// Written by a newer Circuit Sim.
+    /// Written by a newer Lazy Sim.
     Newer(u32),
 }
 

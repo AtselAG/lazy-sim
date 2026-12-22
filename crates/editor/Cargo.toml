@@ -3,7 +3,7 @@ name = "cs-editor"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "Editor state and actions of Circuit Sim. No interface and no browser calls."
+description = "Editor state and actions of Lazy Sim. No interface and no browser calls."
 
 [dependencies]
 cs-core.workspace = true

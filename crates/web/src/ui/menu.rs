@@ -138,7 +138,7 @@ pub fn Menu(cx: Cx) -> impl IntoView {
         <div class="menu" class:deep=move || deep.get() role="dialog" aria-modal="true" aria-label=t("Menú", "Menu")>
             <nav>
                 <div class="brand">
-                    <b>"Circuit Sim"</b>
+                    <b>"Lazy Sim"</b>
                     <Tool icon="close" name=t("Ir a la hoja (Esc)", "Go to the sheet (Esc)") run=move |_| back() />
                 </div>
                 {SECTIONS.into_iter().map(row).collect_view()}

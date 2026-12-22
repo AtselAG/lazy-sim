@@ -146,6 +146,7 @@ pub struct Open {
     pub info: bool,
 }
 
+// These keys keep the old name of the program, so nobody loses saved circuits.
 const NOW: &str = "circuitsim.now";
 const PROJECTS: &str = "circuitsim.projects";
 /// Models the person imported.
