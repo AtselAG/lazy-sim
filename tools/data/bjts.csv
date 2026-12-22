@@ -1,0 +1,32 @@
+name,maker,type,hfe,ic,vce,drop,ic2,vbe,ic_vbe,vbe2,ic_vbe2,vcesat,ic_sat,ib_sat,ft_mhz,ic_ft,cob_pf,vcb,cib_pf,veb,ts_ns,vceo,icmax,checked,source
+2N3904,onsemi,npn,100..300,0.01,1,0.3,0.1,0.65..0.85,0.01,,,0.2,0.01,0.001,300,0.01,4,5,8,0.5,200,40,0.2,hfe drop vbe vcesat ft_mhz cob_pf cib_pf ts_ns vceo icmax,https://www.montana.edu/aolson/ee503/2N3903-D_onsemi.pdf
+2N3906,onsemi,pnp,100..300,0.01,1,0.3,0.1,0.65..0.85,0.01,,,0.25,0.01,0.001,250,0.01,4.5,5,10,0.5,225,40,0.2,hfe drop vbe vcesat ft_mhz cob_pf cib_pf ts_ns vceo icmax,https://pages.hmc.edu/brake/class/e155/fa23/assets/doc/2N3906-D.pdf
+2N2222,Philips,npn,100..300,0.15,10,0.3,0.5,0.85,0.15,,,0.4,0.15,0.015,250,0.02,8,10,25,0.5,225,30,0.8,,
+2N2222A,Philips,npn,100..300,0.15,10,0.4,0.5,0.85,0.15,,,0.3,0.15,0.015,300,0.02,8,10,25,0.5,225,40,0.8,,
+P2N2222A,onsemi,npn,100..300,0.15,10,0.4,0.5,0.6..1.2,0.15,,,0.3,0.15,0.015,300,0.02,8,10,25,0.5,225,40,0.6,hfe drop vbe vcesat ft_mhz cob_pf cib_pf ts_ns vceo icmax,https://www.onsemi.com/pdf/datasheet/p2n2222a-d.pdf
+2N2907A,Philips,pnp,100..300,0.15,10,0.5,0.5,0.85,0.15,,,0.4,0.15,0.015,200,0.05,8,10,30,2,80,60,0.6,,
+MPS2907A,onsemi,pnp,100..300,0.15,10,0.5,0.5,0.85,0.15,,,0.4,0.15,0.015,200,0.05,8,10,30,2,80,60,0.6,hfe drop vcesat ft_mhz cob_pf cib_pf ts_ns vceo icmax,https://www.onsemi.com/download/data-sheet/pdf/mps2907a-d.pdf
+2N4401,onsemi,npn,100..300,0.15,1,0.4,0.5,0.75..0.95,0.15,,,0.4,0.15,0.015,250,0.02,6.5,5,30,0.5,225,40,0.6,,
+2N4403,onsemi,pnp,100..300,0.15,2,0.2,0.5,0.75..0.95,0.15,,,0.4,0.15,0.015,200,0.02,8.5,10,30,0.5,225,40,0.6,,
+2N5551,onsemi,npn,80..250,0.01,5,0.375,0.05,0.72,0.01,,,0.15,0.01,0.001,100..300,0.01,6,10,20,0.5,,160,0.6,,
+2N5401,onsemi,pnp,60..240,0.01,5,0.83,0.05,0.72,0.01,,,0.2,0.01,0.001,100..300,0.01,6,10,,,,150,0.6,,
+BC546B,onsemi,npn,290,0.002,5,0.5,0.1,0.66,0.002,,,0.09,0.01,0.0005,300,0.01,1.7,10,10,0.5,,65,0.1,vcesat ft_mhz cob_pf cib_pf vceo icmax hfe,https://www.onsemi.com/download/data-sheet/pdf/bc546-d.pdf
+BC547B,onsemi,npn,290,0.002,5,0.5,0.1,0.66,0.002,,,0.09,0.01,0.0005,300,0.01,1.7,10,10,0.5,,45,0.1,vcesat ft_mhz cob_pf cib_pf vceo icmax hfe,https://www.onsemi.com/download/data-sheet/pdf/bc546-d.pdf
+BC547C,onsemi,npn,520,0.002,5,0.5,0.1,0.66,0.002,,,0.09,0.01,0.0005,300,0.01,1.7,10,10,0.5,,45,0.1,vcesat ft_mhz cob_pf cib_pf vceo icmax hfe,https://www.onsemi.com/download/data-sheet/pdf/bc546-d.pdf
+BC548B,onsemi,npn,290,0.002,5,0.5,0.1,0.66,0.002,,,0.09,0.01,0.0005,300,0.01,1.7,10,10,0.5,,30,0.1,vcesat ft_mhz cob_pf cib_pf vceo icmax hfe,https://www.onsemi.com/download/data-sheet/pdf/bc546-d.pdf
+BC549C,onsemi,npn,420..800,0.002,5,0.5,0.1,0.66,0.002,,,0.09,0.01,0.0005,300,0.01,3.5,10,9,0.5,,30,0.1,hfe vbe ft_mhz cob_pf vceo icmax,https://www.onsemi.com/download/data-sheet/pdf/bc550-d.pdf
+BC550C,onsemi,npn,420..800,0.002,5,0.5,0.1,0.66,0.002,,,0.09,0.01,0.0005,300,0.01,3.5,10,9,0.5,,45,0.1,hfe vbe ft_mhz cob_pf vceo icmax,https://www.onsemi.com/download/data-sheet/pdf/bc550-d.pdf
+BC556B,onsemi,pnp,290,0.002,5,0.5,0.1,0.62,0.002,,,0.075,0.01,0.0005,280,0.01,3.0,10,10,0.5,,65,0.1,hfe vbe vcesat ft_mhz cob_pf vceo icmax,https://www.onsemi.com/pdf/datasheet/bc556b-d.pdf
+BC557B,onsemi,pnp,290,0.002,5,0.5,0.1,0.62,0.002,,,0.075,0.01,0.0005,320,0.01,3.0,10,10,0.5,,45,0.1,hfe vbe vcesat ft_mhz cob_pf vceo icmax,https://www.onsemi.com/pdf/datasheet/bc556b-d.pdf
+BC557C,onsemi,pnp,500,0.002,5,0.5,0.1,0.62,0.002,,,0.075,0.01,0.0005,320,0.01,3.0,10,10,0.5,,45,0.1,hfe vbe vcesat ft_mhz cob_pf vceo icmax,https://www.onsemi.com/pdf/datasheet/bc556b-d.pdf
+BC558B,onsemi,pnp,290,0.002,5,0.5,0.1,0.62,0.002,,,0.075,0.01,0.0005,360,0.01,3.0,10,10,0.5,,30,0.1,hfe vbe vcesat ft_mhz cob_pf vceo icmax,https://www.onsemi.com/pdf/datasheet/bc556b-d.pdf
+BC337-25,onsemi,npn,160..400,0.1,1,0.6,0.3,0.75,0.1,,,0.7,0.5,0.05,210,0.01,10,10,,,,45,0.8,,
+BC327-25,onsemi,pnp,160..400,0.1,1,0.6,0.3,0.75,0.1,,,0.7,0.5,0.05,260,0.01,11,10,,,,45,0.8,,
+BD139,onsemi,npn,40..250,0.15,2,0.625,0.5,0.68,0.05,0.85,0.5,0.5,0.5,0.05,190,0.05,,,,,,80,1.5,hfe drop vcesat vceo icmax,https://www.onsemi.com/download/data-sheet/pdf/bd139-d.pdf
+BD140,onsemi,pnp,40..250,0.15,2,0.625,0.5,0.68,0.05,0.85,0.5,0.5,0.5,0.05,160,0.05,,,,,,80,1.5,,
+TIP31C,onsemi,npn,55,1,4,0.4,3,0.62,0.1,1.0,3,1.2,3,0.375,3,0.5,,,,,,100,3,hfe drop vcesat ft_mhz vceo icmax,https://www.onsemi.com/pdf/datasheet/tip31c-d.pdf
+TIP32C,onsemi,pnp,55,1,4,0.4,3,0.62,0.1,1.0,3,1.2,3,0.375,3,0.5,,,,,,100,3,,
+TIP41C,Fairchild,npn,67,0.3,4,0.5,3,0.6,0.1,1.2,6,1.5,6,0.6,3,0.5,,,,,,100,6,hfe drop vcesat ft_mhz vceo icmax,https://www-users.york.ac.uk/~mjf5/bug_lift/Datasheets/TIP41C.pdf
+TIP42C,Fairchild,pnp,67,0.3,4,0.5,3,0.6,0.1,1.2,6,1.5,6,0.6,3,0.5,,,,,,100,6,,
+2N3055,onsemi,npn,20..70,4,4,0.25,10,0.6,0.1,1.0,4,1.1,4,0.4,2.5,0.5,,,,,,60,15,hfe drop vcesat ft_mhz vceo icmax,https://www.onsemi.com/download/data-sheet/pdf/2n3055-d.pdf
+MJ2955,onsemi,pnp,20..70,4,4,0.25,10,0.6,0.1,1.0,4,1.1,4,0.4,2.5,0.5,,,,,,60,15,hfe drop vcesat ft_mhz vceo icmax,https://www.onsemi.com/download/data-sheet/pdf/2n3055-d.pdf

@@ -1,0 +1,140 @@
+1N4001|onsemi|d|is=1.743e-08 n=1.9 rs=0.05205 cjo=3.139e-11 vj=0.75 m=0.4 tt=4.933e-06 bv=55 ibv=1e-05|I=1;V=50
+1N4002|onsemi|d|is=1.743e-08 n=1.9 rs=0.05205 cjo=3.139e-11 vj=0.75 m=0.4 tt=4.933e-06 bv=110 ibv=1e-05|I=1;V=100
+1N4003|onsemi|d|is=1.743e-08 n=1.9 rs=0.05205 cjo=3.139e-11 vj=0.75 m=0.4 tt=4.933e-06 bv=220 ibv=1e-05|I=1;V=200
+1N4004|onsemi|d|is=1.743e-08 n=1.9 rs=0.05205 cjo=3.139e-11 vj=0.75 m=0.4 tt=4.933e-06 bv=440 ibv=1e-05|I=1;V=400
+1N4005|onsemi|d|is=1.743e-08 n=1.9 rs=0.05205 cjo=3.139e-11 vj=0.75 m=0.4 tt=4.933e-06 bv=660 ibv=1e-05|I=1;V=600
+1N4006|onsemi|d|is=1.743e-08 n=1.9 rs=0.05205 cjo=3.139e-11 vj=0.75 m=0.4 tt=4.933e-06 bv=880 ibv=1e-05|I=1;V=800
+1N4007|onsemi|d|is=1.743e-08 n=1.9 rs=0.05205 cjo=3.139e-11 vj=0.75 m=0.4 tt=4.933e-06 bv=1100 ibv=1e-05|I=1;V=1000
+1N4148|Vishay|d|is=6.324e-09 n=1.9 rs=1.854 cjo=4e-12 vj=0.75 m=0.4 tt=2.595e-08 bv=110 ibv=1e-05|I=0.15;V=100
+1N4728A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=3.262 ibv=0.076 nbv=27.91 vj=0.75 m=0.4|I=0.303
+1N4729A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=3.566 ibv=0.069 nbv=25.34 vj=0.75 m=0.4|I=0.2778
+1N4730A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=3.868 ibv=0.064 nbv=21.03 vj=0.75 m=0.4|I=0.2564
+1N4731A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=4.271 ibv=0.058 nbv=19.06 vj=0.75 m=0.4|I=0.2326
+1N4732A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=4.673 ibv=0.053 nbv=15.37 vj=0.75 m=0.4|I=0.2128
+1N4733A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=5.075 ibv=0.049 nbv=12.31 vj=0.75 m=0.4|I=0.1961
+1N4734A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=5.577 ibv=0.045 nbv=7.829 vj=0.75 m=0.4|I=0.1786
+1N4735A|Fairchild|zener|is=6.841e-16 n=1.3 rs=0.4 bv=6.184 ibv=0.041 nbv=2.536 vj=0.75 m=0.4|I=0.1613
+1N4736A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=6.781 ibv=0.037 nbv=4.292 vj=0.75 m=0.4|I=0.1471
+1N4737A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=7.483 ibv=0.034 nbv=4.601 vj=0.75 m=0.4|I=0.1333
+1N4738A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=8.184 ibv=0.031 nbv=4.794 vj=0.75 m=0.4|I=0.122
+1N4739A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=9.086 ibv=0.028 nbv=4.871 vj=0.75 m=0.4|I=0.1099
+1N4740A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=9.988 ibv=0.025 nbv=6.283 vj=0.75 m=0.4|I=0.1
+1N4741A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=10.99 ibv=0.023 nbv=6.669 vj=0.75 m=0.4|I=0.09091
+1N4742A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=11.99 ibv=0.021 nbv=6.901 vj=0.75 m=0.4|I=0.08333
+1N4743A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=12.99 ibv=0.019 nbv=6.979 vj=0.75 m=0.4|I=0.07692
+1N4744A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=14.99 ibv=0.017 nbv=8.873 vj=0.75 m=0.4|I=0.06667
+1N4745A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=15.99 ibv=0.0155 nbv=9.289 vj=0.75 m=0.4|I=0.0625
+1N4746A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=17.99 ibv=0.014 nbv=10.55 vj=0.75 m=0.4|I=0.05556
+1N4747A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=19.99 ibv=0.0125 nbv=10.39 vj=0.75 m=0.4|I=0.05
+1N4748A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=21.99 ibv=0.0115 nbv=10 vj=0.75 m=0.4|I=0.04545
+1N4749A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=23.99 ibv=0.0105 nbv=9.946 vj=0.75 m=0.4|I=0.04167
+1N4750A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=27 ibv=0.0095 nbv=12.67 vj=0.75 m=0.4|I=0.03704
+1N4751A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=30 ibv=0.0085 nbv=12.98 vj=0.75 m=0.4|I=0.03333
+1N4752A|Fairchild|zener|is=1.24e-15 n=1.3 rs=0.5 bv=33 ibv=0.0075 nbv=12.9 vj=0.75 m=0.4|I=0.0303
+1N5401|onsemi|d|is=4.438e-08 n=1.9 rs=0.01133 cjo=6.277e-11 vj=0.75 m=0.4 tt=4.933e-06 bv=110 ibv=1e-05|I=3;V=100
+1N5404|onsemi|d|is=4.438e-08 n=1.9 rs=0.01133 cjo=6.277e-11 vj=0.75 m=0.4 tt=4.933e-06 bv=440 ibv=1e-05|I=3;V=400
+1N5408|onsemi|d|is=4.438e-08 n=1.9 rs=0.01133 cjo=6.277e-11 vj=0.75 m=0.4 tt=4.933e-06 bv=1100 ibv=1e-05|I=3;V=1000
+1N5817|onsemi|schottky|is=1.006e-06 n=1.05 rs=0.07496 cjo=2.302e-10 vj=0.75 m=0.4 bv=22 ibv=0.0001 eg=0.69 xti=2|I=1;V=20
+1N5818|onsemi|schottky|is=1.006e-06 n=1.05 rs=0.175 cjo=2.302e-10 vj=0.75 m=0.4 bv=33 ibv=0.0001 eg=0.69 xti=2|I=1;V=30
+1N5819|onsemi|schottky|is=8.2e-07 n=1.05 rs=0.2194 cjo=2.302e-10 vj=0.75 m=0.4 bv=44 ibv=0.0001 eg=0.69 xti=2|I=1;V=40
+1N5820|Diodes Inc.|schottky|is=2.882e-05 n=1.05 rs=0.05375 cjo=4.185e-10 vj=0.75 m=0.4 bv=22 ibv=0.0001 eg=0.69 xti=2|I=3;V=20
+1N5821|Diodes Inc.|schottky|is=1.767e-05 n=1.05 rs=0.05765 cjo=4.185e-10 vj=0.75 m=0.4 bv=33 ibv=0.0001 eg=0.69 xti=2|I=3;V=30
+1N5822|Diodes Inc.|schottky|is=1.084e-05 n=1.05 rs=0.06156 cjo=4.185e-10 vj=0.75 m=0.4 bv=44 ibv=0.0001 eg=0.69 xti=2|I=3;V=40
+1N914|onsemi|d|is=6.324e-09 n=1.9 rs=1.854 cjo=4e-12 vj=0.75 m=0.4 tt=2.595e-08 bv=110 ibv=1e-05|I=0.2;V=100
+2N2222|Philips|npn|is=1.202e-15 bf=237.7 vaf=100 ikf=0.3 br=4 rb=10 rc=2.428 cjc=1.926e-11 vjc=0.75 mjc=0.33 cje=2.959e-11 vje=0.75 mje=0.33 tf=5.017e-10 tr=2.25e-07|Vce=30;Ic=0.8
+2N2222A|Philips|npn|is=1.202e-15 bf=237.7 vaf=100 ikf=0.3 br=4 rb=10 rc=1.761 cjc=1.926e-11 vjc=0.75 mjc=0.33 cje=2.959e-11 vje=0.75 mje=0.33 tf=4.023e-10 tr=2.25e-07|Vce=40;Ic=0.8
+2N2907A|Philips|pnp|is=1.202e-15 bf=224.9 vaf=60 ikf=0.3 br=4 rb=10 rc=2.427 cjc=1.926e-11 vjc=0.75 mjc=0.33 cje=4.606e-11 vje=0.75 mje=0.33 tf=6.327e-10 tr=8e-08|Vce=60;Ic=0.6
+2N3055|onsemi|npn|is=8.529e-12 bf=54.33 vaf=100 ikf=8 br=4 rb=2.666 rc=0.2644 vjc=0.75 mjc=0.33 vje=0.75 mje=0.33 tf=5.992e-08 tr=5.992e-07|Vce=60;Ic=15
+2N3819|Central|njf|vto=-2.828 beta=0.0007906 lambda=0.007906 cgs=4e-12 cgd=1.833e-11 pb=0.75 is=1e-14|Vds=25
+2N3904|onsemi|npn|is=4.463e-15 bf=233.1 vaf=100 ikf=0.02857 br=4 rb=10 rc=16.43 cjc=7.834e-12 vjc=0.75 mjc=0.33 cje=9.469e-12 vje=0.75 mje=0.33 tf=3.417e-10 tr=2e-07|Vce=40;Ic=0.2
+2N3906|onsemi|pnp|is=4.463e-15 bf=232.7 vaf=60 ikf=0.02857 br=4 rb=10 rc=21.43 cjc=8.813e-12 vjc=0.75 mjc=0.33 cje=1.184e-11 vje=0.75 mje=0.33 tf=4.093e-10 tr=2.25e-07|Vce=40;Ic=0.2
+2N4401|onsemi|npn|is=1.51e-15 bf=259 vaf=100 ikf=0.3 br=4 rb=10 rc=2.428 cjc=1.273e-11 vjc=0.75 mjc=0.33 cje=3.551e-11 vje=0.75 mje=0.33 tf=4.953e-10 tr=2.25e-07|Vce=40;Ic=0.6
+2N4403|onsemi|pnp|is=1.51e-15 bf=254.3 vaf=60 ikf=0.3 br=4 rb=10 rc=2.428 cjc=2.047e-11 vjc=0.75 mjc=0.33 cje=3.551e-11 vje=0.75 mje=0.33 tf=6.351e-10 tr=2.25e-07|Vce=40;Ic=0.6
+2N5401|onsemi|pnp|is=8.579e-15 bf=118 vaf=60 ikf=0.1853 br=4 rb=10 rc=16.34 cjc=1.445e-11 vjc=0.75 mjc=0.33 vje=0.75 mje=0.33 tf=8.364e-10 tr=8.364e-09|Vce=150;Ic=0.6
+2N5457|onsemi|njf|vto=-1.732 beta=0.001 lambda=0.003333 cgs=3e-12 cgd=6.874e-12 pb=0.75 is=1e-14|Vds=25
+2N5458|onsemi|njf|vto=-2.646 beta=0.0008571 lambda=0.001667 cgs=3e-12 cgd=6.874e-12 pb=0.75 is=1e-14|Vds=25
+2N5459|onsemi|njf|vto=-4 beta=0.0005625 lambda=0.001111 cgs=3e-12 cgd=6.874e-12 pb=0.75 is=1e-14|Vds=25
+2N5460|Motorola|pjf|vto=-2.121 beta=0.0004969 lambda=0.005 cgs=4e-12 cgd=4.583e-12 pb=0.75 is=1e-14|Vds=40
+2N5461|Motorola|pjf|vto=-2.739 beta=0.0005657 lambda=0.005 cgs=4e-12 cgd=4.583e-12 pb=0.75 is=1e-14|Vds=40
+2N5462|Motorola|pjf|vto=-4.025 beta=0.0004938 lambda=0.005 cgs=4e-12 cgd=4.583e-12 pb=0.75 is=1e-14|Vds=40
+2N5551|onsemi|npn|is=1.221e-14 bf=203.4 vaf=100 ikf=0.02 br=4 rb=10 rc=11.38 cjc=1.445e-11 vjc=0.75 mjc=0.33 cje=2.367e-11 vje=0.75 mje=0.33 tf=5.06e-10 tr=5.06e-09|Vce=160;Ic=0.6
+2N7000|onsemi|nmos|vto=2.1 kp=0.2898 rd=0.5636 rs=0.1879 rg=2 lambda=0.01 cgs=1.6e-11 cgdmin=4e-12 cgdmax=2e-11 cjo=4.102e-11 vj=0.75 m=0.5 is=1.927e-16 bv=66 ibv=0.00025|Vds=60;Id=0.2;Ron=1.2
+2N7002|onsemi|nmos|vto=2.1 kp=0.2898 rd=0.5636 rs=0.1879 rg=2 lambda=0.01 cgs=1.6e-11 cgdmin=4e-12 cgdmax=2e-11 cjo=4.102e-11 vj=0.75 m=0.5 is=1.927e-16 bv=66 ibv=0.00025|Vds=60;Id=0.115;Ron=1.2
+AO3400A|Alpha & Omega|nmos|vto=1.05 kp=129.6 rd=0.01285 rs=0.004284 rg=2 lambda=0.01 cgs=5.8e-10 cgdmin=5e-11 cgdmax=6.3e-10 cjo=1.146e-10 vj=0.75 m=0.5 is=1.764e-12 tt=1.226e-08 bv=33 ibv=0.00025|Vds=30;Id=5.7;Ron=0.018
+AO3401A|Alpha & Omega|pmos|vto=-0.9 kp=51.84 rd=0.02915 rs=0.009717 rg=2 lambda=0.01 cgs=5.9e-10 cgdmin=5.5e-11 cgdmax=6.45e-10 cjo=1.146e-10 vj=0.75 m=0.5 is=1.764e-12 tt=1.587e-08 bv=33 ibv=0.00025|Vds=30;Id=4;Ron=0.041
+BAT54|onsemi|schottky|is=3.927e-08 n=1.05 rs=1.194 cjo=1.067e-11 vj=0.75 m=0.4 tt=7.213e-09 bv=33 ibv=0.0001 eg=0.69 xti=2|I=0.2;V=30
+BAT85|Philips|schottky|is=1.596e-08 n=1.05 rs=3.75 cjo=1.403e-11 vj=0.75 m=0.4 tt=5.771e-09 bv=33 ibv=0.0001 eg=0.69 xti=2|I=0.2;V=30
+BC327-25|onsemi|pnp|is=3.828e-14 bf=377.6 vaf=60 ikf=0.2 br=4 rb=10 rc=1.327 cjc=2.648e-11 vjc=0.75 mjc=0.33 vje=0.75 mje=0.33 tf=5.177e-10 tr=5.177e-09|Vce=45;Ic=0.8
+BC337-25|onsemi|npn|is=3.828e-14 bf=378.3 vaf=100 ikf=0.2 br=4 rb=10 rc=1.327 cjc=2.408e-11 vjc=0.75 mjc=0.33 vje=0.75 mje=0.33 tf=6.625e-10 tr=6.625e-09|Vce=45;Ic=0.8
+BC546B|onsemi|npn|is=1.691e-14 bf=283.8 vaf=100 ikf=0.096 br=4 rb=10 rc=4.051 cjc=4.093e-12 vjc=0.75 mjc=0.33 cje=1.184e-11 vje=0.75 mje=0.33 tf=4.154e-10 tr=4.154e-09|Vce=65;Ic=0.1
+BC547B|onsemi|npn|is=1.691e-14 bf=283.8 vaf=100 ikf=0.096 br=4 rb=10 rc=4.051 cjc=4.093e-12 vjc=0.75 mjc=0.33 cje=1.184e-11 vje=0.75 mje=0.33 tf=4.154e-10 tr=4.154e-09|Vce=45;Ic=0.1
+BC547C|onsemi|npn|is=1.691e-14 bf=508.9 vaf=100 ikf=0.096 br=4 rb=10 rc=4.145 cjc=4.093e-12 vjc=0.75 mjc=0.33 cje=1.184e-11 vje=0.75 mje=0.33 tf=4.154e-10 tr=4.154e-09|Vce=45;Ic=0.1
+BC548B|onsemi|npn|is=1.691e-14 bf=283.8 vaf=100 ikf=0.096 br=4 rb=10 rc=4.051 cjc=4.093e-12 vjc=0.75 mjc=0.33 cje=1.184e-11 vje=0.75 mje=0.33 tf=4.154e-10 tr=4.154e-09|Vce=30;Ic=0.1
+BC549C|onsemi|npn|is=1.691e-14 bf=567.3 vaf=100 ikf=0.096 br=4 rb=10 rc=4.157 cjc=8.427e-12 vjc=0.75 mjc=0.33 cje=1.065e-11 vje=0.75 mje=0.33 tf=4.108e-10 tr=4.108e-09|Vce=30;Ic=0.1
+BC550C|onsemi|npn|is=1.691e-14 bf=567.3 vaf=100 ikf=0.096 br=4 rb=10 rc=4.157 cjc=8.427e-12 vjc=0.75 mjc=0.33 cje=1.065e-11 vje=0.75 mje=0.33 tf=4.108e-10 tr=4.108e-09|Vce=45;Ic=0.1
+BC556B|onsemi|pnp|is=7.937e-14 bf=276.2 vaf=60 ikf=0.096 br=4 rb=10 rc=2.545 cjc=7.223e-12 vjc=0.75 mjc=0.33 cje=1.184e-11 vje=0.75 mje=0.33 tf=4.424e-10 tr=4.424e-09|Vce=65;Ic=0.1
+BC557B|onsemi|pnp|is=7.937e-14 bf=276.2 vaf=60 ikf=0.096 br=4 rb=10 rc=2.545 cjc=7.223e-12 vjc=0.75 mjc=0.33 cje=1.184e-11 vje=0.75 mje=0.33 tf=3.781e-10 tr=3.781e-09|Vce=45;Ic=0.1
+BC557C|onsemi|pnp|is=7.937e-14 bf=476.3 vaf=60 ikf=0.096 br=4 rb=10 rc=2.637 cjc=7.223e-12 vjc=0.75 mjc=0.33 cje=1.184e-11 vje=0.75 mje=0.33 tf=3.781e-10 tr=3.781e-09|Vce=45;Ic=0.1
+BC558B|onsemi|pnp|is=7.937e-14 bf=276.2 vaf=60 ikf=0.096 br=4 rb=10 rc=2.545 cjc=7.223e-12 vjc=0.75 mjc=0.33 cje=1.184e-11 vje=0.75 mje=0.33 tf=3.28e-10 tr=3.28e-09|Vce=30;Ic=0.1
+BD139|onsemi|npn|is=2.131e-13 bf=132.9 vaf=100 ikf=0.4333 br=4 rb=11.53 rc=0.9225 vjc=0.75 mjc=0.33 vje=0.75 mje=0.33 tf=7.51e-10 tr=7.51e-09|Vce=80;Ic=1.5
+BD140|onsemi|pnp|is=2.131e-13 bf=131.8 vaf=60 ikf=0.4333 br=4 rb=11.43 rc=0.9224 vjc=0.75 mjc=0.33 vje=0.75 mje=0.33 tf=8.918e-10 tr=8.918e-09|Vce=80;Ic=1.5
+BS170|onsemi|nmos|vto=2 kp=0.1182 rd=0.5425 rs=0.1808 rg=2 lambda=0.01 cgs=1.7e-11 cgdmin=7e-12 cgdmax=2.4e-11 cjo=3.786e-11 vj=0.75 m=0.5 is=1.069e-15 bv=66 ibv=0.00025|Vds=60;Id=0.5;Ron=1.8
+BSS138|onsemi|nmos|vto=1.25 kp=0.419 rd=1.585 rs=0.5282 rg=2 lambda=0.01 cgs=1.077e-11 cgdmin=1.43e-12 cgdmax=1.22e-11 cjo=9.434e-12 vj=0.75 m=0.5 is=2.788e-17 bv=55 ibv=0.00025|Vds=50;Id=0.2;Ron=2.78
+BSS84|onsemi|pmos|vto=-1.7 kp=2.564 rd=0.8105 rs=0.2702 rg=2 lambda=0.01 cgs=6.8e-11 cgdmin=5e-12 cgdmax=7.3e-11 cjo=2.93e-11 vj=0.75 m=0.5 is=9.601e-15 bv=55 ibv=0.00025|Vds=50;Id=0.13;Ron=1.2
+BZX79-C10|Philips|zener|is=2.755e-14 n=1.3 rs=0.5 bv=9.998 ibv=0.005 nbv=1.45 cjo=9e-11 vj=0.75 m=0.4|I=0.05
+BZX79-C12|Philips|zener|is=2.755e-14 n=1.3 rs=0.5 bv=12 ibv=0.005 nbv=1.836 cjo=8.5e-11 vj=0.75 m=0.4|I=0.04167
+BZX79-C15|Philips|zener|is=2.755e-14 n=1.3 rs=0.5 bv=15 ibv=0.005 nbv=1.836 cjo=7.5e-11 vj=0.75 m=0.4|I=0.03333
+BZX79-C18|Philips|zener|is=2.755e-14 n=1.3 rs=0.5 bv=18 ibv=0.005 nbv=1.836 cjo=7e-11 vj=0.75 m=0.4|I=0.02778
+BZX79-C24|Philips|zener|is=2.755e-14 n=1.3 rs=0.5 bv=24 ibv=0.005 nbv=4.736 cjo=5.5e-11 vj=0.75 m=0.4|I=0.02083
+BZX79-C2V7|Philips|zener|is=2.755e-14 n=1.3 rs=0.5 bv=2.698 ibv=0.005 nbv=14.4 cjo=4.5e-10 vj=0.75 m=0.4|I=0.1852
+BZX79-C3V3|Philips|zener|is=2.755e-14 n=1.3 rs=0.5 bv=3.297 ibv=0.005 nbv=16.33 cjo=4.5e-10 vj=0.75 m=0.4|I=0.1515
+BZX79-C3V6|Philips|zener|is=2.755e-14 n=1.3 rs=0.5 bv=3.598 ibv=0.005 nbv=16.33 cjo=4.5e-10 vj=0.75 m=0.4|I=0.1389
+BZX79-C3V9|Philips|zener|is=2.755e-14 n=1.3 rs=0.5 bv=3.897 ibv=0.005 nbv=16.33 cjo=4.5e-10 vj=0.75 m=0.4|I=0.1282
+BZX79-C4V7|Philips|zener|is=2.755e-14 n=1.3 rs=0.5 bv=4.697 ibv=0.005 nbv=9.569 cjo=3e-10 vj=0.75 m=0.4|I=0.1064
+BZX79-C5V1|Philips|zener|is=2.755e-14 n=1.3 rs=0.5 bv=5.097 ibv=0.005 nbv=7.636 cjo=3e-10 vj=0.75 m=0.4|I=0.09804
+BZX79-C5V6|Philips|zener|is=2.755e-14 n=1.3 rs=0.5 bv=5.597 ibv=0.005 nbv=2.803 cjo=3e-10 vj=0.75 m=0.4|I=0.08929
+BZX79-C6V2|Philips|zener|is=2.755e-14 n=1.3 rs=0.5 bv=6.197 ibv=0.005 nbv=1.063 cjo=2e-10 vj=0.75 m=0.4|I=0.08065
+BZX79-C6V8|Philips|zener|is=2.755e-14 n=1.3 rs=0.5 bv=6.797 ibv=0.005 nbv=1.063 cjo=2e-10 vj=0.75 m=0.4|I=0.07353
+BZX79-C7V5|Philips|zener|is=2.755e-14 n=1.3 rs=0.5 bv=7.497 ibv=0.005 nbv=1.063 cjo=1.5e-10 vj=0.75 m=0.4|I=0.06667
+BZX79-C8V2|Philips|zener|is=2.755e-14 n=1.3 rs=0.5 bv=8.197 ibv=0.005 nbv=1.063 cjo=1.5e-10 vj=0.75 m=0.4|I=0.06098
+BZX79-C9V1|Philips|zener|is=2.755e-14 n=1.3 rs=0.5 bv=9.098 ibv=0.005 nbv=1.063 cjo=1.5e-10 vj=0.75 m=0.4|I=0.05495
+C503B-AAN|Cree|led|is=2.715e-18 n=2 rs=10.5 bv=5.5 ibv=1e-05|I=0.05;V=5
+C503B-BAN|Cree|led|is=1.52e-18 n=3 rs=16 bv=5.5 ibv=1e-05|I=0.03;V=5
+C503B-GAN|Cree|led|is=1.52e-18 n=3 rs=16 bv=5.5 ibv=1e-05|I=0.03;V=5
+C503B-RAN|Cree|led|is=2.715e-18 n=2 rs=10.5 bv=5.5 ibv=1e-05|I=0.05;V=5
+C503C-WAN|Cree|led|is=1.52e-18 n=3 rs=16 bv=5.5 ibv=1e-05|I=0.03;V=5
+FQP30N06L|Fairchild|nmos|vto=1.581 kp=23.87 rd=0.01646 rs=0.005487 rg=2 lambda=0.01 cgs=7.5e-10 cgdmin=5e-11 cgdmax=8e-10 cjo=1.289e-09 vj=0.75 m=0.5 is=5.18e-16 tt=8.656e-08 bv=66 ibv=0.00025|Vds=60;Id=32;Ron=0.027
+IRF3205|International Rectifier|nmos|vto=2.828 kp=30.44 rd=0.002468 rs=0.0008226 rg=2 lambda=0.01 cgs=3.036e-09 cgdmin=2.11e-10 cgdmax=3.247e-09 cjo=3.34e-09 vj=0.75 m=0.5 is=1.004e-15 tt=9.955e-08 bv=60.5 ibv=0.00025|Vds=55;Id=110;Ron=0.008
+IRF4905|International Rectifier|pmos|vto=-2.828 kp=12.16 rd=0.006017 rs=0.002006 rg=2 lambda=0.01 cgs=2.76e-09 cgdmin=6.4e-10 cgdmax=3.4e-09 cjo=4.453e-09 vj=0.75 m=0.5 is=2.697e-19 tt=1.284e-07 bv=60.5 ibv=0.00025|Vds=55;Id=74;Ron=0.02
+IRF520N|International Rectifier|nmos|vto=2.828 kp=1.245 rd=0.06029 rs=0.0201 rg=2 lambda=0.01 cgs=2.76e-10 cgdmin=5.4e-11 cgdmax=3.3e-10 cjo=2.227e-10 vj=0.75 m=0.5 is=9.227e-17 tt=1.428e-07 bv=110 ibv=0.00025|Vds=100;Id=9.7;Ron=0.2
+IRF530N|International Rectifier|nmos|vto=2.828 kp=13.8 rd=0.05968 rs=0.01989 rg=2 lambda=0.01 cgs=9.01e-10 cgdmin=1.9e-11 cgdmax=9.2e-10 cjo=6.504e-10 vj=0.75 m=0.5 is=1.457e-16 tt=1.342e-07 bv=110 ibv=0.00025|Vds=100;Id=17;Ron=0.09
+IRF540N|Infineon|nmos|vto=3 kp=21.25 rd=0.02781 rs=0.009269 rg=2 lambda=0.01 cgs=1.92e-09 cgdmin=4e-11 cgdmax=1.96e-09 cjo=1.23e-09 vj=0.75 m=0.5 is=2.59e-16 tt=1.659e-07 bv=110 ibv=0.00025|Vds=100;Id=33;Ron=0.044
+IRF640N|International Rectifier|nmos|vto=2.828 kp=3.059 rd=0.07548 rs=0.02516 rg=2 lambda=0.01 cgs=1.107e-09 cgdmin=5.3e-11 cgdmax=1.16e-09 cjo=7.734e-10 vj=0.75 m=0.5 is=1.781e-16 tt=2.409e-07 bv=220 ibv=0.00025|Vds=200;Id=18;Ron=0.15
+IRF740|Vishay|nmos|vto=2.828 kp=66.09 rd=0.4107 rs=0.1369 rg=2 lambda=0.01 cgs=1.28e-09 cgdmin=1.2e-10 cgdmax=1.4e-09 cjo=1.23e-09 vj=0.75 m=0.5 is=3.389e-18 tt=5.338e-07 bv=440 ibv=0.00025|Vds=400;Id=10;Ron=0.55
+IRF840|Vishay|nmos|vto=2.828 kp=62.53 rd=0.6355 rs=0.2118 rg=2 lambda=0.01 cgs=1.18e-09 cgdmin=1.2e-10 cgdmax=1.3e-09 cjo=1.113e-09 vj=0.75 m=0.5 is=2.711e-18 tt=6.636e-07 bv=550 ibv=0.00025|Vds=500;Id=8;Ron=0.85
+IRF9530N|International Rectifier|pmos|vto=-2.828 kp=1.286 rd=0.0603 rs=0.0201 rg=2 lambda=0.01 cgs=5.9e-10 cgdmin=1.7e-10 cgdmax=7.6e-10 cjo=5.274e-10 vj=0.75 m=0.5 is=5.961e-20 tt=1.876e-07 bv=110 ibv=0.00025|Vds=100;Id=14;Ron=0.2
+IRF9540N|Infineon|pmos|vto=-2.828 kp=2.161 rd=0.03562 rs=0.01187 rg=2 lambda=0.01 cgs=1.06e-09 cgdmin=2.4e-10 cgdmax=1.3e-09 cjo=9.375e-10 vj=0.75 m=0.5 is=7.806e-20 tt=2.164e-07 bv=110 ibv=0.00025|Vds=100;Id=23;Ron=0.117
+IRF9Z34N|International Rectifier|pmos|vto=-2.828 kp=2.49 rd=0.03053 rs=0.01018 rg=2 lambda=0.01 cgs=4.8e-10 cgdmin=1.4e-10 cgdmax=6.2e-10 cjo=8.203e-10 vj=0.75 m=0.5 is=7.096e-20 tt=7.791e-08 bv=60.5 ibv=0.00025|Vds=55;Id=19;Ron=0.1
+IRFZ44N|Infineon|nmos|vto=2.828 kp=13.73 rd=0.005319 rs=0.001773 rg=2 lambda=0.01 cgs=1.382e-09 cgdmin=8.8e-11 cgdmax=1.47e-09 cjo=1.594e-09 vj=0.75 m=0.5 is=4.047e-16 tt=9.089e-08 bv=60.5 ibv=0.00025|Vds=55;Id=49;Ron=0.0175
+IRL540N|International Rectifier|nmos|vto=1.414 kp=6.573 rd=0.01926 rs=0.00642 rg=2 lambda=0.01 cgs=1.63e-09 cgdmin=1.7e-10 cgdmax=1.8e-09 cjo=1.055e-09 vj=0.75 m=0.5 is=2.914e-16 tt=2.741e-07 bv=110 ibv=0.00025|Vds=100;Id=36;Ron=0.044
+IRLZ44N|Infineon|nmos|vto=1.414 kp=9.805 rd=0.007363 rs=0.002454 rg=2 lambda=0.01 cgs=1.55e-09 cgdmin=1.5e-10 cgdmax=1.7e-09 cjo=1.465e-09 vj=0.75 m=0.5 is=4.047e-16 tt=1.154e-07 bv=60.5 ibv=0.00025|Vds=55;Id=47;Ron=0.022
+J111|Vishay|njf|vto=-5.477 beta=0.003043 lambda=0.005 cgs=2.65e-11 cgd=1.893e-11 pb=0.75 is=1e-14|Vds=35
+J112|Vishay|njf|vto=-2.236 beta=0.004472 lambda=0.005 cgs=2.65e-11 cgd=1.893e-11 pb=0.75 is=1e-14|Vds=35
+J113|Vishay|njf|vto=-1.225 beta=0.004082 lambda=0.005 cgs=2.65e-11 cgd=1.893e-11 pb=0.75 is=1e-14|Vds=35
+J175|InterFET|pjf|vto=-4.243 beta=0.0009428 lambda=0.005 cgs=2.082e-11 cgd=2.082e-11 pb=0.75 is=1e-14|Vds=30
+J201|Central|njf|vto=-0.6708 beta=0.0009938 lambda=0.005 cgs=3e-12 cgd=1.052e-11 pb=0.75 is=1e-14|Vds=40
+MJ2955|onsemi|pnp|is=8.529e-12 bf=53.2 vaf=60 ikf=8 br=4 rb=2.61 rc=0.2643 vjc=0.75 mjc=0.33 vje=0.75 mje=0.33 tf=5.992e-08 tr=5.992e-07|Vce=60;Ic=15
+MPF102|onsemi|njf|vto=-2.828 beta=0.0007906 lambda=0.005 cgs=4e-12 cgd=1.375e-11 pb=0.75 is=1e-14|Vds=25
+MPS2907A|onsemi|pnp|is=1.202e-15 bf=224.9 vaf=60 ikf=0.3 br=4 rb=10 rc=2.427 cjc=1.926e-11 vjc=0.75 mjc=0.33 cje=4.606e-11 vje=0.75 mje=0.33 tf=6.327e-10 tr=8e-08|Vce=60;Ic=0.6
+P2N2222A|onsemi|npn|is=1.273e-15 bf=237.7 vaf=100 ikf=0.3 br=4 rb=10 rc=1.761 cjc=1.926e-11 vjc=0.75 mjc=0.33 cje=2.959e-11 vje=0.75 mje=0.33 tf=4.023e-10 tr=2.25e-07|Vce=40;Ic=0.6
+TIP31C|onsemi|npn|is=4.082e-12 bf=79.86 vaf=100 ikf=2 br=4 rb=2.871 rc=0.3874 vjc=0.75 mjc=0.33 vje=0.75 mje=0.33 tf=4.244e-08 tr=4.244e-07|Vce=100;Ic=3
+TIP32C|onsemi|pnp|is=4.082e-12 bf=78.2 vaf=60 ikf=2 br=4 rb=2.811 rc=0.3873 vjc=0.75 mjc=0.33 vje=0.75 mje=0.33 tf=4.244e-08 tr=4.244e-07|Vce=100;Ic=3
+TIP41C|Fairchild|npn|is=8.775e-12 bf=72.97 vaf=100 ikf=2.4 br=4 rb=1.608 rc=0.2415 vjc=0.75 mjc=0.33 vje=0.75 mje=0.33 tf=4.39e-08 tr=4.39e-07|Vce=100;Ic=6
+TIP42C|Fairchild|pnp|is=8.775e-12 bf=71.45 vaf=60 ikf=2.4 br=4 rb=1.574 rc=0.2414 vjc=0.75 mjc=0.33 vje=0.75 mje=0.33 tf=4.39e-08 tr=4.39e-07|Vce=100;Ic=6
+TLHG5400|Vishay|led|is=1.469e-20 n=2 rs=12 cjo=5e-11 bv=6.6 ibv=1e-05|I=0.03;V=6
+TLHR5400|Vishay|led|is=1.546e-17 n=2 rs=10 cjo=5e-11 bv=6.6 ibv=1e-05|I=0.03;V=6
+TLHY5400|Vishay|led|is=1.469e-20 n=2 rs=12 cjo=5e-11 bv=6.6 ibv=1e-05|I=0.03;V=6
+TSAL6200|Vishay|led|is=1.776e-14 n=1.6 rs=1.35 cjo=2.5e-11 bv=5.5 ibv=1e-05|I=0.1;V=5
+UF4002|Vishay|d|is=1.629e-08 n=1.9 rs=0.1187 cjo=3.557e-11 vj=0.75 m=0.4 tt=1.233e-07 bv=110 ibv=1e-05|I=1;V=100
+UF4004|Vishay|d|is=1.629e-08 n=1.9 rs=0.1187 cjo=3.557e-11 vj=0.75 m=0.4 tt=1.233e-07 bv=440 ibv=1e-05|I=1;V=400
+UF4007|Vishay|d|is=5.715e-11 n=1.9 rs=0.5409 cjo=3.557e-11 vj=0.75 m=0.4 tt=1.85e-07 bv=1100 ibv=1e-05|I=1;V=1000

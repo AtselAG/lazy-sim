@@ -1,0 +1,43 @@
+name,maker,vz,izt_ma,zzt,vf,if,cd_pf,ptot,checked,source
+1N4728A,Fairchild,3.3,76,10,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4729A,Fairchild,3.6,69,10,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4730A,Fairchild,3.9,64,9,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4731A,Fairchild,4.3,58,9,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4732A,Fairchild,4.7,53,8,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4733A,Fairchild,5.1,49,7,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4734A,Fairchild,5.6,45,5,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4735A,Fairchild,6.2,41,2,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4736A,Fairchild,6.8,37,3.5,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4737A,Fairchild,7.5,34,4,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4738A,Fairchild,8.2,31,4.5,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4739A,Fairchild,9.1,28,5,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4740A,Fairchild,10,25,7,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4741A,Fairchild,11,23,8,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4742A,Fairchild,12,21,9,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4743A,Fairchild,13,19,10,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4744A,Fairchild,15,17,14,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4745A,Fairchild,16,15.5,16,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4746A,Fairchild,18,14,20,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4747A,Fairchild,20,12.5,22,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4748A,Fairchild,22,11.5,23,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4749A,Fairchild,24,10.5,25,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4750A,Fairchild,27,9.5,35,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4751A,Fairchild,30,8.5,40,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+1N4752A,Fairchild,33,7.5,45,1.2,0.2,,1.0,vz izt_ma zzt vf ptot,https://ee6131b.mit.edu/document/1n4728a.pdf
+BZX79-C2V7,Philips,2.7,5,75,0.9,0.01,450,0.5,vz izt_ma zzt vf cd_pf ptot,https://www.tel.uva.es/personales/tri/BZX79_2.pdf
+BZX79-C3V3,Philips,3.3,5,85,0.9,0.01,450,0.5,vz izt_ma zzt vf cd_pf ptot,https://www.tel.uva.es/personales/tri/BZX79_2.pdf
+BZX79-C3V6,Philips,3.6,5,85,0.9,0.01,450,0.5,vz izt_ma zzt vf cd_pf ptot,https://www.tel.uva.es/personales/tri/BZX79_2.pdf
+BZX79-C3V9,Philips,3.9,5,85,0.9,0.01,450,0.5,vz izt_ma zzt vf cd_pf ptot,https://www.tel.uva.es/personales/tri/BZX79_2.pdf
+BZX79-C4V7,Philips,4.7,5,50,0.9,0.01,300,0.5,vz izt_ma zzt vf cd_pf ptot,https://www.tel.uva.es/personales/tri/BZX79_2.pdf
+BZX79-C5V1,Philips,5.1,5,40,0.9,0.01,300,0.5,vz izt_ma zzt vf cd_pf ptot,https://www.tel.uva.es/personales/tri/BZX79_2.pdf
+BZX79-C5V6,Philips,5.6,5,15,0.9,0.01,300,0.5,vz izt_ma zzt vf cd_pf ptot,https://www.tel.uva.es/personales/tri/BZX79_2.pdf
+BZX79-C6V2,Philips,6.2,5,6,0.9,0.01,200,0.5,vz izt_ma zzt vf cd_pf ptot,https://www.tel.uva.es/personales/tri/BZX79_2.pdf
+BZX79-C6V8,Philips,6.8,5,6,0.9,0.01,200,0.5,vz izt_ma zzt vf cd_pf ptot,https://www.tel.uva.es/personales/tri/BZX79_2.pdf
+BZX79-C7V5,Philips,7.5,5,6,0.9,0.01,150,0.5,vz izt_ma zzt vf cd_pf ptot,https://www.tel.uva.es/personales/tri/BZX79_2.pdf
+BZX79-C8V2,Philips,8.2,5,6,0.9,0.01,150,0.5,vz izt_ma zzt vf cd_pf ptot,https://www.tel.uva.es/personales/tri/BZX79_2.pdf
+BZX79-C9V1,Philips,9.1,5,6,0.9,0.01,150,0.5,vz izt_ma zzt vf cd_pf ptot,https://www.tel.uva.es/personales/tri/BZX79_2.pdf
+BZX79-C10,Philips,10,5,8,0.9,0.01,90,0.5,vz izt_ma zzt vf cd_pf ptot,https://www.tel.uva.es/personales/tri/BZX79_2.pdf
+BZX79-C12,Philips,12,5,10,0.9,0.01,85,0.5,vz izt_ma zzt vf cd_pf ptot,https://www.tel.uva.es/personales/tri/BZX79_2.pdf
+BZX79-C15,Philips,15,5,10,0.9,0.01,75,0.5,vz izt_ma zzt vf cd_pf ptot,https://www.tel.uva.es/personales/tri/BZX79_2.pdf
+BZX79-C18,Philips,18,5,10,0.9,0.01,70,0.5,vz izt_ma zzt vf cd_pf ptot,https://www.tel.uva.es/personales/tri/BZX79_2.pdf
+BZX79-C24,Philips,24,5,25,0.9,0.01,55,0.5,vz izt_ma zzt vf cd_pf ptot,https://www.tel.uva.es/personales/tri/BZX79_2.pdf

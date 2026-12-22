@@ -1,0 +1,24 @@
+name,maker,kind,vf1,if1,vf2,if2,cj_pf,cj_vr,trr_ns,if_ir,vrrm,io,checked,source
+1N4148,Vishay,d,0.72,0.01,1.0,0.1,4,0,4,10/60,100,0.15,cj_pf trr_ns vrrm io,https://ee6131b.mit.edu/document/1n4148.pdf
+1N914,onsemi,d,0.72,0.01,1.0,0.1,4,0,4,10/60,100,0.2,,
+1N4001,onsemi,d,0.77,0.1,0.93,1,15,4,2000,0.5/1,50,1,vf2 vrrm io,https://www.onsemi.com/pdf/datasheet/1n4001-d.pdf
+1N4002,onsemi,d,0.77,0.1,0.93,1,15,4,2000,0.5/1,100,1,vf2 vrrm io,https://www.onsemi.com/pdf/datasheet/1n4001-d.pdf
+1N4003,onsemi,d,0.77,0.1,0.93,1,15,4,2000,0.5/1,200,1,vf2 vrrm io,https://www.onsemi.com/pdf/datasheet/1n4001-d.pdf
+1N4004,onsemi,d,0.77,0.1,0.93,1,15,4,2000,0.5/1,400,1,vf2 vrrm io,https://www.onsemi.com/pdf/datasheet/1n4001-d.pdf
+1N4005,onsemi,d,0.77,0.1,0.93,1,15,4,2000,0.5/1,600,1,vf2 vrrm io,https://www.onsemi.com/pdf/datasheet/1n4001-d.pdf
+1N4006,onsemi,d,0.77,0.1,0.93,1,15,4,2000,0.5/1,800,1,vf2 vrrm io,https://www.onsemi.com/pdf/datasheet/1n4001-d.pdf
+1N4007,onsemi,d,0.77,0.1,0.93,1,15,4,2000,0.5/1,1000,1,vf2 vrrm io,https://www.onsemi.com/pdf/datasheet/1n4001-d.pdf
+1N5401,onsemi,d,0.72,0.1,0.92,3,30,4,2000,0.5/1,100,3,,
+1N5404,onsemi,d,0.72,0.1,0.92,3,30,4,2000,0.5/1,400,3,,
+1N5408,onsemi,d,0.72,0.1,0.92,3,30,4,2000,0.5/1,1000,3,,
+UF4002,Vishay,d,0.78,0.1,1.0,1,17,4,50,0.5/1,100,1,vf2 cj_pf trr_ns vrrm io,https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2607/UF4001 thru UF4007.pdf
+UF4004,Vishay,d,0.78,0.1,1.0,1,17,4,50,0.5/1,400,1,vf2 cj_pf trr_ns vrrm io,https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2607/UF4001 thru UF4007.pdf
+UF4007,Vishay,d,1.1,0.1,1.7,1,17,4,75,0.5/1,1000,1,vf2 cj_pf trr_ns vrrm io,https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2607/UF4001 thru UF4007.pdf
+1N5817,onsemi,schottky,0.32,0.1,0.45,1,110,4,,,20,1,vf1 vf2 vrrm io,https://www.onsemi.com/pdf/datasheet/1n5817-d.pdf
+1N5818,onsemi,schottky,0.33,0.1,0.55,1,110,4,,,30,1,vf1 vf2 vrrm io,https://www.onsemi.com/pdf/datasheet/1n5817-d.pdf
+1N5819,onsemi,schottky,0.34,0.1,0.6,1,110,4,,,40,1,vf1 vf2 vrrm io,https://www.onsemi.com/pdf/datasheet/1n5817-d.pdf
+1N5820,Diodes Inc.,schottky,0.475,3,0.85,9.4,200,4,,,20,3,vf1 vf2 vrrm io,https://diodes.com/datasheet/download/1N5821.pdf
+1N5821,Diodes Inc.,schottky,0.5,3,0.9,9.4,200,4,,,30,3,vf1 vf2 vrrm io,https://diodes.com/datasheet/download/1N5821.pdf
+1N5822,Diodes Inc.,schottky,0.525,3,0.95,9.4,200,4,,,40,3,vf1 vf2 vrrm io,https://diodes.com/datasheet/download/1N5821.pdf
+BAT54,onsemi,schottky,0.35,0.01,0.52,0.1,7.6,1,5,10/10,30,0.2,vf1 vf2 cj_pf trr_ns vrrm io,https://www.onsemi.com/pdf/datasheet/bat54alt1-d.pdf
+BAT85,Philips,schottky,0.4,0.01,0.8,0.1,10,1,4,10/10,30,0.2,vf1 vf2 cj_pf trr_ns vrrm io,https://cryptomuseum.com/df/essa/prescaler/files/BAT85.pdf

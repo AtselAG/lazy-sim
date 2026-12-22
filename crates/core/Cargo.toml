@@ -1,0 +1,9 @@
+[package]
+name = "cs-core"
+description = "Circuit model: parts, netlists, wiring, checks and analysis maths. No user interface."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true

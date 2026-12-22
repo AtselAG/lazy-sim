@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust with the WebAssembly target
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt --target wasm32-unknown-unknown
+          rustup default stable
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/package-lock.json
+
+      # wasm-bindgen's command line tool must match the library version in Cargo.lock exactly
+      - name: Find the wasm-bindgen version
+        id: wb
+        run: echo "version=$(grep -A1 '^name = "wasm-bindgen"$' Cargo.lock | sed -n 's/^version = "\(.*\)"$/\1/p')" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/bin/wasm-bindgen
+            target
+          key: ${{ runner.os }}-wb${{ steps.wb.outputs.version }}-${{ hashFiles('Cargo.lock') }}
+
+      - name: Install wasm-bindgen
+        run: |
+          if ! wasm-bindgen --version | grep -qF "${{ steps.wb.outputs.version }}"; then
+            cargo install wasm-bindgen-cli --version "${{ steps.wb.outputs.version }}" --locked --force
+          fi
+
+      - name: Node packages (ngspice, wasm-opt)
+        run: npm ci
+        working-directory: tools
+
+      - name: Part models match the datasheet tables
+        run: |
+          python3 tools/derive_models.py --check
+          node tools/validate_models.mjs
+
+      - name: Format
+        run: cargo fmt --check
+
+      # default-members leaves out cs-web, which only runs in a browser
+      - name: Test
+        run: cargo test --release --locked
+
+      - name: Theme contrast
+        run: cargo test --locked -p cs-web
+
+      - name: Build the web app
+        run: node tools/build.mjs
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: circuit-sim
+          path: dist/site
+          if-no-files-found: error

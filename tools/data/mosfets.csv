@@ -1,0 +1,23 @@
+name,maker,type,vth,gfs,id_gfs,rds,vgs,id_rds,ciss_pf,coss_pf,crss_pf,vds_c,vsd,is,trr_ns,vds,id,checked,source
+2N7000,onsemi,nmos,2.1,0.32,0.2,1.2,10,0.5,20,11,4,25,0.88,0.115,,60,0.2,vth gfs rds ciss_pf coss_pf crss_pf vds id,https://faculty-web.msoe.edu/johnsontimoj/CE3101/files3101/2n_7000.pdf
+2N7002,onsemi,nmos,2.1,0.32,0.2,1.2,10,0.5,20,11,4,25,0.88,0.115,,60,0.115,vth gfs rds ciss_pf coss_pf crss_pf vsd vds id,https://faculty-web.msoe.edu/johnsontimoj/CE3101/files3101/2n_7000.pdf
+BS170,onsemi,nmos,2.0,0.2,0.25,1.8,10,0.2,24,17,7,10,0.85,0.2,,60,0.5,vth gfs rds vds id,https://www.onsemi.com/download/data-sheet/pdf/bs170-d.pdf
+BSS138,onsemi,nmos,1.25,0.35,0.22,2.78,5,0.2,12.2,3.04,1.43,25,0.93,0.115,,50,0.2,vth gfs rds ciss_pf coss_pf crss_pf vsd vds id,https://www.onsemi.com/pdf/datasheet/bss138l-d.pdf
+BSS84,onsemi,pmos,1.7,0.6,0.1,1.2,5,0.1,73,10,5,25,0.8,0.26,,50,0.13,vth gfs rds ciss_pf coss_pf crss_pf vsd vds id,https://faculty-web.msoe.edu/johnsontimoj/CE3101/files3101/bss84.pdf
+AO3400A,Alpha & Omega,nmos,1.05,33,5.7,0.018,10,5.7,630,75,50,15,0.7,1,8.5,30,5.7,vth gfs rds ciss_pf coss_pf crss_pf vsd trr_ns vds id,https://www.aosmd.com/res/datasheets/AO3400A.pdf
+AO3401A,Alpha & Omega,pmos,0.9,17,4,0.041,10,4,645,80,55,15,0.7,1,11,30,4,vth gfs rds ciss_pf coss_pf crss_pf vsd trr_ns vds id,https://aosmd.com/sites/default/files/res/data_sheets/AO3401A.pdf
+IRF520N,International Rectifier,nmos,2..4,2.7,5.7,0.2,10,5.7,330,92,54,25,1.0,5.7,99,100,9.7,,
+IRF530N,International Rectifier,nmos,2..4,12,9,0.09,10,9,920,130,19,25,1.0,9,93,100,17,,
+IRF540N,Infineon,nmos,3,21,16,0.044,10,16,1960,250,40,25,1.0,16,115,100,33,vth rds vds id,https://www.infineon.com/part/IRF540N
+IRF640N,International Rectifier,nmos,2..4,6.8,11,0.15,10,11,1160,185,53,25,1.0,11,167,200,18,,
+IRF740,Vishay,nmos,2..4,5.8,6,0.55,10,6,1400,330,120,25,1.1,10,370,400,10,,
+IRF840,Vishay,nmos,2..4,4.9,4.8,0.85,10,4.8,1300,310,120,25,1.1,8,460,500,8,,
+IRFZ44N,Infineon,nmos,2..4,19,25,0.0175,10,25,1470,360,88,25,1.0,25,63,55,49,vth gfs rds ciss_pf coss_pf crss_pf trr_ns vds id,https://www.mouser.com/datasheet/2/196/Infineon_AUIRFZ44N_DS_v01_02_EN-3160058.pdf
+IRLZ44N,Infineon,nmos,1..2,21,25,0.022,10,25,1700,400,150,25,1.0,25,80,55,47,vth gfs rds ciss_pf coss_pf crss_pf trr_ns vds id,https://www.infineon.com/assets/row/public/documents/24/49/infineon-irlz44npbf-datasheet-en.pdf
+IRF3205,International Rectifier,nmos,2..4,44,62,0.008,10,62,3247,781,211,25,1.0,62,69,55,110,,
+IRL540N,International Rectifier,nmos,1..2,14,18,0.044,10,18,1800,350,170,25,1.0,18,190,100,36,,
+FQP30N06L,Fairchild,nmos,1..2.5,24,16,0.027,10,16,800,270,50,25,1.0,32,60,60,32,,
+IRF9530N,International Rectifier,pmos,2..4,3.2,8.4,0.2,10,8.4,760,260,170,25,1.2,8.4,130,100,14,,
+IRF9540N,Infineon,pmos,2..4,5.3,11,0.117,10,11,1300,400,240,25,1.2,11,150,100,23,vth gfs rds ciss_pf coss_pf crss_pf trr_ns vds id,https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf9540npbf-datasheet-en.pdf
+IRF9Z34N,International Rectifier,pmos,2..4,4.2,10,0.1,10,10,620,280,140,25,1.2,10,54,55,19,,
+IRF4905,International Rectifier,pmos,2..4,21,38,0.02,10,38,3400,1400,640,25,1.2,38,89,55,74,,

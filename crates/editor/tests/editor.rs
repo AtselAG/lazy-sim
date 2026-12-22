@@ -1,0 +1,328 @@
+//! The editor driven like a person would, with a fake browser behind it.
+use cs_core::{doc::*, examples, res::Raw};
+use cs_editor::{
+    file,
+    host::{Engine, Host, Saved},
+    instruments::{Figure, Kind},
+    pointer::Button,
+    state::{App, Tool},
+};
+use std::{cell::RefCell, collections::HashMap, rc::Rc};
+
+#[derive(Default)]
+struct Fake {
+    store: RefCell<HashMap<String, String>>,
+    cloud: RefCell<Vec<Saved>>,
+}
+impl Host for Fake {
+    fn now_ms(&self) -> f64 {
+        1e12
+    }
+    fn get(&self, k: &str) -> Option<String> {
+        self.store.borrow().get(k).cloned()
+    }
+    fn set(&self, k: &str, v: &str) -> bool {
+        self.store.borrow_mut().insert(k.into(), v.into());
+        true
+    }
+    fn engine(&self) -> Engine {
+        Engine::Loading
+    }
+    fn run(&self, _: u32, _: &str) {}
+    fn poll(&self) -> Option<(u32, Raw)> {
+        None
+    }
+    fn cloud(&self) -> Option<Vec<Saved>> {
+        Some(self.cloud.borrow().clone())
+    }
+    fn cloud_put(&self, id: &str, name: &str, doc: &str) {
+        self.cloud.borrow_mut().push(Saved { id: id.into(), name: name.into(), at: 1e12, doc: doc.into() })
+    }
+    fn cloud_delete(&self, id: &str) {
+        self.cloud.borrow_mut().retain(|s| s.id != id)
+    }
+}
+
+fn app() -> App {
+    let mut a = App::new(Rc::new(Fake::default()), false, "");
+    a.load(Doc::default(), "Prueba", None);
+    a.size = (1000.0, 700.0);
+    a.fit = false;
+    a
+}
+fn put(a: &mut App, ty: &str, x: i32, y: i32) -> String {
+    a.arm(ty);
+    a.place(x, y);
+    a.armed = None;
+    a.one().unwrap().id.clone()
+}
+/// Press, move in steps and let go. Coordinates in grid steps.
+fn drag(a: &mut App, from: (f32, f32), to: (f32, f32), add: bool) {
+    let (p, q) = (a.view.to(from.0, from.1), a.view.to(to.0, to.1));
+    a.press(p, Button::Primary, add, false);
+    for i in 1..=8 {
+        let k = i as f32 / 8.0;
+        a.motion((p.0 + (q.0 - p.0) * k, p.1 + (q.1 - p.1) * k))
+    }
+    a.lift(q, add)
+}
+fn tap(a: &mut App, at: (f32, f32)) {
+    drag(a, at, at, false)
+}
+fn pin(a: &App, id: &str, k: usize) -> (f32, f32) {
+    let p = a.part(id).unwrap();
+    let q = cs_core::parts::get(&p.ty).unwrap().pin(p, k);
+    (q.0 as f32, q.1 as f32)
+}
+
+#[test]
+fn wires_two_parts_moves_one_and_undoes() {
+    let mut a = app();
+    let r = put(&mut a, "resistor", 6, 4);
+    let c = put(&mut a, "resistor", 16, 8);
+    let (p, q) = (pin(&a, &r, 1), pin(&a, &c, 0));
+    drag(&mut a, p, q, false);
+    assert!(!a.doc.wires.is_empty());
+    let before = a.doc.clone();
+    let body = a.part(&c).map(|p| (p.x as f32, p.y as f32)).unwrap();
+    drag(&mut a, body, (body.0 + 3.0, body.1 + 2.0), false);
+    assert_eq!(a.part(&c).unwrap().x, 19);
+    // the cable still joins the same two pins
+    let nets = cs_core::compile::nets_of(&a.doc.comps, &a.doc.wires);
+    let at = |p: (f32, f32)| nets.of[&(p.0 as i32, p.1 as i32)].clone();
+    assert_eq!(at(pin(&a, &r, 1)), at(pin(&a, &c, 0)));
+    a.undo(-1);
+    assert_eq!(a.doc, before);
+    a.undo(1);
+    assert_ne!(a.doc, before);
+}
+
+#[test]
+fn a_cable_can_be_picked_at_its_node_and_deleted() {
+    let mut a = app();
+    let r = put(&mut a, "resistor", 6, 4);
+    let c = put(&mut a, "resistor", 16, 4);
+    let (p, q) = (pin(&a, &r, 1), pin(&a, &c, 0));
+    drag(&mut a, p, q, false);
+    a.clear_sel();
+    tap(&mut a, p);
+    assert_eq!(a.wsel.len(), a.doc.wires.len());
+    a.delete();
+    assert!(a.doc.wires.is_empty());
+    assert_eq!(a.doc.comps.len(), 2);
+}
+
+#[test]
+fn area_select_takes_parts_and_cables() {
+    let mut a = app();
+    for i in 0..3 {
+        put(&mut a, "resistor", 6 + 8 * i, 6);
+    }
+    a.clear_sel();
+    a.tool = Tool::Box;
+    drag(&mut a, (1.0, 2.0), (18.0, 10.0), false);
+    assert_eq!(a.sel.len(), 2);
+    assert_eq!(a.tool, Tool::Select);
+    a.copy();
+    a.hover = None;
+    a.paste();
+    assert_eq!(a.doc.comps.len(), 5);
+}
+
+#[test]
+fn a_cancelled_drag_leaves_nothing_behind() {
+    let mut a = app();
+    let r = put(&mut a, "resistor", 6, 4);
+    let before = a.doc.clone();
+    let p = a.view.to(6.0, 4.0);
+    a.press(p, Button::Primary, false, false);
+    a.motion((p.0 + 90.0, p.1 + 60.0));
+    assert_ne!(a.doc, before);
+    a.cancel();
+    assert_eq!(a.doc, before);
+    a.lift((p.0 + 90.0, p.1 + 60.0), false);
+    assert_eq!(a.doc, before);
+    assert!(a.part(&r).is_some());
+}
+
+#[test]
+fn files_go_out_and_come_back() {
+    let mut a = app();
+    for e in examples::all() {
+        a.load(e.doc.clone(), e.name(), None);
+        let doc = a.doc.clone();
+        let text = file::write("Uno", &doc);
+        let (n, d) = file::read(&text).unwrap();
+        assert_eq!((n.as_deref(), &d), (Some("Uno"), &doc), "{}", e.id);
+        assert_eq!(file::unshare(&file::share(&doc)).unwrap(), doc, "{}", e.id);
+        // files of versions 1 to 4
+        let bare = serde_json::to_string(&doc).unwrap();
+        assert_eq!(file::read(&bare).unwrap().1, doc);
+        assert_eq!(file::read(&format!("{{\"name\":\"x\",\"doc\":{bare}}}")).unwrap().1, doc);
+    }
+    assert_eq!(file::read("hola"), Err(file::Fail::Unknown));
+    assert_eq!(file::read("{\"format\":\"circuit-sim\",\"version\":99}"), Err(file::Fail::Newer(99)));
+}
+
+#[test]
+fn a_kept_project_reaches_the_account_and_comes_back_on_another_device() {
+    let host = Rc::new(Fake::default());
+    let mut a = App::new(host.clone(), false, "");
+    a.load(examples::all()[0].doc.clone(), "Mío", None);
+    a.keep();
+    let saved = host.cloud.borrow().clone();
+    let other = Rc::new(Fake { cloud: RefCell::new(saved), ..Default::default() });
+    let mut b = App::new(other, false, "");
+    b.sync();
+    assert_eq!(b.list.len(), 1);
+    assert_eq!(b.list[0].name, "Mío");
+    assert_eq!(b.list[0].doc, a.doc);
+}
+
+#[test]
+fn names_stay_unique() {
+    let mut a = app();
+    let r = put(&mut a, "resistor", 6, 4);
+    let s = put(&mut a, "resistor", 6, 9);
+    assert!(a.rename(&r, &s.to_lowercase()).is_err());
+    a.watch(&r, 0);
+    a.rename(&r, "Rx").unwrap();
+    assert_eq!(a.doc.scope[0].id, "Rx");
+}
+
+#[test]
+fn every_instrument_says_something_without_a_run() {
+    let mut a = app();
+    for (k, ..) in cs_editor::instruments::KINDS {
+        a.inst.set(*k);
+        assert!(matches!(a.figure(), Figure::Hint(_)), "{k:?}");
+        a.measure()
+    }
+    a.inst.set(Kind::Truth);
+    a.measure();
+    assert!(!a.inst.err.is_empty());
+}
+
+#[test]
+fn no_edited_circuit_is_ever_lost() {
+    let host = Rc::new(Fake::default());
+    let open = || App::new(host.clone(), false, "");
+    let divider = examples::all().into_iter().find(|e| e.id == "divider").unwrap();
+    // what was opened is still there after a reload, edited or not
+    open().load(divider.doc.clone(), "Divisor", None);
+    assert_eq!(open().proj.name, "Divisor");
+    // edited, reloaded, then another one takes the sheet
+    let mut a = open();
+    put(&mut a, "resistor", 40, 40);
+    let mut a = open();
+    let kept = a.doc.clone();
+    a.new_doc();
+    assert_eq!(a.list.len(), 1);
+    assert_eq!(a.list[0].doc, kept);
+    assert!(open().doc.comps.is_empty(), "a new sheet stays new after a reload");
+    // opening a file does the same
+    put(&mut a, "led", 5, 5);
+    a.import("x.csim", &file::write("X", &divider.doc));
+    assert_eq!((a.list.len(), a.proj.name.as_str()), (2, "X"));
+    // deleting the project on the sheet leaves its circuit there, and it counts as unsaved
+    a.keep();
+    let id = a.proj.id.clone();
+    a.remove_project(&id);
+    a.new_doc();
+    assert!(a.list.iter().any(|p| p.name == "X"));
+    // an example that nobody touched is not kept
+    let n = a.list.len();
+    a.load(divider.doc.clone(), "Divisor", None);
+    a.new_doc();
+    assert_eq!(a.list.len(), n)
+}
+
+/// Every cable segment of every example, slid a few steps each way, keeps its connections.
+#[test]
+fn sliding_never_changes_what_is_connected() {
+    use cs_core::wires;
+    let (mut all, mut stuck) = (0, 0);
+    for e in examples::all() {
+        for w in &e.doc.wires {
+            for d in [-4, -2, -1, 1, 2, 4] {
+                all += 1;
+                match wires::slide(&e.doc, w.id, d, d) {
+                    Some(d) => assert!(wires::same_nets(&e.doc, &d), "{} {}", e.id, w.id),
+                    None => stuck += 1,
+                }
+            }
+        }
+    }
+    assert!(stuck * 4 < all, "{stuck} of {all} slides refused")
+}
+
+#[test]
+fn sliding_a_cable_away_from_a_chip_leaves_the_pin_first() {
+    let mut a = app();
+    let u = put(&mut a, "atmega328p", 30, 20);
+    let d = cs_core::parts::get("atmega328p").unwrap();
+    let vcc = d.chip.as_ref().unwrap().vcc[0];
+    let p = pin(&a, &u, vcc);
+    drag(&mut a, p, (p.0 - 8.0, p.1), false);
+    let before = a.doc.clone();
+    drag(&mut a, (p.0 - 4.0, p.1), (p.0 - 4.0, p.1 - 3.0), false);
+    assert!(a.doc != before && cs_core::wires::same_nets(&before, &a.doc));
+    assert!(a.doc.wires.iter().any(|w| w.y1 as f32 == p.1 - 3.0));
+}
+
+#[test]
+fn a_loose_part_moved_onto_a_cable_goes_in_series() {
+    let mut a = app();
+    let r = put(&mut a, "resistor", 6, 4);
+    let s = put(&mut a, "resistor", 26, 4);
+    let (p, q) = (pin(&a, &r, 1), pin(&a, &s, 0));
+    drag(&mut a, p, q, false);
+    let m = put(&mut a, "resistor", 16, 12);
+    drag(&mut a, (16.0, 12.0), (16.0, 4.0), false);
+    let n = cs_core::compile::nets_of(&a.doc.comps, &a.doc.wires);
+    let net = |id: &str, k| {
+        let p = pin(&a, id, k);
+        n.of[&(p.0 as i32, p.1 as i32)].clone()
+    };
+    assert_ne!(net(&m, 0), net(&m, 1));
+    assert_eq!(net(&r, 1), net(&m, 0));
+    assert_eq!(net(&m, 1), net(&s, 0));
+}
+
+#[test]
+fn deleting_during_a_drag_sticks() {
+    let mut a = app();
+    put(&mut a, "resistor", 6, 4);
+    let p = a.view.to(6.0, 4.0);
+    a.press(p, Button::Primary, false, false);
+    a.motion((p.0 + 60.0, p.1));
+    a.delete();
+    a.motion((p.0 + 90.0, p.1));
+    a.lift((p.0 + 90.0, p.1), false);
+    assert!(a.doc.comps.is_empty());
+}
+
+#[test]
+fn push_buttons_press_and_also_move() {
+    let mut a = app();
+    let b = put(&mut a, "button", 10, 10);
+    let p = a.view.to(10.0, 10.0);
+    a.press(p, Button::Primary, false, false);
+    assert!(a.part(&b).unwrap().b("closed"));
+    a.motion((p.0 + 80.0, p.1));
+    a.motion((p.0 + 100.0, p.1));
+    a.lift((p.0 + 100.0, p.1), false);
+    assert_eq!(a.part(&b).unwrap().x, 15);
+    assert!(!a.part(&b).unwrap().b("closed"));
+}
+
+#[test]
+fn values_as_people_write_them() {
+    use cs_core::util::parse_si;
+    for (s, v) in [("4k7", 4700.0), ("2R2", 2.2), ("1M5", 1.5e6), ("4.7k", 4700.0), ("10", 10.0)] {
+        assert!((parse_si(s).unwrap() / v - 1.0).abs() < 1e-9, "{s}")
+    }
+    for s in ["1e400", "4k7k", "4.7k5", "abc", ""] {
+        assert_eq!(parse_si(s), None, "{s}")
+    }
+}

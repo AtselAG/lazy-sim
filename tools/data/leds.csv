@@ -1,0 +1,10 @@
+name,maker,colour,vf,if,n,cj_pf,vr,imax,checked,source
+TLHR5400,Vishay,red,2.0,0.02,2,50,6,0.03,vf cj_pf vr imax,https://wwwlegacy.vishay.com/docs/83012/tlhr540x_tlhy540x.pdf
+TLHY5400,Vishay,yellow,2.4,0.02,2,50,6,0.03,vf cj_pf vr imax,https://wwwlegacy.vishay.com/docs/83012/tlhr540x_tlhy540x.pdf
+TLHG5400,Vishay,green,2.4,0.02,2,50,6,0.03,,
+C503B-RAN,Cree,red,2.1,0.02,2,,5,0.05,vf vr imax,https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4176/C503B-RxS_RxN_AxS_AxN_2011.pdf
+C503B-AAN,Cree,amber,2.1,0.02,2,,5,0.05,vf vr imax,https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4176/C503B-RxS_RxN_AxS_AxN_2011.pdf
+C503B-GAN,Cree,green,3.2,0.02,3,,5,0.03,vf vr imax,https://www.mouser.com/datasheet/2/90/cree.C503B BAS BAN BCS BCN GAS GAN GCS GCN 1094[1]-1160712.pdf
+C503B-BAN,Cree,blue,3.2,0.02,3,,5,0.03,vf vr imax,https://www.mouser.com/datasheet/2/90/cree.C503B BAS BAN BCS BCN GAS GAN GCS GCN 1094[1]-1160712.pdf
+C503C-WAN,Cree,white,3.2,0.02,3,,5,0.03,,
+TSAL6200,Vishay,infrared,1.35,0.1,1.6,25,5,0.1,,

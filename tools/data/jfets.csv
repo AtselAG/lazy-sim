@@ -1,0 +1,14 @@
+name,maker,type,vgsoff,idss,rds,gos_us,ciss_pf,crss_pf,vds_c,vgs_c,bvgss,checked,source
+J201,Central,njf,0.3..1.5,0.0002..0.001,,,5,2,20,0,40,vgsoff idss ciss_pf crss_pf bvgss,https://my.centralsemi.com/datasheets/J201.PDF
+2N3819,Central,njf,1..8,0.002..0.02,,50,8,4,15,0,25,idss gos_us ciss_pf crss_pf bvgss,https://my.centralsemi.com/datasheets/2N3819.PDF
+2N5457,onsemi,njf,0.5..6,0.003,,10,4.5,1.5,15,0,25,vgsoff idss gos_us ciss_pf crss_pf bvgss,https://www.csus.edu/indiv/d/degraffenreidw/electronics/2n5458.pdf
+2N5458,onsemi,njf,1..7,0.006,,10,4.5,1.5,15,0,25,vgsoff idss gos_us ciss_pf crss_pf bvgss,https://www.csus.edu/indiv/d/degraffenreidw/electronics/2n5458.pdf
+2N5459,onsemi,njf,2..8,0.009,,10,4.5,1.5,15,0,25,,
+MPF102,onsemi,njf,1..8,0.002..0.02,,,7,3,15,0,25,idss ciss_pf crss_pf bvgss,https://web.ece.ucsb.edu/~ilan/Classes/ECE2A_F2010/labs/Datasheets/MPF102.pdf
+J111,Vishay,njf,3..10,,30,,12,5,0,10,35,vgsoff rds ciss_pf crss_pf bvgss,https://datasheetq.com/pdf-view/J111-Vishay.pdf
+J112,Vishay,njf,1..5,,50,,12,5,0,10,35,vgsoff rds ciss_pf crss_pf bvgss,https://datasheetq.com/pdf-view/J111-Vishay.pdf
+J113,Vishay,njf,0.5..3,,100,,12,5,0,10,35,rds ciss_pf crss_pf bvgss,https://datasheetq.com/pdf-view/J111-Vishay.pdf
+2N5460,Motorola,pjf,0.75..6,0.001..0.005,,,5,1,15,0,40,vgsoff idss ciss_pf crss_pf bvgss,https://ew.lens.unifi.it/datasheets/2N5460-5462_P-JFET_Transistor_40V_10mA_350mW[52].pdf
+2N5461,Motorola,pjf,1..7.5,0.002..0.009,,,5,1,15,0,40,vgsoff idss ciss_pf crss_pf bvgss,https://ew.lens.unifi.it/datasheets/2N5460-5462_P-JFET_Transistor_40V_10mA_350mW[52].pdf
+2N5462,Motorola,pjf,1.8..9,0.004..0.016,,,5,1,15,0,40,vgsoff idss ciss_pf crss_pf bvgss,https://ew.lens.unifi.it/datasheets/2N5460-5462_P-JFET_Transistor_40V_10mA_350mW[52].pdf
+J175,InterFET,pjf,3..6,,125,,11,5.5,0,10,30,,

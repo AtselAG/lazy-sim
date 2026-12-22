@@ -1,0 +1,24 @@
+[workspace]
+members = ["crates/core", "crates/mcu", "crates/cli", "crates/editor", "crates/web"]
+# The interface only builds for WebAssembly (see tools/build.mjs); plain cargo commands skip it.
+default-members = ["crates/core", "crates/mcu", "crates/cli", "crates/editor"]
+resolver = "2"
+
+[workspace.package]
+version = "5.0.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+cs-core = { path = "crates/core" }
+cs-mcu = { path = "crates/mcu" }
+cs-editor = { path = "crates/editor" }
+
+[profile.release]
+opt-level = 2
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"
