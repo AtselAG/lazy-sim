@@ -91,7 +91,7 @@ fn Plot(cx: Cx, fig: RwSignal<Figure, LocalStorage>) -> impl IntoView {
     let again = RwSignal::new(0u32);
     let on = move || fig.with(|f| matches!(f, Figure::Chart(_)));
     Effect::new(move |_| {
-        cx.tick.track();
+        cx.beat.track();
         cx.rev.track();
         again.track();
         let (Some(c), p, th) = (canvas.get(), pt.get(), cx.theme.get()) else { return };

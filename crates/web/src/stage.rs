@@ -73,6 +73,9 @@ fn frame(cx: Cx, canvas: NodeRef<html::Canvas>, now: f64, last: f64) {
     {
         cx.tick.update(|t| *t += 1)
     }
+    if moving && cx.peek(|a| a.open.dock) {
+        cx.beat.update(|t| *t += 1)
+    }
     let Some(c) = canvas.get_untracked() else { return };
     let size = (c.client_width() as f32, c.client_height() as f32);
     if cx.peek(|a| a.size != size) {

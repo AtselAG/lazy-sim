@@ -235,3 +235,28 @@ fn moving_a_part_keeps_its_nets() {
         assert_eq!(was, t, "{}: tidy changed the nets", x.id)
     }
 }
+
+/// The glow of the LED must go with its current: a 200 ms run plays in about six seconds.
+#[test]
+fn the_glow_follows_the_current() {
+    let e = cs_core::examples::all().into_iter().find(|e| e.id == "555").unwrap();
+    let r = Engine::new().tran(&e.doc).res.unwrap();
+    let led = e.doc.comps.iter().find(|p| p.id == "D1").unwrap();
+    let at = |t: f64| cs_core::res::At::new(&r, led, t).unwrap();
+    let (mut on, mut off) = (0, 0);
+    for k in 60..195 {
+        let t = k as f64 * 1e-3;
+        // skip the two milliseconds around a change of the output
+        if (at(t - 2e-3).i(0) > 5e-3) != (at(t).i(0) > 5e-3) {
+            continue;
+        }
+        let (i, seen) = (at(t).i(0), at(t).ia(0, 0.02));
+        assert!((i - seen).abs() < 1e-3, "{t}: {i} {seen}");
+        if i > 5e-3 {
+            on += 1
+        } else {
+            off += 1
+        }
+    }
+    assert!(on > 30 && off > 30, "{on} {off}")
+}

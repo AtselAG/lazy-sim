@@ -353,7 +353,8 @@ impl<'a> At<'a> {
     }
     /// Current averaged over the last `w` seconds, for things the eye integrates.
     pub fn ia(&self, k: usize, w: f64) -> f64 {
-        let w = w.min(self.r.end / 40.0);
+        // runs shorter than a second play in slow motion (about six seconds), and so does the glow
+        let w = if self.r.end < 1.0 { w.min(self.r.end / 150.0) } else { w };
         let (v, s) = self.iv(k);
         s * self.r.mean(&Res::pin_i_name(self.p, &self.d, k), &v, self.t, w)
     }

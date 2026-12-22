@@ -35,6 +35,8 @@ pub struct Cx {
     pub rev: RwSignal<u64>,
     /// Grows while the simulation plays.
     pub tick: RwSignal<u64>,
+    /// Grows on every screen refresh while the simulation plays, so the chart moves with the sheet.
+    pub beat: RwSignal<u64>,
     pub theme: RwSignal<Theme>,
     /// Spanish or English. The whole interface is rebuilt when it changes.
     pub es: RwSignal<bool>,
@@ -50,6 +52,7 @@ impl Cx {
             dirty: StoredValue::new_local(Rc::new(Cell::new(true))),
             rev: RwSignal::new(0),
             tick: RwSignal::new(0),
+            beat: RwSignal::new(0),
             theme: RwSignal::new(th),
             es: RwSignal::new(es),
         }
