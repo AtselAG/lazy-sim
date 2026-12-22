@@ -17,6 +17,7 @@ pub fn Shell(cx: Cx) -> impl IntoView {
             |a| if a.narrow { a.open.info } else { a.open.sheet || !a.sel.is_empty() || !a.wsel.is_empty() },
         )
     });
+    let loose = Memo::new(move |_| cx.see(|a| a.prefs.code_win.float && !a.narrow));
     let dock = Memo::new(move |_| cx.see(|a| a.open.dock));
     view! {
         <header class="top">
@@ -30,11 +31,11 @@ pub fn Shell(cx: Cx) -> impl IntoView {
             <PhoneBar cx />
         </Show>
         <Parts cx />
-        {move || match code.get() {
-            Some(id) => view! { <Code cx id /> }.into_any(),
-            None if side.get() => view! { <Inspector cx /> }.into_any(),
-            None => ().into_any(),
-        }}
+        // a floating program leaves the right side free for the details
+        <Show when=move || side.get() && (code.get().is_none() || loose.get())>
+            <Inspector cx />
+        </Show>
+        {move || code.get().map(|id| view! { <Code cx id /> })}
         <Show when=move || dock.get()>
             <Dock cx />
         </Show>
@@ -61,13 +62,13 @@ fn Title(cx: Cx) -> impl IntoView {
             />
             <Tool
                 icon="undo"
-                name=t("Deshacer (Ctrl Z)", "Undo (Ctrl Z)")
+                name=Signal::derive(move || cx.see(|a| a.tip(t("Deshacer", "Undo"), "undo")))
                 off=Signal::derive(move || cx.see(|a| a.hi == 0))
                 run=move |_| cx.act(|a| a.undo(-1))
             />
             <Tool
                 icon="redo"
-                name=t("Rehacer (Ctrl Y)", "Redo (Ctrl Y)")
+                name=Signal::derive(move || cx.see(|a| a.tip(t("Rehacer", "Redo"), "redo")))
                 off=Signal::derive(move || cx.see(|a| a.hi + 1 >= a.hist.len()))
                 run=move |_| cx.act(|a| a.undo(1))
             />
@@ -95,11 +96,12 @@ fn Transport(cx: Cx) -> impl IntoView {
             <Tool
                 icon=Signal::derive(move || if playing.get() { "pause" } else { "play" })
                 name=Signal::derive(move || {
-                    if playing.get() { t("Pausa (P)", "Pause (P)") } else { t("Correr (P)", "Run (P)") }.to_string()
+                    let n = if playing.get() { t("Pausa", "Pause") } else { t("Correr", "Run") };
+                    cx.see(|a| a.tip(n, "play"))
                 })
                 run=move |_| cx.act(|a| a.sim.playing = !a.sim.playing)
             />
-            <Tool icon="restart" name=t("Volver al inicio", "Back to the start") run=move |_| cx.act(|a| a.restart()) />
+            <Tool icon="restart" name=Signal::derive(move || cx.see(|a| a.tip(t("Volver al inicio", "Back to the start"), "restart"))) run=move |_| cx.act(|a| a.restart()) />
             <input
                 type="range"
                 min="0"
@@ -153,7 +155,7 @@ fn Actions(cx: Cx) -> impl IntoView {
             <Tool icon="ask" name=t("Preguntar al asistente", "Ask the assistant") run=move |_| go(Section::Assistant) />
             <Tool
                 icon="settings"
-                name=t("Opciones de la hoja", "Sheet options")
+                name=Signal::derive(move || cx.see(|a| a.tip(t("Opciones de la hoja", "Sheet options"), "sheet")))
                 on=Signal::derive(move || cx.see(|a| a.open.sheet && a.sel.is_empty() && a.wsel.is_empty()))
                 run=move |_| cx.act(|a| {
                     let here = a.sel.is_empty() && a.wsel.is_empty();
@@ -174,11 +176,16 @@ fn Rail(cx: Cx) -> impl IntoView {
         let run = Callback::new(move |_: ()| cx.act(|a| a.pick(k)));
         (on, run)
     };
-    let one = |k, icon: &'static str, name: &str| {
-        let (on, run) = hand(k);
-        view! { <Tool icon name=name.to_string() on run /> }
+    let named = move |es: &'static str, en: &'static str, id: &'static str| {
+        Signal::derive(move || {
+            cx.see(|a| if id.is_empty() { t(es, en).to_string() } else { a.tip(t(es, en), id) })
+        })
     };
-    let tab = move |id: &'static str, icon: &'static str, name: &str| {
+    let one = |k, icon: &'static str, es, en, id| {
+        let (on, run) = hand(k);
+        view! { <Tool icon name=named(es, en, id) on run /> }
+    };
+    let tab = move |id: &'static str, icon: &'static str, es, en, key| {
         let on = Signal::derive(move || {
             cx.see(|a| a.open.parts.as_deref().map_or(false, |p| (p == "micros") == (id == "micros")))
         });
@@ -186,17 +193,17 @@ fn Rail(cx: Cx) -> impl IntoView {
             let was = on.get_untracked();
             cx.act(|a| a.open.parts = if was { None } else { Some(id.into()) });
         };
-        view! { <Tool icon name=name.to_string() on run /> }
+        view! { <Tool icon name=named(es, en, key) on run /> }
     };
     view! {
         <nav class="rail" aria-label=t("Herramientas", "Tools")>
-            {one(Hand::Select, "select", t("Elegir (Esc)", "Select (Esc)"))}
-            {one(Hand::Wire, "wire", t("Cable (W)", "Wire (W)"))}
-            {one(Hand::Box, "area", t("Seleccionar por área (A)", "Select an area (A)"))}
-            {one(Hand::Pan, "pan", t("Mover la hoja (H, o Espacio y arrastrar)", "Move the sheet (H, or Space and drag)"))}
+            {one(Hand::Select, "select", "Elegir (Esc)", "Select (Esc)", "")}
+            {one(Hand::Wire, "wire", "Cable", "Wire", "wire")}
+            {one(Hand::Box, "area", "Seleccionar por área", "Select an area", "area")}
+            {one(Hand::Pan, "pan", "Mover la hoja, o Espacio y arrastrar", "Move the sheet, or Space and drag", "pan")}
             <hr />
-            {tab("sources", "parts", t("Componentes (/)", "Parts (/)"))}
-            {tab("micros", "chip", t("Microcontroladores", "Microcontrollers"))}
+            {tab("sources", "parts", "Componentes", "Parts", "find")}
+            {tab("micros", "chip", "Microcontroladores", "Microcontrollers", "micros")}
             <Tool
                 icon="real"
                 name=t("Simulación real: piezas de fabricante", "Real parts from manufacturers")
@@ -205,7 +212,7 @@ fn Rail(cx: Cx) -> impl IntoView {
             <hr />
             <Tool
                 icon="scope"
-                name=t("Instrumentos", "Instruments")
+                name=Signal::derive(move || cx.see(|a| a.tip(t("Instrumentos", "Instruments"), "scope")))
                 on=Signal::derive(move || cx.see(|a| a.open.dock))
                 run=move |_| cx.act(|a| a.open.dock = !a.open.dock)
             />
@@ -233,9 +240,9 @@ fn Status(cx: Cx) -> impl IntoView {
     view! {
         <div class="pill status" class:lift=move || cx.see(|a| a.open.dock)>
             <span>{engine}</span>
-            <Tool icon="minus" name=t("Alejar (−)", "Zoom out (−)") run=move |_| cx.act(|a| a.zoom(0.8)) />
-            <Tool icon="plus" name=t("Acercar (+)", "Zoom in (+)") run=move |_| cx.act(|a| a.zoom(1.25)) />
-            <Tool icon="fit" name=t("Ver todo (0)", "Fit (0)") run=move |_| cx.act(|a| a.fit = true) />
+            <Tool icon="minus" name=Signal::derive(move || cx.see(|a| a.tip(t("Alejar", "Zoom out"), "out"))) run=move |_| cx.act(|a| a.zoom(0.8)) />
+            <Tool icon="plus" name=Signal::derive(move || cx.see(|a| a.tip(t("Acercar", "Zoom in"), "in"))) run=move |_| cx.act(|a| a.zoom(1.25)) />
+            <Tool icon="fit" name=Signal::derive(move || cx.see(|a| a.tip(t("Ver todo", "Fit"), "fit"))) run=move |_| cx.act(|a| a.fit = true) />
         </div>
     }
 }

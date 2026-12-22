@@ -1,5 +1,5 @@
 //! What is selected: its readings, its values and what the review says about it.
-use super::Tool;
+use super::{Grip, Tool};
 use crate::{
     cx::Cx,
     stage::key_name,
@@ -36,6 +36,7 @@ pub fn Inspector(cx: Cx) -> impl IntoView {
     });
     view! {
         <aside class="panel side" aria-label=t("Detalles", "Details")>
+            <Grip cx left=true size=|p| &mut p.side_w min=250.0 normal=302.0 />
             {move || match what.get() {
                 What::Part(id, _) => view! { <PartPanel cx id /> }.into_any(),
                 What::Cable => view! { <CablePanel cx /> }.into_any(),
@@ -189,10 +190,10 @@ struct Same(Issue);
 fn Edit(cx: Cx) -> impl IntoView {
     view! {
         <div class="foot">
-            <Tool icon="rotate" name=t("Girar (R)", "Rotate (R)") run=move |_| cx.act(|a| a.turn(false)) />
-            <Tool icon="flip" name=t("Voltear (F)", "Flip (F)") run=move |_| cx.act(|a| a.turn(true)) />
-            <Tool icon="copy" name=t("Duplicar (Ctrl D)", "Duplicate (Ctrl D)") run=move |_| cx.act(|a| a.duplicate()) />
-            <Tool icon="trash" name=t("Borrar (Supr)", "Delete (Del)") run=move |_| cx.act(|a| a.delete()) />
+            <Tool icon="rotate" name=Signal::derive(move || cx.see(|a| a.tip(t("Girar", "Rotate"), "rotate"))) run=move |_| cx.act(|a| a.turn(false)) />
+            <Tool icon="flip" name=Signal::derive(move || cx.see(|a| a.tip(t("Voltear", "Flip"), "flip"))) run=move |_| cx.act(|a| a.turn(true)) />
+            <Tool icon="copy" name=Signal::derive(move || cx.see(|a| a.tip(t("Duplicar", "Duplicate"), "duplicate"))) run=move |_| cx.act(|a| a.duplicate()) />
+            <Tool icon="trash" name=Signal::derive(move || cx.see(|a| a.tip(t("Borrar", "Delete"), "delete"))) run=move |_| cx.act(|a| a.delete()) />
         </div>
     }
 }
@@ -224,7 +225,7 @@ fn Field(cx: Cx, id: Arc<str>, q: Param) -> impl IntoView {
             let (s1, s2, s3, s4, g2, g3) =
                 (set.clone(), set.clone(), set.clone(), set, get.clone(), get.clone());
             let leave = move |_| {
-                if stepped.get_value() {
+                if stepped.try_get_value().unwrap_or(false) {
                     stepped.set_value(false);
                     s4(g3().into(), true)
                 }
@@ -504,7 +505,7 @@ fn CablePanel(cx: Cx) -> impl IntoView {
             <p class="quiet">{t("Arrastra un tramo para moverlo. Doble clic toma todo el nodo.", "Drag a segment to move it. Double click takes the whole node.")}</p>
         </div>
         <div class="foot">
-            <Tool icon="trash" name=t("Borrar (Supr)", "Delete (Del)") run=move |_| cx.act(|a| a.delete()) />
+            <Tool icon="trash" name=Signal::derive(move || cx.see(|a| a.tip(t("Borrar", "Delete"), "delete"))) run=move |_| cx.act(|a| a.delete()) />
         </div>
     }
 }

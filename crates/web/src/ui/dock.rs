@@ -44,7 +44,7 @@ pub fn Dock(cx: Cx) -> impl IntoView {
             class="panel dock"
             aria-label=t("Instrumentos", "Instruments")
             style:height=move || cx.see(|a| if a.narrow { String::new() } else { format!("{}px", a.prefs.dock_h) })
-            class:aside=move || cx.see(|a| a.code_for.is_some())
+            class:aside=move || cx.see(|a| a.code_for.is_some() && a.prefs.code_win.docked())
         >
             <div class="grip" aria-hidden="true"
                 on:pointerdown=move |e| {

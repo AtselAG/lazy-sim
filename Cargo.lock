@@ -241,7 +241,7 @@ dependencies = [
 
 [[package]]
 name = "cs-cli"
-version = "5.0.0"
+version = "5.1.0"
 dependencies = [
  "cs-core",
  "cs-editor",
@@ -251,7 +251,7 @@ dependencies = [
 
 [[package]]
 name = "cs-core"
-version = "5.0.0"
+version = "5.1.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -259,7 +259,7 @@ dependencies = [
 
 [[package]]
 name = "cs-editor"
-version = "5.0.0"
+version = "5.1.0"
 dependencies = [
  "cs-core",
  "cs-mcu",
@@ -269,14 +269,14 @@ dependencies = [
 
 [[package]]
 name = "cs-mcu"
-version = "5.0.0"
+version = "5.1.0"
 dependencies = [
  "cs-core",
 ]
 
 [[package]]
 name = "cs-web"
-version = "5.0.0"
+version = "5.1.0"
 dependencies = [
  "cs-core",
  "cs-editor",

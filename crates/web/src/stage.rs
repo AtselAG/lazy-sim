@@ -1,8 +1,9 @@
 //! The sheet: a full-window canvas behind the panels, its pointer events, the keyboard and the frame loop.
 use crate::{browser, cx::Cx, paint};
 use cs_editor::{
+    keys::{combo, Act},
     pointer::{Button, Cursor},
-    state::{App, Open, Screen, Tool},
+    state::{App, Open, Screen},
 };
 use leptos::{ev, html, prelude::*};
 use wasm_bindgen::JsCast;
@@ -36,12 +37,12 @@ fn covered(a: &App) -> [f32; 4] {
         let sheet = if open { a.size.1 * 0.46 } else { 0.0 };
         return [6.0, 62.0, 6.0, 74.0 + sheet];
     }
-    let left = if a.open.parts.is_some() { 460.0 } else { 74.0 };
+    let left = if a.open.parts.is_some() { a.prefs.parts_w + 84.0 } else { 74.0 };
     let side = a.open.sheet || !a.sel.is_empty() || !a.wsel.is_empty();
-    let right = if a.code_for.is_some() {
-        560.0
+    let right = if a.code_for.is_some() && a.prefs.code_win.docked() {
+        a.prefs.code_w + 24.0
     } else if side {
-        330.0
+        a.prefs.side_w + 28.0
     } else {
         16.0
     };
@@ -189,10 +190,17 @@ fn key_down(cx: Cx, e: ev::KeyboardEvent) {
         blur();
         return;
     }
-    if typing() || e.alt_key() || taken(&key) {
+    let spelled = combo(ctrl, e.alt_key(), shift, &key);
+    if typing() && ctrl && cx.peek(|a| a.act_for(&spelled)) == Some(Act::Save) {
+        // saving works while writing too, and the browser doesn't offer to save the page
+        e.prevent_default();
+        cx.act(|a| a.keep());
         return;
     }
-    if !ctrl && cx.peek(|a| a.has_key(&key_name(&key))) {
+    if typing() || taken(&key) {
+        return;
+    }
+    if !ctrl && !e.alt_key() && cx.peek(|a| a.has_key(&key_name(&key))) {
         e.prevent_default();
         if !e.repeat() {
             cx.extra.update_value(|x| x.keys.push(key_name(&key)));
@@ -201,45 +209,31 @@ fn key_down(cx: Cx, e: ev::KeyboardEvent) {
         return;
     }
     let step = |dx, dy| cx.act(|a| a.nudge(dx, dy));
-    match (ctrl, key.to_lowercase().as_str()) {
-        (true, "z") if shift => cx.act(|a| a.undo(1)),
-        (true, "z") => cx.act(|a| a.undo(-1)),
-        (true, "y") => cx.act(|a| a.undo(1)),
-        (true, "c") => cx.act(|a| a.copy()),
-        (true, "x") => cx.act(|a| {
-            a.copy();
-            a.delete()
-        }),
-        (true, "v") => cx.act(|a| a.paste()),
-        (true, "d") => cx.act(|a| a.duplicate()),
-        (true, "a") => cx.act(|a| a.select_all()),
-        (true, "s") => cx.act(|a| a.keep()),
-        (true, _) => return,
-        (_, "delete" | "backspace") => cx.act(|a| a.delete()),
-        (_, "r") => cx.act(|a| a.turn(false)),
-        (_, "f") => cx.act(|a| a.turn(true)),
-        (_, "w") => cx.act(|a| a.pick(Tool::Wire)),
-        (_, "a") => cx.act(|a| a.pick(Tool::Box)),
-        (_, "h") => cx.act(|a| a.pick(Tool::Pan)),
-        (_, "p") => cx.act(|a| a.sim.playing = !a.sim.playing),
-        (_, "0") => cx.act(|a| a.fit = true),
-        (_, "+" | "=") => cx.act(|a| a.zoom(1.25)),
-        (_, "-") => cx.act(|a| a.zoom(0.8)),
-        (_, "escape") => cx.act(|a| a.escape()),
-        (_, "arrowleft") => step(-1, 0),
-        (_, "arrowright") => step(1, 0),
-        (_, "arrowup") => step(0, -1),
-        (_, "arrowdown") => step(0, 1),
-        (_, "/") => {
-            cx.act(|a| {
-                a.open.parts.get_or_insert_with(|| "sources".into());
-            });
-            crate::ui::focus_soon("find-part")
+    if !ctrl && !e.alt_key() {
+        match key.as_str() {
+            "Escape" => cx.act(|a| a.escape()),
+            "ArrowLeft" => step(-1, 0),
+            "ArrowRight" => step(1, 0),
+            "ArrowUp" => step(0, -1),
+            "ArrowDown" => step(0, 1),
+            " " => cx.extra.update_value(|x| x.space = true),
+            _ => return shortcut(cx, &e, &spelled),
         }
-        (_, " ") => cx.extra.update_value(|x| x.space = true),
-        _ => return,
+        return e.prevent_default();
     }
-    e.prevent_default()
+    shortcut(cx, &e, &spelled)
+}
+fn shortcut(cx: Cx, e: &ev::KeyboardEvent, spelled: &str) {
+    let Some(act) = cx.peek(|a| a.act_for(spelled)) else { return };
+    e.prevent_default();
+    // holding a key repeats what makes sense to repeat
+    if e.repeat() && !matches!(act, Act::Undo | Act::Redo | Act::In | Act::Out) {
+        return;
+    }
+    cx.act(|a| a.run(act));
+    if act == Act::Find {
+        crate::ui::focus_soon("find-part")
+    }
 }
 
 #[component]

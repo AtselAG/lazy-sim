@@ -17,7 +17,7 @@ use cs_core::{
 };
 use serde::{Deserialize, Serialize};
 use std::{
-    collections::{HashMap, HashSet},
+    collections::{BTreeMap, HashMap, HashSet},
     rc::Rc,
 };
 
@@ -44,9 +44,10 @@ pub enum Section {
     Assistant,
     Export,
     Settings,
+    Keys,
     Help,
 }
-pub const SECTIONS: [(Section, (&str, &str)); 13] = [
+pub const SECTIONS: [(Section, (&str, &str)); 14] = [
     (Section::Start, ("Inicio", "Start")),
     (Section::Subjects, ("Materias", "Courses")),
     (Section::Projects, ("Proyectos", "Projects")),
@@ -59,6 +60,7 @@ pub const SECTIONS: [(Section, (&str, &str)); 13] = [
     (Section::Assistant, ("Asistente", "Assistant")),
     (Section::Export, ("Exportar", "Export")),
     (Section::Settings, ("Ajustes", "Settings")),
+    (Section::Keys, ("Atajos de teclado", "Keyboard shortcuts")),
     (Section::Help, ("Ayuda", "Help")),
 ];
 
@@ -79,6 +81,28 @@ pub struct Prefs {
     pub names: bool,
     pub speed: f64,
     pub dock_h: f32,
+    /// Shortcuts the person changed (see `keys`).
+    pub keys: BTreeMap<String, Vec<String>>,
+    /// Width of the parts panel, the details panel and the program window.
+    pub parts_w: f32,
+    pub side_w: f32,
+    pub code_w: f32,
+    pub code_win: Win,
+}
+
+/// How the program window is shown: beside the sheet, floating at `at` (x, y, width, height), or over everything.
+#[derive(Clone, Copy, PartialEq, Serialize, Deserialize, Default, Debug)]
+#[serde(default)]
+pub struct Win {
+    pub float: bool,
+    pub full: bool,
+    pub at: [f32; 4],
+}
+impl Win {
+    /// It takes the right side, so the rest makes room for it.
+    pub fn docked(&self) -> bool {
+        !self.float && !self.full
+    }
 }
 
 impl Default for Prefs {
@@ -92,6 +116,11 @@ impl Default for Prefs {
             names: false,
             speed: 1.0,
             dock_h: 270.0,
+            keys: BTreeMap::new(),
+            parts_w: 376.0,
+            side_w: 302.0,
+            code_w: 536.0,
+            code_win: Win::default(),
         }
     }
 }

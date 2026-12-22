@@ -3,10 +3,12 @@ mod code;
 mod dock;
 mod icons;
 mod inspector;
+mod keys;
 mod menu;
 mod parts;
 mod real;
 mod shell;
+mod window;
 
 use crate::{cx::Cx, stage::Stage, symbol};
 use cs_core::doc::Doc;
@@ -14,6 +16,7 @@ use cs_editor::state::Screen;
 use icons::Icon;
 use leptos::prelude::*;
 use wasm_bindgen::JsCast;
+use window::Grip;
 
 /// The whole page. It is rebuilt when the language changes, so plain texts need no signals.
 #[component]
@@ -24,7 +27,11 @@ pub fn Root() -> impl IntoView {
             id="app"
             style=move || {
                 let dock = cx.see(|a| if a.open.dock && !a.narrow { a.prefs.dock_h + 12.0 } else { 0.0 });
-                format!("{}--dock:{dock}px;", cx.theme.get().vars())
+                let [parts, side, code] = cx.see(|a| [a.prefs.parts_w, a.prefs.side_w, a.prefs.code_w]);
+                format!(
+                    "{}--dock:{dock}px;--parts:{parts}px;--side:{side}px;--code:{code}px;",
+                    cx.theme.get().vars()
+                )
             }
             class:phone=move || cx.see(|a| a.narrow)
             class:touch=move || cx.see(|a| a.touch)

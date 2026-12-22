@@ -326,3 +326,39 @@ fn values_as_people_write_them() {
         assert_eq!(parse_si(s), None, "{s}")
     }
 }
+
+/// Shortcuts can move from one action to another, and the change survives a reload.
+#[test]
+fn shortcuts_can_be_changed() {
+    use cs_editor::keys::Act;
+    let h: Rc<Fake> = Rc::new(Fake::default());
+    let mut a = App::new(h.clone(), false, "");
+    assert_eq!(a.act_for("W"), Some(Act::Wire));
+    assert_eq!(a.bind("wire", "R").map(|n| n.1), Some("Rotate"));
+    assert_eq!((a.act_for("R"), a.act_for("W")), (Some(Act::Wire), None));
+    assert!(a.keys_of("rotate").is_empty());
+    let mut b = App::new(h.clone(), false, "");
+    assert_eq!(b.act_for("R"), Some(Act::Wire));
+    b.run(Act::Wire);
+    assert!(b.tool == Tool::Wire);
+    b.run(Act::Put("resistor"));
+    assert_eq!(b.armed.as_ref().map(|p| p.ty.as_str()), Some("resistor"));
+    // taking one of two shortcuts leaves the other
+    b.bind("fit", "Backspace");
+    assert_eq!(b.keys_of("delete"), ["Delete"]);
+    // back to the original by hand is the same as never having changed it
+    b.bind("rotate", "R");
+    b.bind("wire", "W");
+    assert!(!b.prefs.keys.contains_key("rotate") && !b.prefs.keys.contains_key("wire"));
+    b.reset_keys();
+    assert!(b.prefs.keys.is_empty())
+}
+/// Preferences written by an older version keep working with the new fields.
+#[test]
+fn old_preferences_still_load() {
+    let h = Rc::new(Fake::default());
+    h.set("circuitsim.prefs6", r#"{"theme":"paper","es":true,"dock_h":300.0}"#);
+    let a = App::new(h, false, "");
+    assert_eq!((a.prefs.dock_h, a.prefs.parts_w), (300.0, 376.0));
+    assert!(a.prefs.code_win.docked() && a.prefs.keys.is_empty())
+}

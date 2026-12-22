@@ -260,3 +260,50 @@ fn the_glow_follows_the_current() {
     }
     assert!(on > 30 && off > 30, "{on} {off}")
 }
+
+/// Every chip, fed at its voltage and with a load on the pin its first program moves, swings that pin.
+#[test]
+fn every_chip_drives_a_real_load() {
+    let ids: Vec<String> =
+        parts::with(|r| r.defs.values().filter(|d| d.chip.is_some()).map(|d| d.id.to_string()).collect());
+    let mut e = Engine::new();
+    for id in ids {
+        let d = parts::get(&id).unwrap();
+        let c = d.chip.clone().unwrap();
+        let mut b = Doc { opts: Opts { win: "1".into(), ..Default::default() }, ..Default::default() };
+        let tie = |b: &mut Doc, i: usize, k: usize, name: &str| {
+            let q = parts::get(&b.comps[i].ty).unwrap().pin(&b.comps[i], k);
+            let p = match name {
+                "GND" => examples::make("ground", q.0, q.1, 0, &[]),
+                _ => examples::make("label", q.0, q.1, 0, &[("name", name)]),
+            };
+            examples::add(b, p);
+        };
+        let code = (c.sketches)()[0].1.clone();
+        let u = examples::add(&mut b, examples::make(&id, 40, 40, 0, &[("code", &code)]));
+        let v = examples::add(&mut b, examples::make("vdc", 0, 0, 1, &[("v", &c.vnom.to_string())]));
+        tie(&mut b, v, 0, "alim");
+        tie(&mut b, v, 1, "GND");
+        for k in c.vcc.iter().chain(&c.rst) {
+            tie(&mut b, u, *k, "alim")
+        }
+        for k in &c.gnd {
+            tie(&mut b, u, *k, "GND")
+        }
+        // find the pin, then load it
+        let o = e.tran(&b);
+        let out = |l: &parts::Timeline| l.iter().any(|x| x.1 == parts::Drive::High);
+        let moved = o.chips.values().next().and_then(|c| c.pins.iter().find(|p| out(p.1)).map(|p| *p.0));
+        let g = moved
+            .unwrap_or_else(|| panic!("{id}: {:?}", o.chips.values().map(|c| &c.error).collect::<Vec<_>>()));
+        let r = examples::add(&mut b, examples::make("resistor", 0, 20, 1, &[("r", "1k")]));
+        tie(&mut b, u, c.pin_of(g).unwrap(), "carga");
+        tie(&mut b, r, 0, "carga");
+        tie(&mut b, r, 1, "GND");
+        let o = e.tran(&b);
+        let r = o.res.unwrap_or_else(|| panic!("{id}: {} {:?}", o.err, o.log));
+        let p = &b.comps[u];
+        let (hi, lo) = At::new(&r, p, 0.0).unwrap().peak_v(c.pin_of(g).unwrap(), c.gnd[0]);
+        assert!(hi > 0.9 * c.vnom && lo < 0.1, "{id} {}: {lo} {hi}", c.name_of(g))
+    }
+}

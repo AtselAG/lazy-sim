@@ -3,6 +3,7 @@
 use super::{
     dock::name_of,
     inspector::{issue, view_options},
+    keys::Keys,
     parts::{groups, Browse, Grid, MicroTable},
     real::Real,
     Icon, Thumb, Tool,
@@ -39,6 +40,7 @@ fn icon(s: Section) -> &'static str {
         Section::Assistant => "ask",
         Section::Export => "save",
         Section::Settings => "settings",
+        Section::Keys => "keyboard",
         Section::Help => "help",
     }
 }
@@ -64,6 +66,7 @@ fn page(cx: Cx, s: Section) -> AnyView {
         Section::Assistant => view! { <Assistant cx /> }.into_any(),
         Section::Export => view! { <Export cx /> }.into_any(),
         Section::Settings => view! { <Settings cx /> }.into_any(),
+        Section::Keys => view! { <Keys cx /> }.into_any(),
         Section::Help => view! { <Help /> }.into_any(),
     }
 }
@@ -90,6 +93,10 @@ fn blurb(s: Section) -> &'static str {
         Section::Tools => t(
             "Miden la pieza seleccionada o las señales que marques",
             "They measure the selected part or the signals you tick",
+        ),
+        Section::Keys => t(
+            "Haz clic en una tecla y presiona la nueva. Se guardan en este navegador",
+            "Click a key and press the new one. They are kept in this browser",
         ),
         Section::Review => t(
             "Cableado, límites de cada pieza y errores del programa",
@@ -609,14 +616,6 @@ fn Help() -> impl IntoView {
         ("Tocar un interruptor", "lo cambia", "Tap a switch", "flips it"),
     ];
     let keys = [
-        ("R, F", "girar, voltear", "rotate, flip"),
-        ("W, A, H, Esc", "cable, área, mover, elegir", "wire, area, move, select"),
-        ("Ctrl Z, Ctrl Y", "deshacer, rehacer", "undo, redo"),
-        ("Ctrl C, V, X, D, A", "copiar, pegar, cortar, duplicar, todo", "copy, paste, cut, duplicate, all"),
-        ("Ctrl S", "guardar en tus proyectos", "save in your projects"),
-        ("P", "pausa o sigue", "pause or run"),
-        ("0, +, −", "ver todo, acercar, alejar", "fit, zoom in, zoom out"),
-        ("/", "buscar componente", "find a part"),
         (
             "4.7k, 100n, 2.2M",
             "k mil, M millón, m mili, u micro, n nano, p pico",
@@ -638,7 +637,7 @@ fn Help() -> impl IntoView {
         {super::inspector::table(sheet.iter().map(|r| if es { (r.0.into(), r.1.into()) } else { (r.2.into(), r.3.into()) }).collect())}
         <h3>{t("En el celular", "On a phone")}</h3>
         {super::inspector::table(touch.iter().map(|r| if es { (r.0.into(), r.1.into()) } else { (r.2.into(), r.3.into()) }).collect())}
-        <h3>{t("Teclado", "Keyboard")}</h3>
+        <h3>{t("Al escribir un valor", "When writing a value")}</h3>
         {super::inspector::table(keys.iter().map(|r| (r.0.into(), if es { r.1 } else { r.2 }.into())).collect())}
         <h3>{t("Hasta dónde llega", "Limits")}</h3>
         <p>{limits}</p>

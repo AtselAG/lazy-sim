@@ -1,5 +1,9 @@
 //! Program editor (colours, completion, the line with the error), serial monitor and pins of a chip.
-use super::{inspector::table, Chip, Tool};
+use super::{
+    inspector::table,
+    window::{change, frame, pop_out, Bar, Edges},
+    Chip, Grip, Tool,
+};
 use crate::cx::Cx;
 use cs_core::{
     parts::{self, Drive, Rows},
@@ -32,13 +36,25 @@ pub fn Code(cx: Cx, id: String) -> impl IntoView {
         cx.see(|a| {
             let o = a.sim.chips.get(&*i1)?;
             match &o.error {
-                Some((m, l)) if *l > 0 => Some((format!("{} {l}: {m}", t("Línea", "Line")), true)),
-                Some((m, _)) => Some((m.clone(), true)),
-                None if !o.power.is_empty() => Some((format!("{i1} {}", o.power), false)),
+                Some((m, l)) if *l > 0 => Some((format!("{} {l}: {m}", t("Línea", "Line")), true, *l)),
+                Some((m, _)) => Some((m.clone(), true, 0)),
+                None if !o.power.is_empty() => Some((format!("{i1} {}", o.power), false, 0)),
                 None => None,
             }
         })
     });
+    // half a line is always wrong: what is new waits until the writing stops, what got fixed goes at once
+    let writing = RwSignal::new(false);
+    let shown = RwSignal::new(None::<(String, bool, u32)>);
+    Effect::new(move |_| {
+        let now = trouble.get();
+        if (now.is_none() || !writing.get()) && shown.with_untracked(|s| *s != now) {
+            shown.set(now)
+        }
+    });
+    let bad = Memo::new(move |_| shown.with(|s| s.as_ref().map_or(0, |x| x.2)));
+    let jump = RwSignal::new(0u32);
+    let win = Memo::new(move |_| cx.see(|a| (a.prefs.code_win.float, a.prefs.code_win.full)));
     let names: Vec<String> = sketches.iter().map(|s| s.0.clone()).collect();
     let pick = move |e: ev::Event| {
         let i = event_target_value(&e).parse::<usize>();
@@ -47,13 +63,43 @@ pub fn Code(cx: Cx, id: String) -> impl IntoView {
         }
         event_target::<web_sys::HtmlSelectElement>(&e).set_selected_index(0)
     };
+    let head = format!("{id}  {title}");
     let tabs = [t("Programa", "Program"), t("Puerto serie", "Serial"), t("Pines", "Pins")];
     view! {
-        <aside class="panel code" aria-label=t("Programa", "Program")>
-            <div class="head">
-                <b>{format!("{id}  {title}")}</b>
+        <aside class="panel code" class:loose=move || win.get() == (true, false) class:full=move || win.get().1
+            style=move || frame(cx) aria-label=t("Programa", "Program")>
+            <Show when=move || win.get() == (false, false)>
+                <Grip cx left=true size=|p| &mut p.code_w min=360.0 normal=536.0 />
+            </Show>
+            <Show when=move || win.get() == (true, false)><Edges cx /></Show>
+            <Bar cx>
+                <b>{head}</b>
+                <span class="only-wide">
+                    <Tool
+                        icon=Signal::derive(move || if win.get().0 { "snap" } else { "pop" })
+                        name=Signal::derive(move || if win.get().0 {
+                            t("Pegar a la derecha", "Dock to the right")
+                        } else {
+                            t("Soltar la ventana", "Float the window")
+                        }.to_string())
+                        run=move |_| if win.get_untracked().0 {
+                            change(cx, |w| (w.float, w.full) = (false, false))
+                        } else {
+                            pop_out(cx)
+                        }
+                    />
+                    <Tool
+                        icon=Signal::derive(move || if win.get().1 { "shrink" } else { "grow" })
+                        name=Signal::derive(move || if win.get().1 {
+                            t("Tamaño normal", "Normal size")
+                        } else {
+                            t("Agrandar", "Enlarge")
+                        }.to_string())
+                        run=move |_| change(cx, |w| w.full = !w.full)
+                    />
+                </span>
                 <Tool icon="close" name=t("Cerrar", "Close") run=move |_| cx.act(|a| a.code_for = None) />
-            </div>
+            </Bar>
             <div class="chips">
                 {tabs.into_iter().enumerate().map(|(i, n)| view! {
                     <Chip name=n on=Signal::derive(move || tab.get() == i) run=move |_| tab.set(i) />
@@ -63,12 +109,21 @@ pub fn Code(cx: Cx, id: String) -> impl IntoView {
                     {names.into_iter().enumerate().map(|(i, n)| view! { <option value=i.to_string()>{n}</option> }).collect_view()}
                 </select>
             </div>
-            {move || trouble.get().map(|(s, bad)| view! { <p class="issue" class:bad=bad class:warn=!bad>{s}</p> })}
             {move || match tab.get() {
-                0 => view! { <Editor cx id=id.clone() /> }.into_any(),
+                0 => view! { <Editor cx id=id.clone() bad writing jump /> }.into_any(),
                 1 => view! { <Serial cx id=id.clone() /> }.into_any(),
                 _ => view! { <Pins cx id=id.clone() /> }.into_any(),
             }}
+            // below the program, so a message never moves the line being written
+            <div class="verdict" aria-live="polite">
+                {move || match shown.get() {
+                    Some((s, bad, line)) if line > 0 => view! {
+                        <button class:bad=bad title=t("Ir a la línea", "Go to the line") on:click=move |_| { tab.set(0); jump.set(line) }>{s}</button>
+                    }.into_any(),
+                    Some((s, bad, _)) => view! { <span class=if bad { "bad" } else { "warn" }>{s}</span> }.into_any(),
+                    None => view! { <span>{t("Sin errores", "No errors")}</span> }.into_any(),
+                }}
+            </div>
         </aside>
     }
     .into_any()
@@ -98,16 +153,34 @@ struct Popup {
 }
 
 #[component]
-fn Editor(cx: Cx, id: Arc<str>) -> impl IntoView {
-    let (i1, i2, i3) = (id.clone(), id.clone(), id.clone());
+fn Editor(
+    cx: Cx,
+    id: Arc<str>,
+    /// Line with the error, 0 for none.
+    bad: Memo<u32>,
+    /// True until a moment after the last key.
+    writing: RwSignal<bool>,
+    /// Line to go to; back to 0 once there.
+    jump: RwSignal<u32>,
+) -> impl IntoView {
+    let (i1, i3) = (id.clone(), id.clone());
     let text = Memo::new(move |_| cx.see(|a| a.part(&i1).map_or(String::new(), |p| p.s("code"))));
-    let bad = Memo::new(move |_| {
-        cx.see(|a| a.sim.chips.get(&*i2).and_then(|o| o.error.as_ref().map(|e| e.1)).unwrap_or(0))
-    });
     let area = NodeRef::<html::Textarea>::new();
     let pop = RwSignal::new(Popup::default());
+    let pause = StoredValue::new(None::<TimeoutHandle>);
     let write = StoredValue::new_local(move |s: String, done: bool| {
+        writing.set(true);
+        if let Some(h) = pause.get_value() {
+            h.clear()
+        }
+        pause.set_value(set_timeout_with_handle(move || writing.set(false), Duration::from_millis(900)).ok());
         cx.act(|a| a.set_param(&i3, "code", s.into(), done))
+    });
+    on_cleanup(move || {
+        if let Some(h) = pause.try_get_value().flatten() {
+            h.clear()
+        }
+        writing.set(false)
     });
     let dirty = StoredValue::new(false);
     let caret = move |el: &HtmlTextAreaElement| {
@@ -125,6 +198,22 @@ fn Editor(cx: Cx, id: Arc<str>) -> impl IntoView {
         write.with_value(|w| w(s, false));
         dirty.set_value(true)
     };
+    Effect::new(move |_| {
+        let (l, Some(el)) = (jump.get(), area.get()) else { return };
+        if l == 0 {
+            return;
+        }
+        jump.set(0);
+        let s = el.value();
+        let from: usize = s.split_inclusive('\n').take(l as usize - 1).map(str::len).sum();
+        let to = from + s[from..].find('\n').unwrap_or(s.len() - from);
+        let _ = el.focus();
+        let at = units_at(&s, to);
+        let _ = el.set_selection_range(at, at);
+        if let Ok(Some(view)) = el.closest(".editor") {
+            view.set_scroll_top(((l as f64 - 1.0) * LINE - view.client_height() as f64 / 2.0).max(0.0) as i32)
+        }
+    });
     let suggest = move |el: &HtmlTextAreaElement| {
         let (s, at) = caret(el);
         let words = complete(&s, at);
@@ -199,7 +288,7 @@ fn Editor(cx: Cx, id: Arc<str>) -> impl IntoView {
     let leave = move |_| {
         // a moment later, so a click on a suggestion still counts
         set_timeout(move || pop.set(Popup::default()), Duration::from_millis(150));
-        if dirty.get_value() {
+        if dirty.try_get_value().unwrap_or(false) {
             dirty.set_value(false);
             cx.act(|a| a.commit())
         }

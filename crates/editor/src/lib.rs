@@ -16,6 +16,7 @@ pub mod courses;
 pub mod file;
 pub mod host;
 pub mod instruments;
+pub mod keys;
 pub mod pointer;
 pub mod sim;
 pub mod state;

@@ -1,5 +1,5 @@
 //! The parts panel: tabs, groups and search. Drag a symbol to the sheet, or click it and then click the sheet.
-use super::Tool;
+use super::{Grip, Tool};
 use crate::{cx::Cx, symbol};
 use cs_core::{
     parts::{self, micros::Chip as Micro},
@@ -202,6 +202,7 @@ pub fn Parts(cx: Cx) -> impl IntoView {
     });
     view! {
         <aside class="panel parts" class:shut=move || open.get().is_none() aria-label=t("Componentes", "Parts")>
+            <Grip cx left=false size=|p| &mut p.parts_w min=300.0 normal=376.0 />
             <div class="head">
                 <b>{t("Componentes", "Parts")}</b>
                 <Tool icon="close" name=t("Cerrar", "Close") run=move |_| cx.act(|a| a.open.parts = None) />
@@ -223,14 +224,19 @@ pub fn MicroTable() -> impl IntoView {
                 <th>{d.title().to_string()}</th>
                 <td>{format!("{}–{} V", c.vmin, c.vmax)}</td>
                 <td>{format!("{} bits", c.int_bits)}</td>
-                <td>{format!("{} × {} bits", c.adc.len(), c.adc_hw)}</td>
+                <td>{if c.adc.is_empty() { "—".into() } else { format!("{} × {} bits", c.adc.len(), c.adc_hw) }}</td>
                 <td>{pwm}</td>
-                <td>{format!("{}, {}", c.name_of(c.i2c.0), c.name_of(c.i2c.1))}</td>
+                <td>{if c.i2c.0 == c.i2c.1 { "—".into() } else { format!("{}, {}", c.name_of(c.i2c.0), c.name_of(c.i2c.1)) }}</td>
                 <td>{format!("{:.0} mA", c.ipin * 1000.0)}</td>
             </tr>
         })
     };
-    let ids = ["atmega328p", "attiny85", "pic16f877a", "esp32", "esp8266", "stm32f103", "rp2040"];
+    let ids: Vec<&str> = parts::tabs()
+        .into_iter()
+        .filter(|t| t.id == "micros")
+        .flat_map(|t| t.groups)
+        .flat_map(|g| g.1)
+        .collect();
     view! {
         <h4>{t("Comparación", "Comparison")}</h4>
         <div class="scroll-x">

@@ -10,19 +10,20 @@ Está escrito en Rust y compilado a WebAssembly. La interfaz es HTML y CSS con [
 
 ## Qué hace
 
-- **Dibujo.** 142 componentes: pasivos, semiconductores, integrados, lógica, sensores, salidas, bloques de control y automatización trifásica. Arrastrar y soltar, cables que rodean las piezas, selección por área, deshacer y bloques propios. Funciona con mouse y con pantalla táctil.
+- **Dibujo.** 149 componentes: pasivos, semiconductores, integrados, lógica, sensores, salidas, bloques de control y automatización trifásica. Arrastrar y soltar, cables que rodean las piezas, selección por área, deshacer y bloques propios. Funciona con mouse y con pantalla táctil.
 - **Simulación.** Se repite cada vez que cambias algo. Perillas, interruptores y sensores se mueven mientras corre. La corriente se anima sobre los cables y su color sigue al voltaje.
 - **12 instrumentos.** Osciloscopio, multímetro, Bode, espectro y THD, analizador lógico, modo XY, barrido de un valor, tolerancias (Monte Carlo), barrido DC, tabla de verdad con mapa de Karnaugh, teoría de circuitos (nodos, Thévenin, superposición, fasores y potencia) y respuesta al escalón.
-- **Microcontroladores.** ATmega328P, ATtiny85, PIC16F877A, ESP32, ESP8266, STM32F103 y RP2040, como chip solo, sin placa. Editor, puerto serie, temporizadores, interrupciones y 62 programas de inicio.
+- **Microcontroladores.** 14, como chip solo, sin placa: ATmega328P, ATmega2560, ATtiny85, PIC16F877A, PIC16F887, PIC16F628A, PIC18F4550, ESP32, ESP32-S3, ESP32-C3, ESP8266, STM32F103, STM32F411 y RP2040. Editor, puerto serie, temporizadores, interrupciones y 121 programas de inicio.
 - **Materias.** 13 cursos, de Circuitos Eléctricos a Automatización, con sus ejemplos, instrumentos y piezas. Hay 50 ejemplos en total.
 - **Piezas reales.** 140 diodos, LEDs y transistores comunes, 13 op-amps y 8 reguladores. Puedes cargar tu propia librería de LTspice o pegar un `.model` o `.subckt`. Detalles en [docs/MODELOS.md](docs/MODELOS.md).
+- **Ventanas y teclado.** Los paneles cambian de tamaño y el editor de programas se puede soltar, mover y agrandar. Todos los atajos se ven y se cambian en el menú.
 - **Revisión.** Avisa de cables sueltos, límites excedidos y errores del programa con su línea.
 - **Archivos.** Proyectos en `.csim` (JSON con versión), y exportación a PNG, SVG, netlist SPICE y lista de materiales. Interfaz en español e inglés, con cinco temas.
 
 ## Hasta dónde llega
 
 - Los programas **se interpretan** a partir del código en C. No se ejecuta el código máquina, así que el tiempo por instrucción es aproximado. El lenguaje es un subconjunto de C y C++: [`crates/mcu/tests/student.rs`](crates/mcu/tests/student.rs) muestra lo que corre y lo que da un error explicado.
-- Los temporizadores y las interrupciones funcionan en AVR, PIC y ESP32. En el STM32 solo hay pines y sus registros. El ESP32 corre tareas de FreeRTOS, pero no colas ni semáforos. No hay WiFi ni Bluetooth.
+- Los temporizadores y las interrupciones funcionan en AVR, PIC y ESP32. En los STM32 solo hay pines y sus registros. El ESP32 corre tareas de FreeRTOS, pero no colas ni semáforos. No hay WiFi ni Bluetooth.
 - Los integrados son modelos **de comportamiento**, no transistor por transistor.
 - La lógica usa 0 y 5 V con umbral en 2.5 V. No distingue familias (HC, HCT, LS).
 - No hay diseño de PCB.

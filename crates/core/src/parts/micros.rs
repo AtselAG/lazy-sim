@@ -149,7 +149,7 @@ fn chip_draw(g: &mut dyn Pen, l: &Look) {
     if b[2] - b[0] < 9.0 {
         g.arc(0.0, b[1], 0.35, 0.0, std::f32::consts::PI)
     } else {
-        g.circle(b[0] + 1.2, b[1] + 1.2, 0.2, Ink::None)
+        g.circle(b[0] + 3.0, b[1] + 2.0, 0.2, Ink::None)
     }
 }
 /// Edges (time, level) of a pin that is driven by the chip.

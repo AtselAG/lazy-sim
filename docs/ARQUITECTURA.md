@@ -165,4 +165,4 @@ El detalle y las alternativas están en [DECISIONES.md](DECISIONES.md). En corto
 - **Rust.** El mismo núcleo corre en el navegador y en las pruebas.
 - **Leptos con HTML y CSS.** El navegador ya resuelve texto, foco, selección, teclado del teléfono y accesibilidad.
 - **Canvas 2D para la hoja.** Se repinta entera en cada cuadro, con cientos de puntos de corriente en movimiento.
-- **Interpretar C.** Un solo intérprete cubre siete micros y puede explicar errores con su línea. A cambio, no sirve para probar temporización fina.
+- **Interpretar C.** Un solo intérprete cubre catorce micros y puede explicar errores con su línea. A cambio, no sirve para probar temporización fina.

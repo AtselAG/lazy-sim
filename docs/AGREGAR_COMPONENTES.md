@@ -157,17 +157,21 @@ Una fila en `COURSES` (`editor/src/courses.rs`): nombre, descripción, `examples
 
 ## Un microcontrolador
 
-Un chip es una fila de datos en `core/src/parts/micros.rs`, dentro de `defs()`:
+Un chip es una fila de datos en `core/src/parts/micros/more.rs`, dentro de `defs()` (los siete primeros están en `micros.rs`):
 
-1. Un `Spec` con los pines por lado: `("PB0 8", Io(8))`, `("VCC", Vcc)`, `("GND", Gnd)`, `("RST", Rst)` o `Nc`. El número de `Io` es el que usa el programa y debe ser menor que 64.
+1. Un `Spec` con los pines por lado: `("PB0 8", Io(8))`, `("VCC", Vcc)`, `("GND", Gnd)`, `("RST", Rst)` o `Nc`. El número de `Io` es el que usa el programa y debe ser menor que `PINS` (96, en `mcu/src/vm.rs`).
 2. En la función que sigue, los datos del `Chip`: `core`, voltajes (`vnom`, `vmin`, `vmax`), consumo (`iq`), corriente por pin (`ipin`), `int_bits`, `adc`, `adc_map`, `pwm` o `pwm_all`, `i2c`, `mhz` y `sketches`.
-3. Su `id` en la pestaña `micros` de `tabs()` y en `every_starter_program_runs` (`mcu/tests/lang.rs`).
+3. Su `id` en la pestaña `micros` de `tabs()`. Las pruebas `every_starter_program_runs` y `every_chip_drives_a_real_load` lo toman solas.
 
 Si comparte núcleo con uno existente (`avr`, `pic`, `esp32`, `esp8266`, `stm32`, `rp2040`) no hace falta más. Para un núcleo nuevo:
 
 - Un archivo en `mcu/src/prelude/` con las funciones de su SDK, y su línea en `Comp::build` (`mcu/src/comp.rs`). Sin ella se usa `avr.h`.
 - Su macro en `core_macro` (`mcu/src/vm.rs`).
 - Si se programa por registros, `ports` en el chip y sus nombres en `mcu/src/vm/regs.rs`. Lo que hacen por su cuenta va en `mcu/src/vm/timers.rs`.
+
+## Un atajo de teclado
+
+Todo está en `editor/src/keys.rs`: una variante en `Act`, su fila en `ACTS` (identificador, nombre en dos idiomas y teclas) y lo que hace en `App::run`. La página de atajos y los textos de ayuda de los botones salen de ahí. El identificador se guarda en las preferencias, así que no debe cambiar.
 
 ## Funciones y librerías para los programas
 
