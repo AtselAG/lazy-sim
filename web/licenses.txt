@@ -5,8 +5,8 @@ Este archivo reune las licencias de lo que viaja dentro de la pagina.
 Circuit Sim is free software under the GNU GPL, version 3 or later (text at the end).
 This file gathers the licences of everything that travels inside the page.
 
-1. ngspice             eecircuit-engine.js
-2. eecircuit-engine    eecircuit-engine.js
+1. ngspice             engine-worker.js
+2. eecircuit-engine    engine-worker.js
 3. JetBrains Mono      style.css
 4. Crates de Rust / Rust crates    app.js
 5. GNU LGPL 2, GNU GPL 3

@@ -1,4 +1,4 @@
-// ngspice in a module worker. In: {id, deck}. Out: {id, title, names, n, complex, cols, errors, ms}.
+// ngspice in a worker. The build puts the engine in front of this file, as self.Engine. In: {id, deck}. Out: {id, title, names, n, complex, cols, errors, ms}.
 // The engine carries its WebAssembly as a data: URL; decoding it here avoids a network fetch the page may forbid.
 const real = self.fetch.bind(self);
 self.fetch = (u, o) => {
@@ -21,8 +21,7 @@ let chain = Promise.resolve();
 onmessage = (e) => { if (!sim) queue.push(e.data); else chain = chain.then(() => solve(e.data)); };
 (async () => {
   try {
-    const { Simulation } = await import(self.name || './eecircuit-engine.js');
-    const s = new Simulation(); await s.start();
+    const s = new self.Engine(); await s.start();
     s.setNetList('warmup\nv1 a 0 dc 1\nr1 a 0 1k\n.tran 1e-4 1e-3\n.end'); await s.runSim();
     sim = s; postMessage({ ready: true }); for (const q of queue.splice(0)) chain = chain.then(() => solve(q));
   } catch (e) { postMessage({ failed: String((e && e.message) || e) }); }

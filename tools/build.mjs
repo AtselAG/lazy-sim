@@ -1,5 +1,5 @@
 // Builds the web page into dist/site. Usage: node tools/build.mjs [--debug]
-//   index.html, style.css, app.js (the wasm app), host.js, loader.js, engine-worker.js, eecircuit-engine.js
+//   index.html, style.css, app.js (the wasm app), host.js, loader.js, engine-worker.js (ngspice)
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -43,13 +43,16 @@ for (let i = engine.indexOf(mark, first + mark.length); i > 0; i = engine.indexO
   const end = engine.slice(i).search(/["'`]/) + i;
   engine = engine.slice(0, i + mark.length) + engine.slice(end);
 }
-fs.writeFileSync(`${out}/eecircuit-engine.js`, engine);
+// Engine and worker are one classic script: module workers fail in older browsers and in pages opened from a folder.
+const last = /export \{ (\w+) as Simulation \};\s*$/;
+if (!last.test(engine)) throw new Error('eecircuit-engine changed its export');
+fs.writeFileSync(`${out}/engine-worker.js`, `self.Engine = (() => {${engine.replaceAll('import.meta.url', 'self.location.href').replace(last, 'return $1;')}})();\n${fs.readFileSync('web/engine-worker.js', 'utf8')}`);
 
 const face = (weight, file) => `@font-face { font-family: "JetBrains Mono"; font-weight: ${weight}; font-display: swap; src: url(data:font/ttf;base64,${b64(file)}) format("truetype"); }\n`;
 const css = face('400 500', 'crates/web/assets/jbm-400.ttf') + face('600 700', 'crates/web/assets/jbm-600.ttf') + fs.readFileSync('web/style.css', 'utf8');
 fs.writeFileSync(`${out}/style.css`, css);
 fs.writeFileSync(`${out}/index.html`, fs.readFileSync('web/index.html', 'utf8').replace('<!--STYLE-->', '<link rel="stylesheet" href="./style.css">'));
-for (const f of ['engine-worker.js', 'host.js', 'loader.js']) fs.copyFileSync(`web/${f}`, `${out}/${f}`);
+for (const f of ['host.js', 'loader.js']) fs.copyFileSync(`web/${f}`, `${out}/${f}`);
 fs.copyFileSync('web/licenses.txt', `${out}/licenses.txt`);
 fs.rmSync(tmp, { recursive: true });
 for (const f of fs.readdirSync(out)) console.log(f, (fs.statSync(`${out}/${f}`).size / 1e6).toFixed(2) + ' MB');
@@ -65,7 +68,7 @@ const start = `<script>
 (() => {
   const text = (id) => document.getElementById('lz-' + id).textContent;
   const url = (s, type) => URL.createObjectURL(new Blob([s], { type: type || 'text/javascript' }));
-  window.CS_URLS = { worker: url(text('worker')), engine: '', classic: true };
+  window.CS_WORKER = url(text('worker'));
   const host = url(text('host')), app = url(text('app'));
   import(url(text('loader').replace('./host.js', host).replace('./app.js', app)));
   addEventListener('click', (e) => {
@@ -75,13 +78,7 @@ const start = `<script>
 })();
 </script>
 `;
-// a page opened from a folder cannot start a module worker either: engine and worker become one classic script
-const last = /export \{ (\w+) as Simulation \};\s*$/;
-if (!last.test(engine)) throw new Error('eecircuit-engine changed its export');
-const worker = `const Simulation = (() => {${engine.replaceAll('import.meta.url', 'self.location.href').replace(last, 'return $1;')}})();\n`
-  + read('engine-worker.js').replace("await import(self.name || './eecircuit-engine.js')", '{ Simulation: self.Engine }').replace(/^/, 'self.Engine = Simulation;\n');
-if (/import\.meta|await import\(self/.test(worker)) throw new Error('the worker still has module syntax');
-const pieces = [['worker', worker], ['host', read('host.js')], ['app', read('app.js')], ['loader', read('loader.js')], ['licenses', read('licenses.txt')]];
+const pieces = [['worker', read('engine-worker.js')], ['host', read('host.js')], ['app', read('app.js')], ['loader', read('loader.js')], ['licenses', read('licenses.txt')]];
 const single = read('index.html')
   .replace('<link rel="stylesheet" href="./style.css">', () => `<style>${css}</style>`)
   .replace('<script type="module" src="./loader.js"></script>', () => pieces.map(([id, s]) => piece(id, s)).join('') + start);

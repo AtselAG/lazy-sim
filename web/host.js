@@ -3,14 +3,20 @@
 const LIMIT = 30000;
 let worker = null, state = 'loading', timer = 0, inbox = [], current = null, opened = [], answer = null, cloud = null, cloudItems = null, sample = null, downloads = null, audio = null, src = null;
 const wake = () => { if (window.csWake) window.csWake(); };
-const urls = window.CS_URLS || { worker: './engine-worker.js', engine: './eecircuit-engine.js' };
+let script = window.CS_WORKER || './engine-worker.js', plain = !window.CS_WORKER;
 function boot() {
   state = 'loading';
+  const fail = (why) => { if (state === 'loading' && plain) { plain = false; copy(why); } else { state = 'failed: ' + why; wake(); } };
   try {
-    worker = new Worker(urls.worker, urls.classic ? {} : { type: 'module', name: new URL(urls.engine, location.href).href });
+    worker = new Worker(script);
     worker.onmessage = ({ data: m }) => { if (m.ready) state = 'ready'; else if (m.failed) state = 'failed: ' + m.failed; else if (current === m.id) { clearTimeout(timer); current = null; inbox.push(m); } wake(); };
-    worker.onerror = (e) => { state = 'failed: ' + (e.message || 'worker'); wake(); };
-  } catch (e) { state = 'failed: ' + e; }
+    worker.onerror = (e) => fail(e.message || 'worker');
+  } catch (e) { fail(String(e)); }
+}
+// An isolated frame may not start a worker from its own address, but it can from a copy in memory.
+async function copy(why) {
+  try { const r = await fetch(script); if (!r.ok) throw new Error('HTTP ' + r.status); script = URL.createObjectURL(new Blob([await r.text()], { type: 'text/javascript' })); boot(); }
+  catch (e) { state = 'failed: ' + why + ' / ' + ((e && e.message) || e); wake(); }
 }
 boot();
 const use = async (n) => { try { return window.claude && window.claude.use ? await window.claude.use(n) : null; } catch (_) { return null; } };
