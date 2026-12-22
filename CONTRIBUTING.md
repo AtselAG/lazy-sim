@@ -35,7 +35,7 @@ De la interfaz solo se prueba el contraste de los temas. Revísalos en escritori
 
 ## Enviar el cambio
 
-El repositorio es `AtselAG/circuit-sim`: haz un fork y manda un pull request.
+El repositorio es `AtselAG/lazy-sim`: haz un fork y manda un pull request.
 
 1. Una rama por tema, con commits que expliquen el motivo.
 2. Actualiza `CHANGELOG.md` si quien usa la app lo va a notar.

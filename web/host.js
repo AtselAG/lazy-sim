@@ -7,7 +7,7 @@ const urls = window.CS_URLS || { worker: './engine-worker.js', engine: './eecirc
 function boot() {
   state = 'loading';
   try {
-    worker = new Worker(urls.worker, { type: 'module', name: new URL(urls.engine, location.href).href });
+    worker = new Worker(urls.worker, urls.classic ? {} : { type: 'module', name: new URL(urls.engine, location.href).href });
     worker.onmessage = ({ data: m }) => { if (m.ready) state = 'ready'; else if (m.failed) state = 'failed: ' + m.failed; else if (current === m.id) { clearTimeout(timer); current = null; inbox.push(m); } wake(); };
     worker.onerror = (e) => { state = 'failed: ' + (e.message || 'worker'); wake(); };
   } catch (e) { state = 'failed: ' + e; }

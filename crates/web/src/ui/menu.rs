@@ -645,7 +645,7 @@ fn Help() -> impl IntoView {
         <h3>{t("Hecho con", "Made with")}</h3>
         <p>{t("Rust, Leptos y ngspice (EEcircuit). Letra JetBrains Mono. Licencia GPL-3.0.", "Rust, Leptos and ngspice (EEcircuit). JetBrains Mono typeface. GPL-3.0 licence.")}</p>
         <p>
-            <a href="https://github.com/AtselAG/circuit-sim" target="_blank" rel="noopener">{t("Código fuente en GitHub", "Source code on GitHub")}</a>
+            <a href="https://github.com/AtselAG/lazy-sim" target="_blank" rel="noopener">{t("Código fuente en GitHub", "Source code on GitHub")}</a>
             {t(" y ", " and ")}
             <a href="./licenses.txt" target="_blank" rel="noopener">{t("licencias", "licences")}</a>
         </p>

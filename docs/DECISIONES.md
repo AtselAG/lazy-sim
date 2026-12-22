@@ -74,7 +74,7 @@ Qué se eligió, por qué y qué se descartó. Todas son del 21 de diciembre de 
 
 ## 8. Repositorio público, código GPL-3.0-or-later
 
-**Decisión.** El código vive en `AtselAG/circuit-sim`, público, con licencia GPL-3.0-or-later.
+**Decisión.** El código vive en `AtselAG/lazy-sim`, público, con licencia GPL-3.0-or-later.
 
 **Por qué.** La GPL pide que quien distribuya una versión modificada comparta su código. Al publicar la página se distribuye el WebAssembly, y con él la obligación de ofrecer el código fuente: la página enlaza a este repositorio desde Ayuda.
 

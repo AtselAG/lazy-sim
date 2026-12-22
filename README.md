@@ -41,7 +41,10 @@ cargo install wasm-bindgen-cli --version 0.2.130 --locked
 node tools/build.mjs
 ```
 
-El sitio queda en `dist/site/` (unos 18 MB; 12 son ngspice). Ábrelo por HTTP:
+Salen dos cosas:
+
+- `dist/Lazy-Sim.html`: todo en un archivo de 18 MB (12 son ngspice). Se abre con doble clic, sin servidor ni internet. Es el que conviene pasarle a alguien.
+- `dist/site/`: la página en partes, para ponerla en un servidor. Esta sí se abre por HTTP:
 
 ```bash
 python3 -m http.server 8000 -d dist/site

@@ -53,3 +53,37 @@ for (const f of ['engine-worker.js', 'host.js', 'loader.js']) fs.copyFileSync(`w
 fs.copyFileSync('web/licenses.txt', `${out}/licenses.txt`);
 fs.rmSync(tmp, { recursive: true });
 for (const f of fs.readdirSync(out)) console.log(f, (fs.statSync(`${out}/${f}`).size / 1e6).toFixed(2) + ' MB');
+
+// The same page in one file. Opened from a folder, a browser refuses to load modules next to the page,
+// so every piece travels as text and starts from a blob: URL.
+const read = (f) => fs.readFileSync(`${out}/${f}`, 'utf8');
+const piece = (id, s) => {
+  if (/<\/script|<!--/i.test(s)) throw new Error(`${id} cannot be embedded in a page`);
+  return `<script type="text/plain" id="lz-${id}">${s}</script>\n`;
+};
+const start = `<script>
+(() => {
+  const text = (id) => document.getElementById('lz-' + id).textContent;
+  const url = (s, type) => URL.createObjectURL(new Blob([s], { type: type || 'text/javascript' }));
+  window.CS_URLS = { worker: url(text('worker')), engine: '', classic: true };
+  const host = url(text('host')), app = url(text('app'));
+  import(url(text('loader').replace('./host.js', host).replace('./app.js', app)));
+  addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href="./licenses.txt"]');
+    if (a) a.href = url(text('licenses'), 'text/plain;charset=utf-8');
+  }, true);
+})();
+</script>
+`;
+// a page opened from a folder cannot start a module worker either: engine and worker become one classic script
+const last = /export \{ (\w+) as Simulation \};\s*$/;
+if (!last.test(engine)) throw new Error('eecircuit-engine changed its export');
+const worker = `const Simulation = (() => {${engine.replaceAll('import.meta.url', 'self.location.href').replace(last, 'return $1;')}})();\n`
+  + read('engine-worker.js').replace("await import(self.name || './eecircuit-engine.js')", '{ Simulation: self.Engine }').replace(/^/, 'self.Engine = Simulation;\n');
+if (/import\.meta|await import\(self/.test(worker)) throw new Error('the worker still has module syntax');
+const pieces = [['worker', worker], ['host', read('host.js')], ['app', read('app.js')], ['loader', read('loader.js')], ['licenses', read('licenses.txt')]];
+const single = read('index.html')
+  .replace('<link rel="stylesheet" href="./style.css">', () => `<style>${css}</style>`)
+  .replace('<script type="module" src="./loader.js"></script>', () => pieces.map(([id, s]) => piece(id, s)).join('') + start);
+fs.writeFileSync('dist/Lazy-Sim.html', single);
+console.log('Lazy-Sim.html', (single.length / 1e6).toFixed(2) + ' MB');
