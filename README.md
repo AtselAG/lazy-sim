@@ -1,44 +1,44 @@
 # Lazy Sim
 
-### [Abrir Lazy Sim en el navegador](https://atselag.github.io/lazy-sim/)
+### [Open Lazy Sim in the browser](https://atselag.github.io/lazy-sim/)
 
-No hay que instalar nada ni crear una cuenta. Funciona en Chrome, Edge y Firefox. La primera vez descarga unos 18 MB.
+There is nothing to install and no account to create. It works in Chrome, Edge and Firefox. The first time, it downloads about 18 MB.
 
-Simulador de circuitos que corre completo en el navegador: dibujas en una hoja, ngspice resuelve el circuito y ves corrientes, voltajes y formas de onda sobre el mismo dibujo. También corre programas en C de microcontroladores conectados al circuito.
+A circuit simulator that runs entirely in the browser: you draw on a sheet, ngspice solves the circuit, and you see currents, voltages and waveforms on the drawing itself. It also runs C programs on microcontrollers connected to the circuit.
 
-Está escrito en Rust y compilado a WebAssembly. La interfaz es HTML y CSS con [Leptos](https://github.com/leptos-rs/leptos) 0.8; la hoja se dibuja en un Canvas 2D con código propio. El motor es [ngspice](https://ngspice.sourceforge.io/), a través del paquete de npm `eecircuit-engine`. No necesita servidor propio: el resultado es una página web estática.
+It is written in Rust and compiled to WebAssembly. The interface is HTML and CSS with [Leptos](https://github.com/leptos-rs/leptos) 0.8; the sheet is drawn on a 2D canvas with its own code. The engine is [ngspice](https://ngspice.sourceforge.io/), through the npm package `eecircuit-engine`. It does not need a server of its own: the result is a static web page.
 
-## Qué hace
+## What it does
 
-- **Dibujo.** 154 componentes: pasivos, semiconductores, integrados, lógica, sensores, salidas, bloques de control y automatización trifásica. Arrastrar y soltar, cables que rodean las piezas, selección por área, deshacer y bloques propios. Funciona con mouse y en el celular, vertical u horizontal.
-- **Simulación.** Se repite cada vez que cambias algo. Perillas, interruptores y sensores se mueven mientras corre. La corriente se anima sobre los cables y su color sigue al voltaje.
-- **12 instrumentos.** Osciloscopio, multímetro, Bode, espectro y THD, analizador lógico, modo XY, barrido de un valor, tolerancias (Monte Carlo), barrido DC, tabla de verdad con mapa de Karnaugh, teoría de circuitos (nodos, Thévenin, superposición, fasores y potencia) y respuesta al escalón.
-- **Microcontroladores.** 16, como chip solo, sin placa: ATmega328P, ATmega2560, ATmega32, ATmega16, ATtiny85, PIC16F877A, PIC16F887, PIC16F628A, PIC18F4550, ESP32, ESP32-S3, ESP32-C3, ESP8266, STM32F103, STM32F411 y RP2040. Editor, puerto serie, temporizadores, interrupciones y 146 programas de inicio. Se recorren línea por línea, hacia adelante y hacia atrás, con el valor de cada variable y el circuito detenido en ese momento. Los sensores MPU6050, BMP280 y DS1307 contestan por I²C con sus librerías o leyendo registros.
-- **Aprender.** 8 lecciones sobre la hoja que revisan cada paso, 14 ideas básicas y una explicación de cada pieza.
-- **Ejemplos.** 52 en 10 temas, de un LED a un banco de registros. Cada uno explica qué pasa y propone algo para probar.
-- **Piezas reales.** 140 diodos, LEDs y transistores comunes, 13 op-amps y 8 reguladores. Puedes cargar tu propia librería de LTspice o pegar un `.model` o `.subckt`. Detalles en [docs/MODELOS.md](docs/MODELOS.md).
-- **Ventanas y teclado.** Los paneles cambian de tamaño y el editor de programas se puede soltar, mover y agrandar. Todos los atajos se ven y se cambian en el menú.
-- **Revisión.** Avisa de cables sueltos, límites excedidos y errores del programa con su línea.
-- **Archivos.** Proyectos en `.csim` (JSON con versión), links que abren el circuito completo, y exportación a PNG, SVG, netlist SPICE y lista de materiales. Interfaz en español e inglés, con cinco temas.
+- **Drawing.** 154 parts: passives, semiconductors, integrated circuits, logic, sensors, outputs, control blocks and three-phase automation. Drag and drop, wires that go around parts, area selection, undo and custom blocks. It works with a mouse and on a phone, in portrait or landscape.
+- **Simulation.** It runs again every time you change something. Knobs, switches and sensors can be moved while it runs. Current is animated along the wires, and their color follows the voltage.
+- **12 instruments.** Oscilloscope, multimeter, Bode, spectrum and THD, logic analyzer, XY mode, value sweep, tolerances (Monte Carlo), DC sweep, truth table with Karnaugh map, circuit theory (nodes, Thévenin, superposition, phasors and power) and step response.
+- **Microcontrollers.** 16, as bare chips, without a board: ATmega328P, ATmega2560, ATmega32, ATmega16, ATtiny85, PIC16F877A, PIC16F887, PIC16F628A, PIC18F4550, ESP32, ESP32-S3, ESP32-C3, ESP8266, STM32F103, STM32F411 and RP2040. Editor, serial port, timers, interrupts and 146 starter programs. You can go through them line by line, forward and backward, with the value of every variable and the circuit stopped at that moment. The MPU6050, BMP280 and DS1307 sensors answer over I²C, through their libraries or by reading registers.
+- **Learn.** 8 lessons on the sheet that check every step, 15 basic ideas and an explanation of each part.
+- **Examples.** 52 in 10 topics, from an LED to a register file. Each one explains what happens and suggests something to try.
+- **Real parts.** 140 common diodes, LEDs and transistors, 13 op-amps and 8 regulators. You can load your own LTspice library or paste a `.model` or `.subckt`. Details in [docs/MODELS.md](docs/MODELS.md).
+- **Windows and keyboard.** Panels can be resized, and the program editor can be floated, moved and enlarged. All shortcuts are shown in the menu and can be changed there.
+- **Review.** It warns about loose wires, exceeded limits and program errors, with their line.
+- **Files.** Projects in `.csim` (JSON with a version), links that open the complete circuit, and export to PNG, SVG, SPICE netlist and bill of materials. The interface is in English, Spanish, German, French, Russian and Chinese, with five themes.
 
-## Hasta dónde llega
+## Limits
 
-- Los programas **se interpretan** a partir del código en C. No se ejecuta el código máquina, así que el tiempo por instrucción es aproximado. El lenguaje es un subconjunto de C y C++: [`crates/mcu/tests/student.rs`](crates/mcu/tests/student.rs) muestra lo que corre y lo que da un error explicado.
-- Los temporizadores y las interrupciones funcionan en AVR, PIC y ESP32. En los STM32 solo hay pines y sus registros. El ESP32 corre tareas de FreeRTOS, pero no colas ni semáforos. No hay WiFi ni Bluetooth.
-- Los integrados son modelos **de comportamiento**, no transistor por transistor.
-- La lógica usa 0 y 5 V con umbral en 2.5 V. No distingue familias (HC, HCT, LS).
-- No hay diseño de PCB.
-- Menús y paneles son HTML, pero la hoja es un `<canvas>`: un lector de pantalla **no puede leer el circuito**.
-- Es solo página web. No hay app de escritorio ni PWA.
-- El guardado en la cuenta y el asistente dependen de abrir la página dentro de Claude. Fuera de ahí, los proyectos se quedan en el navegador.
+- Programs **are interpreted** from the C source. The machine code is not executed, so the time per instruction is approximate. The language is a subset of C and C++: [`crates/mcu/tests/student.rs`](crates/mcu/tests/student.rs) shows what runs and what gives an error with an explanation.
+- Timers and interrupts work on AVR, PIC and ESP32. The STM32 chips only have pins and their registers. The ESP32 runs FreeRTOS tasks, but not queues or semaphores. There is no WiFi or Bluetooth.
+- Integrated circuits are **behavioral** models, not transistor by transistor.
+- Each digital part has its supply and its family (ideal, 74HC or 74HCT), and the review warns when an input stays between the guaranteed levels. The 74HC595 always switches its inputs at 1.6 V. There are no other families (LS, AHC, LVC), and gates do not draw supply current.
+- There is no PCB design.
+- Menus and panels are HTML, but the sheet is a `<canvas>`: a screen reader **cannot read the circuit**.
+- It is only a web page. There is no desktop app or PWA.
+- Saving to the account and the assistant depend on opening the page inside Claude. Elsewhere, projects stay in the browser.
 
-## Compilar la app web
+## Build the web app
 
-Necesitas:
+You need:
 
-- Rust 1.88 o más nuevo, con el target de WebAssembly. Es el mínimo de Leptos 0.8.23.
-- `wasm-bindgen-cli` en **la misma versión** que `wasm-bindgen` en `Cargo.lock` (hoy 0.2.130).
-- Node 18 o más nuevo.
+- Rust 1.88 or newer, with the WebAssembly target. That is the minimum for Leptos 0.8.23.
+- `wasm-bindgen-cli` in **the same version** as `wasm-bindgen` in `Cargo.lock` (0.2.130 today).
+- Node 18 or newer.
 
 ```bash
 rustup target add wasm32-unknown-unknown
@@ -47,59 +47,59 @@ cargo install wasm-bindgen-cli --version 0.2.130 --locked
 node tools/build.mjs
 ```
 
-Salen dos cosas:
+This produces two things:
 
-- `dist/Lazy-Sim.html`: todo en un archivo de 18 MB (12 son ngspice). Se abre con doble clic, sin servidor ni internet. Es el que conviene pasarle a alguien.
-- `dist/site/`: la página en partes, para ponerla en un servidor. Esta sí se abre por HTTP:
+- `dist/Lazy-Sim.html`: everything in one 18 MB file (12 of them are ngspice). It opens with a double click, without a server or internet. This is the one to give to someone.
+- `dist/site/`: the page in separate files, to put on a server. This one has to be opened over HTTP:
 
 ```bash
 python3 -m http.server 8000 -d dist/site
 ```
 
-Para actualizar la página pública, compila y corre `sh tools/pages.sh`: sube `dist/site/` a la rama `gh-pages`.
+To update the public page, build and run `sh tools/pages.sh`: it pushes `dist/site/` to the `gh-pages` branch.
 
-`node tools/build.mjs --debug` compila más rápido y se salta `wasm-opt`. Las variables `CARGO`, `CARGO_TARGET_DIR` y `WASM_BINDGEN` cambian qué ejecutables y qué carpeta se usan.
+`node tools/build.mjs --debug` builds faster and skips `wasm-opt`. The variables `CARGO`, `CARGO_TARGET_DIR` and `WASM_BINDGEN` change which executables and which folder are used.
 
-## Pruebas
+## Tests
 
 ```bash
-(cd tools && npm i)     # las pruebas de regresión usan ngspice en Node
+(cd tools && npm i)     # the regression tests use ngspice in Node
 cargo test --release
-cargo test -p cs-web     # contraste de los temas
+cargo test -p cs-web     # contrast of the themes
 ```
 
-Corren todos los ejemplos, cada componente por separado, circuitos con respuesta conocida, los modelos contra su hoja de datos, el intérprete de C y el editor sin interfaz.
+They run every example, each part on its own, circuits with a known answer, the models against their datasheets, the C interpreter and the editor without an interface.
 
-## Línea de comandos
+## Command line
 
-`cs-cli` usa el mismo núcleo que la app. El argumento es el nombre de un ejemplo o un archivo `.csim`.
+`cs-cli` uses the same core as the app. The argument is the name of an example or a `.csim` file.
 
 ```bash
-cargo run --release -p cs-cli -- examples          # lista los ejemplos
-cargo run --release -p cs-cli -- run divider       # simula y muestra las mediciones
-cargo run --release -p cs-cli -- netlist divider   # netlist SPICE
+cargo run --release -p cs-cli -- examples          # lists the examples
+cargo run --release -p cs-cli -- run divider       # simulates and shows the measurements
+cargo run --release -p cs-cli -- netlist divider   # SPICE netlist
 cargo run --release -p cs-cli -- svg divider > divider.svg
-cargo run --release -p cs-cli -- json divider      # el documento
-cargo run --release -p cs-cli -- deck mknob        # netlist final, ya con los pines del programa
+cargo run --release -p cs-cli -- json divider      # the document
+cargo run --release -p cs-cli -- deck mknob        # final netlist, with the program's pins
 ```
 
-`run` y `deck` ejecutan ngspice y necesitan Node. Con `CS_LANG=en` responde en inglés.
+`run` and `deck` execute ngspice and need Node. `CS_LANG` chooses the language: `en`, `es`, `de`, `fr`, `ru` or `zh`.
 
-## Mapa del repositorio
+## Repository map
 
-| Ruta | Contenido |
+| Path | Contents |
 | --- | --- |
-| `crates/core` | Documento, componentes, netlist, cables, revisión y matemáticas. Sin interfaz |
-| `crates/mcu` | Intérprete de C y co-simulación con ngspice |
-| `crates/editor` | Estado, acciones, historial, instrumentos y formato `.csim`. Sin interfaz |
-| `crates/web` | Interfaz con Leptos, dibujo en Canvas 2D y puente con el navegador |
-| `crates/cli` | `cs-cli` y las pruebas de regresión |
-| `web` | Página, estilos, worker de ngspice, puente con el navegador y textos de licencias |
-| `tools` | Compilación, ngspice en Node, tablas de hojas de datos y cálculo de modelos |
-| `docs` | [Arquitectura](docs/ARQUITECTURA.md), [agregar componentes](docs/AGREGAR_COMPONENTES.md), [modelos](docs/MODELOS.md), [decisiones](docs/DECISIONES.md) y [qué sigue](docs/ROADMAP.md) |
+| `crates/core` | Document, parts, netlist, wires, review and math. No interface |
+| `crates/mcu` | C interpreter and co-simulation with ngspice |
+| `crates/editor` | State, actions, history, instruments and the `.csim` format. No interface |
+| `crates/web` | Interface with Leptos, drawing on a 2D canvas and bridge to the browser |
+| `crates/cli` | `cs-cli` and the regression tests |
+| `web` | Page, styles, ngspice worker, bridge to the browser and license texts |
+| `tools` | Build, ngspice in Node, datasheet tables and model calculation |
+| `docs` | [Architecture](docs/ARCHITECTURE.md), [adding parts](docs/ADDING_PARTS.md), [models](docs/MODELS.md), [decisions](docs/DECISIONS.md) and [what is next](docs/ROADMAP.md) |
 
-Para contribuir, empieza por [CONTRIBUTING.md](CONTRIBUTING.md).
+To contribute, start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Licencia
+## License
 
-El código y los modelos de piezas son GPL-3.0-or-later ([LICENSE](LICENSE)). Las dependencias y la fuente conservan su licencia ([THIRD_PARTY.md](THIRD_PARTY.md), textos completos en [web/licenses.txt](web/licenses.txt)).
+The code and the part models are GPL-3.0-or-later ([LICENSE](LICENSE)). The dependencies and the font keep their own licenses ([THIRD_PARTY.md](THIRD_PARTY.md), full texts in [web/licenses.txt](web/licenses.txt)).

@@ -1,72 +1,79 @@
-# Cambios
+# Changelog
 
-Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Las versiones siguen [SemVer](https://semver.org/lang/es/).
+Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
+
+## [5.4.0] - 2026-12-22
+
+- The interface is also in German, French, Russian and Chinese. The first visit uses the browser's language.
+- Digital parts have a supply and a family: ideal, 74HC or 74HCT. The review warns when a voltage is not a guaranteed 0 or 1, or is above the supply.
+- Fixed: a flip-flop with signals of 3.1 V or less did not change, and a 74HC595 at 3.3 V gave 5 V.
+- The repository is in English.
 
 ## [5.3.0] - 2026-12-22
 
-- Sección Aprender: 8 lecciones sobre la hoja que revisan cada paso, y 14 ideas básicas explicadas.
-- Cada pieza explica qué hace, y cada ejemplo dice qué pasa y qué probar.
-- Las materias se quitaron: los 52 ejemplos ahora se ordenan en 10 temas, con buscador.
-- Distribución nueva para el celular horizontal.
-- Pellizcar acerca toda la página. En Ajustes se puede elegir que acerque solo el circuito, y en el celular hay botones para acercarlo.
+- Learn section: 8 lessons on the sheet that check every step, and 14 basic ideas explained.
+- Each part explains what it does, and each example says what happens and what to try.
+- School subjects were removed: the 52 examples are now sorted into 10 topics, with a search box.
+- New layout for phones in landscape.
+- Pinching zooms the whole page. In Settings you can choose to zoom only the circuit, and on a phone there are buttons to zoom it.
 
 ## [5.2.0] - 2026-12-22
 
-- Programas paso a paso, en las dos direcciones, con variables y marcas en las líneas.
-- Consola serie debajo del código, buscar y reemplazar, y tamaño de letra.
-- Sensores MPU6050, BMP280 y reloj DS1307 por I²C.
-- ATmega32 y ATmega16.
-- Menú de clic derecho en piezas, cables y hoja.
-- Links que abren el circuito completo.
-- Recorrido corto la primera vez.
+- Programs step by step, in both directions, with variables and marks on the lines.
+- Serial console below the code, find and replace, and font size.
+- MPU6050 and BMP280 sensors and DS1307 clock over I²C.
+- ATmega32 and ATmega16.
+- Right-click menu on parts, wires and the sheet.
+- Links that open the complete circuit.
+- Short tour the first time.
 
 ## [5.1.0] - 2026-12-22
 
-- Se llama Lazy Sim. Hay página pública y una versión de un solo archivo.
-- Siete micros más: ATmega2560, PIC16F887, PIC16F628A, PIC18F4550, ESP32-S3, ESP32-C3 y STM32F411. Los PIC corren al reloj que el programa declara en `_XTAL_FREQ`.
-- Los paneles cambian de tamaño. La ventana del programa se puede soltar, mover, agrandar y volver a pegar.
-- Atajos de teclado en el menú, con teclas que se pueden cambiar.
-- Los errores del programa salen debajo del editor y esperan a que dejes de escribir, así que el texto ya no se mueve.
-- ngspice arranca en Firefox 102 o más nuevo y en marcos aislados.
-- La gráfica y el brillo de los LED van al mismo tiempo que la hoja.
+- It is now called Lazy Sim. There is a public page and a single-file version.
+- Seven more micros: ATmega2560, PIC16F887, PIC16F628A, PIC18F4550, ESP32-S3, ESP32-C3 and STM32F411. The PICs run at the clock that the program declares in `_XTAL_FREQ`.
+- Panels can be resized. The program window can be floated, moved, enlarged and docked again.
+- Keyboard shortcuts in the menu, with keys that can be changed.
+- Program errors appear below the editor and wait until you stop typing, so the text no longer moves.
+- ngspice starts in Firefox 102 or newer and in isolated frames.
+- The chart and the brightness of the LEDs keep the same time as the sheet.
 
 ## [5.0.0] - 2026-12-21
 
-Reescritura completa en Rust de la versión anterior, que estaba en JavaScript. ngspice sigue siendo el motor.
+Complete rewrite in Rust of the previous version, which was in JavaScript. ngspice is still the engine.
 
-### Interfaz
+### Interface
 
-- Hecha con Leptos (HTML y CSS), con la hoja en Canvas 2D. Paneles flotantes que se abren cuando los pides y cinco temas; Grafito es el inicial.
-- Menú con 13 materias que reúnen ejemplos, instrumentos y piezas.
-- Editor de programas propio, con colores y autocompletado.
+- Made with Leptos (HTML and CSS), with the sheet on a 2D canvas. Floating panels that open when you ask for them and five themes; Graphite is the initial one.
+- Menu with 13 school subjects that gather examples, instruments and parts.
+- Its own program editor, with colors and autocomplete.
 
-### Componentes e instrumentos
+### Parts and instruments
 
-- 142 componentes, 50 ejemplos y 12 instrumentos.
-- Bloques de control: funciones de transferencia, integradores, controladores y su respuesta al escalón.
-- Automatización: botones, contactor, relés de tiempo, lámparas piloto y piezas trifásicas.
-- Lógica de tamaño medio: multiplexores, comparador, ALU, registros, RAM y ROM.
-- Teoría de circuitos: nodos, Thévenin, superposición, fasores y potencia.
-- Mapa de Karnaugh, forma mínima y circuito a partir de una expresión.
+- 142 parts, 50 examples and 12 instruments.
+- Control blocks: transfer functions, integrators, controllers and their step response.
+- Automation: push buttons, contactor, timing relays, pilot lamps and three-phase parts.
+- Medium-scale logic: multiplexers, comparator, ALU, registers, RAM and ROM.
+- Circuit theory: nodes, Thévenin, superposition, phasors and power.
+- Karnaugh map, minimal form and circuit from an expression.
 
-### Microcontroladores
+### Microcontrollers
 
-- Siete chips que se co-simulan con el circuito y 62 programas de inicio.
-- Temporizadores e interrupciones en AVR, PIC y ESP32; registros de pines en STM32; tareas de FreeRTOS en ESP32.
+- Seven chips that are co-simulated with the circuit and 62 starter programs.
+- Timers and interrupts on AVR, PIC and ESP32; pin registers on STM32; FreeRTOS tasks on ESP32.
 
-### Piezas reales y archivos
+### Real parts and files
 
-- 140 modelos propios, calculados a partir de hojas de datos.
-- Puedes importar los diodos y transistores de tu librería de LTspice o de un fabricante.
-- Formato `.csim`: JSON con versión.
+- 140 original models, calculated from datasheets.
+- You can import the diodes and transistors from your LTspice library or from a manufacturer.
+- `.csim` format: JSON with a version.
 
-### Compatibilidad
+### Compatibility
 
-- Abre los `.json` de las versiones 1 a 4 y el circuito que tenías guardado en el navegador. El STM32F103 conserva sus posiciones de pines.
-- Las preferencias empiezan de cero.
+- Opens the `.json` files of versions 1 to 4 and the circuit you had saved in the browser. The STM32F103 keeps its pin positions.
+- Preferences start from scratch.
 
-### Limitaciones conocidas
+### Known limitations
 
-- Sin colas ni semáforos de FreeRTOS, temporizadores del STM32, captura y comparación del PIC, WiFi ni Bluetooth.
-- `Wire` solo habla con las pantallas; no hay sensores I2C.
-- El circuito no se puede leer con un lector de pantalla.
+- No FreeRTOS queues or semaphores, STM32 timers, PIC capture and compare, WiFi or Bluetooth.
+- `Wire` only talks to the displays; there are no I2C sensors.
+- The circuit cannot be read with a screen reader.

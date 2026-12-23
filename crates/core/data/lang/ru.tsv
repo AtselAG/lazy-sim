@@ -1,0 +1,1904 @@
+# English, tab, translation. A line break inside a text is written \n. See tools/i18n.py
+I don't understand the symbol	Неизвестный символ
+position	позиция
+Too many nested parentheses or negations	Слишком много вложенных скобок или отрицаний
+Missing the closing parenthesis for position	Не закрыта скобка в позиции
+An input is missing before position	Не хватает входа перед позицией
+The expression ends too soon: an input is missing	Выражение обрывается: не хватает входа
+Only the output name goes before the =, for example F = A·B	Перед = пишется только имя выхода, например F = A·B
+Type an expression, for example A·B + C'	Введите выражение, например A·B + C'
+The expression is too long (1000 characters at most)	Выражение слишком длинное (не более 1000 символов)
+Extra parenthesis at position	Лишняя скобка в позиции
+Unexpected text at position	Непонятный текст в позиции
+At most	Допускается не более
+inputs are accepted	входов
+The expression is always	Выражение всегда равно
+there is no circuit to draw	схему строить не из чего
+is in parallel with another voltage source, or shorted. I added 1 mΩ in series so it can be solved.	включён параллельно другому источнику напряжения или закорочен. Последовательно добавлено 1 mΩ, чтобы выполнить расчёт.
+no longer exists as a part	больше не существует как компонент
+asks for part	требует компонент
+which is not loaded: the ideal model is used instead. Load your library to use it.	который не загружен: используется идеальная модель. Загрузите свою библиотеку, чтобы его использовать.
+is not connected to anything	не имеет подключений
+has one loose end, so no current can flow	один конец не подключён, ток идти не может
+has pin	вывод
+unconnected	не подключён
+has both ends on the same wire	оба конца на одном проводе
+There is a huge current	Очень большой ток
+Almost certainly a short.	Почти наверняка это короткое замыкание.
+The circuit has no unique solution: look for shorted sources or parts with no path to ground.	Схема не имеет единственного решения: проверьте, нет ли закороченных источников или частей без связи с землёй.
+ngspice could not advance: something changes too fast. Check extreme values, or add a small resistance to switched capacitors and inductors.	ngspice не смог продолжить расчёт: что-то меняется слишком быстро. Проверьте крайние значения или добавьте небольшое сопротивление к коммутируемым конденсаторам и катушкам.
+The run took too long. Use a shorter time window.	Расчёт занял слишком много времени. Уменьшите интервал времени.
+no result returned	результат не получен
+There is no ground, so 0 V is	Нет земли, поэтому 0 V — это
+the negative terminal of	отрицательный вывод
+the second pin of	второй вывод
+Add a ground to choose your own reference.	Добавьте землю, чтобы выбрать точку отсчёта самостоятельно.
+Stable	Устойчива
+Marginally stable: poles on the imaginary axis	На границе устойчивости: полюсы на мнимой оси
+Unstable: repeated poles on the imaginary axis	Неустойчива: кратные полюсы на мнимой оси
+Unstable: there are poles in the right half-plane	Неустойчива: есть полюсы в правой полуплоскости
+RC low-pass filter	RC-фильтр нижних частот
+Measure it with the Bode instrument: it cuts at 1 kHz	Измерьте его прибором Боде: частота среза 1 kHz
+Common-emitter amplifier	Усилитель с общим эмиттером
+A real 2N3904 amplifies 10 mV more than 100 times	Реальный 2N3904 усиливает 10 mV более чем в 100 раз
+Motor with a MOSFET and PWM	Двигатель с MOSFET и ШИМ
+A real IRF540N and 1N5819; lower the duty cycle to slow the motor	Реальные IRF540N и 1N5819; уменьшите коэффициент заполнения, чтобы замедлить двигатель
+GND	GND
+~11 PB3	~11 PB3
+PD3 ~3	PD3 ~3
+VDD	VDD
+RS	RS
+ATmega328P and a 16×2 LCD	ATmega328P и LCD 16×2
+The LCD is decoded from the real voltages on its pins	LCD расшифровывает реальные напряжения на своих выводах
+PD6 ~6	PD6 ~6
+VSS	VSS
+H-bridge with an L293D	H-мост на L293D
+The motor reverses every half second	Двигатель меняет направление каждые полсекунды
+A5 PC5	A5 PC5
+SCL	SCL
+Clock with DS1307 and LCD	Часы с DS1307 и LCD
+Both share the I²C bus	Оба устройства работают на одной шине I²C
+Tilt with MPU6050	Наклон с MPU6050
+Change its acceleration and watch the console	Меняйте его ускорение и следите за консолью
+VCC	VCC
+ESP32 and an OLED display	ESP32 и OLED-экран
+Draws text and a moving ball	Рисует текст и движущийся шарик
+RP2040 and a NeoPixel strip	RP2040 и лента NeoPixel
+A moving rainbow	Бегущая радуга
+PIC16F877A: blink	PIC16F877A: мигание
+XC8 C with TRISB and PORTB	Язык C для XC8 с TRISB и PORTB
+~9 PB1	~9 PB1
+28BYJ-48 stepper motor	Шаговый двигатель 28BYJ-48
+A ULN2003 drives the four phases	ULN2003 управляет четырьмя фазами
+PD5 ~5	PD5 ~5
+PD7 7	PD7 7
+4×4 keypad	Клавиатура 4×4
+Press a key and it appears on the serial port	Нажмите клавишу, и она появится в последовательном порту
+Combinational logic	Комбинационная логика
+F = A·B + C̄. Get its truth table in Instruments	F = A·B + C̄. Получите таблицу истинности в меню «Приборы»
+First-order step response	Переходная характеристика первого порядка
+At t = τ the output is at 63.2 % of its final value	При t = τ выход достигает 63.2 % конечного значения
+Second-order step response	Переходная характеристика второго порядка
+With ζ = 0.3 it overshoots 37 % and rings; raise ζ to calm it down	При ζ = 0.3 перерегулирование равно 37 % и есть колебания; увеличьте ζ, чтобы их успокоить
+Closed loop with a PID	Замкнутый контур с ПИД-регулятором
+The integral term drives the error to zero; remove Ki and it no longer reaches the reference	Интегральная часть сводит ошибку к нулю; уберите Ki, и выход уже не дойдёт до задания
+DC motor speed control	Управление скоростью двигателя постоянного тока
+1/(Ls+R), Kt, 1/(Js+b) and the back EMF Ke, with a ±24 V PI. 1 V stands for 1 rad/s	1/(Ls+R), Kt, 1/(Js+b) и противо-ЭДС Ke, с ПИ-регулятором на ±24 V. 1 V соответствует 1 rad/s
+RC filter against its H(s)	RC-фильтр и его H(s)
+1/(RCs+1) with RC = 1 ms gives the same curve as the real circuit; compare them in Bode too	1/(RCs+1) при RC = 1 ms даёт ту же кривую, что и реальная схема; сравните их и на диаграмме Боде
+Fourier: square to sine	Фурье: из меандра в синусоиду
+The system resonates at 100 Hz: the fundamental (4/π) comes out 5 times larger and the harmonics nearly vanish. Compare both in Spectrum	Система резонирует на 100 Hz: основная гармоника (4/π) выходит в 5 раз больше, а остальные почти исчезают. Сравните вход и выход в приборе «Спектр»
+4-bit ALU	4-битное АЛУ
+Change OP2 OP1 OP0: 000 add, 001 subtract, 010 AND, 011 OR, 100 XOR, 101 NOT A, 110 A<<1, 111 pass B	Меняйте OP2 OP1 OP0: 000 сложение, 001 вычитание, 010 AND, 011 OR, 100 XOR, 101 NOT A, 110 A<<1, 111 пропустить B
+false	false
+Bank of 4 registers	Банк из 4 регистров
+W1 W0 picks where to write, WE allows it; R1 R0 picks which one is read, as in a processor	W1 W0 выбирают, куда записать, WE разрешает запись; R1 R0 выбирают, какой регистр читать, как в процессоре
+RAM: write and read	ОЗУ: запись и чтение
+With WE at 1, each rising edge stores D at address A. Set WE to 0 and step through the addresses to read	При WE = 1 каждый фронт сохраняет D по адресу A. Установите WE в 0 и перебирайте адреса, чтобы читать
+Traffic light with flip-flops	Светофор на триггерах
+Moore machine: 00 green, 01 yellow, 10 and 11 red. D1 = Q1 ⊕ Q0, D0 = Q0'	Автомат Мура: 00 зелёный, 01 жёлтый, 10 и 11 красный. D1 = Q1 ⊕ Q0, D0 = Q0'
+Adder and subtractor	Сумматор-вычитатель
+M = 0 adds. M = 1 inverts B and carries in a 1: A + B' + 1 = A − B in two's complement	M = 0 складывает. M = 1 инвертирует B и подаёт 1 на вход переноса: A + B' + 1 = A − B в дополнительном коде
+Two meshes, two sources	Два контура, два источника
+Superposition: V1 gives 6 V and V2 gives 1.5 V to the middle resistor	Метод наложения: V1 даёт на среднем резисторе 6 V, а V2 даёт 1.5 V
+Thévenin with a load	Схема Тевенина с нагрузкой
+R4 is the load: it sees 8 V behind 3 kΩ, so power peaks at 3 kΩ	R4 — нагрузка: она видит 8 V за 3 kΩ, поэтому мощность максимальна при 3 kΩ
+Wheatstone bridge	Мост Уитстона
+Set R4 to 2 kΩ and the voltmeter reads zero: the bridge is balanced	Установите R4 на 2 kΩ, и вольтметр покажет ноль: мост уравновешен
+Series RLC resonance	Резонанс в последовательной цепи RLC
+At 1.59 kHz the capacitor reaches 10 times the source voltage (Q = 10)	На 1.59 kHz напряжение на конденсаторе в 10 раз больше напряжения источника (Q = 10)
+Power factor	Коэффициент мощности
+A load with factor 0.6; close the switch and the capacitor raises it to 0.95	Нагрузка с коэффициентом 0.6; замкните переключатель, и конденсатор поднимет его до 0.95
+Start/stop with self-holding	Пуск и стоп с самоподхватом
+Press the green button: contact 13-14 keeps the coil on. The red one releases it	Нажмите зелёную кнопку: контакт 13-14 удерживает катушку включённой. Красная её отключает
+Delayed start	Пуск с задержкой
+The timer counts 1 s (yellow lamp), then pulls the contactor in (green lamp)	Реле времени отсчитывает 1 s (жёлтая лампа), затем включает контактор (зелёная лампа)
+Three-phase star load	Трёхфазная нагрузка звездой
+Three equal currents 120° apart: no neutral is needed	Три равных тока со сдвигом 120°: нейтраль не нужна
+Qty	Кол-во
+Part	Компонент
+Value	Значение
+Maker	Производитель
+References	Обозначения
+Contact	Контакт
+closed	замкнут
+open	разомкнут
+Voltage across	Напряжение
+Current	Ток
+operated (15 to 18)	сработал (15–18)
+at rest (15 to 16)	в покое (15–16)
+Coil	Катушка
+Time counted	Отсчитано
+Contact current	Ток контакта
+Coil voltage	V катушки
+pressed	нажата
+NO	NO
+latched	зафиксирован
+State	Состояние
+energized	включён
+released	отключён
+Coil current	Ток катушки
+Pole 1-2 current	Ток полюса 1-2
+Pole 3-4 current	Ток полюса 3-4
+Pole 5-6 current	Ток полюса 5-6
+Contacts	Контакты
+gets	получает
+but is rated	номинал
+Line voltage (RMS)	V линейное (RMS)
+Phase voltage (RMS)	V фазное (RMS)
+Power now	Мощность сейчас
+star	звезда
+V from U to V	V между U и V
+Delay	Выдержка
+Coil resistance	R катушки
+Pull-in voltage	Напряжение срабатывания
+Push button NO	Кнопка НО
+Held down	Нажата
+Push button NC	Кнопка НЗ
+Emergency stop	Аварийный стоп
+Limit switch	Концевой выключатель
+Cam	Кулачок
+Contactor	Контактор
+On-delay timer relay (TON)	Реле времени с задержкой включения (TON)
+Off-delay timer relay (TOF)	Реле времени с задержкой отключения (TOF)
+Pilot lamp	Сигнальная лампа
+Color	Цвет
+Rated voltage	Ном. напряжение
+Rated current	Ном. ток
+Three-phase source	Трёхфазный источник
+Phase amplitude (peak)	Амплитуда фазы (пик)
+Frequency	Частота
+Three-phase motor (R-L load)	Трёхфазный двигатель (нагрузка R-L)
+R per phase	R на фазу
+L per phase	L на фазу
+Latched	Зафиксирован
+Released	Отпущен
+Operated	Нажат
+Free	Свободен
+Normally closed	Нормально замкнутый
+Normally open	Нормально разомкнутый
+has coefficients that cannot be read; write numbers split by spaces, like 1 3 2	есть нераспознанные коэффициенты; введите числа через пробел, например 1 3 2
+has a denominator equal to zero	знаменатель равен нулю
+is above order 5, the maximum	порядок выше 5-го, а это максимум
+is improper: the numerator cannot have a higher degree than the denominator	дробь неправильная: степень числителя не может быть выше степени знаменателя
+Input	Вход
+Output	Выход
+Error	Ошибка
+DC gain	Усиление DC
+Pole	Полюс
+Stability	Устойчивость
+saturated high	насыщение вверху
+saturated low	насыщение внизу
+linear	линейный режим
+Error (input)	Ошибка (вход)
+P term	П-составляющая
+I term	И-составляющая
+D term	Д-составляющая
+Gain K	Усиление K
+Summing point	Точка суммирования
+Left input	Левый вход
+Bottom input	Нижний вход
+Top input	Верхний вход
+Integrator K/s	Интегратор K/s
+Initial value	Начальное значение
+High limit	Верхний предел
+Low limit	Нижний предел
+First order K/(τs+1)	1-й порядок K/(τs+1)
+Time constant τ	Постоянная времени τ
+Second order (ζ, ωn)	2-й порядок (ζ, ωn)
+Damping ζ	Затухание ζ
+Natural frequency ωn (rad/s)	Собственная частота ωn (rad/s)
+Transfer function H(s)	Передаточная функция H(s)
+Numerator (highest power first)	Числитель (от старшей степени)
+Denominator (highest power first)	Знаменатель (от старшей степени)
+PID controller	ПИД-регулятор
+Proportional Kp	Пропорциональный Kp
+Integral Ki (1/s)	Интегральный Ki (1/s)
+Derivative Kd (s)	Дифференциальный Kd (s)
+Derivative filter N (rad/s)	Фильтр Д-составляющей N (rad/s)
+Saturation	Насыщение
+Transport delay	Транспортное запаздывание
+Delay T	Запаздывание T
+Step	Скачок
+Final value	Конечное значение
+Starts at	Начало
+off	выкл.
+Limited	С пределами
+Unlimited	Без пределов
+The .subckt has no .ends line	У .subckt нет строки .ends
+The .subckt needs a name and at least two nodes	Для .subckt нужны имя и не менее двух узлов
+Unknown model type	Неизвестный тип модели
+Paste text that has a .model or a .subckt	Вставьте текст, в котором есть .model или .subckt
+Output current	Выходной ток
+Voltage of a 1	Напряжение «1»
+Level	Уровень
+Voltage	Напряжение
+Current out	Ток
+Period	Период
+Reads	Показание
+Count	Счёт
+Clock	Такт
+Reset	Сброс
+Shows	Показывает
+Bits	Биты
+common cathode	общий катод
+Segment	Сегмент
+Segment a current	Ток сегмента a
+Logic input	Логический вход
+Label	Метка
+Hex input	HEX-вход
+Value (0–15)	Значение (0–15)
+Logic probe	Логический пробник
+D flip-flop	D-триггер
+T flip-flop	T-триггер
+JK flip-flop	JK-триггер
+SR latch	SR-триггер
+4-bit counter	4-битный счётчик
+74HC595 (shift register)	74HC595 (регистр)
+Multiplexer 2:1	Мультиплексор 2:1
+4-bit adder	4-битный сумматор
+3-to-8 decoder	Дешифратор 3 на 8
+BCD to 7-segment	BCD в 7-сегментный код
+4-bit DAC	4-битный ЦАП
+Reference V	Опорное V
+Hex display	HEX-индикатор
+7-segment display	7-сегментный индикатор
+V+ minus V−	V+ минус V−
+V+ input	Вход V+
+V− input	Вход V−
+is powered with	питается от
+but its limit is	предел
+high	высокий
+low	низкий
+V output	V выхода
+V threshold	V порога
+V trigger	V запуска
+Supply	Питание
+Supply current	Ток питания
+Threshold pin	Вывод порога
+regulating	стабилизирует
+out of regulation	вне стабилизации
+V in	V входа
+V out	V выхода
+I out	Ток выхода
+Heat	Тепло
+is fed	питается от
+delivers more current than it can	отдаёт больший ток, чем допустимо
+LED current	Ток светодиода
+Collector current	Ток коллектора
+V collector–emitter	V коллектор-эмиттер
+Real part	Реальный компонент
+Supply +	Питание +
+Supply −	Питание −
+Open-loop gain	Усиление без ОС
+Gain-bandwidth	Частота ед. усиления
+Slew rate (V/µs)	Скорость нараст. (V/µs)
+Output high	V выхода, верхн.
+Output low	V выхода, нижн.
+Gain	Усиление
+555 timer	Таймер 555
+Voltage regulator	Стабилизатор напряжения
+Output voltage	Выходное напряжение
+Dropout	Мин. падение
+LM317 adjustable regulator	Регулируемый стабилизатор LM317
+Optocoupler	Оптопара
+Transfer ratio %	Коэф. передачи %
+ULN2003 (7 Darlingtons)	ULN2003 (7 пар Дарлингтона)
+L293D (dual H-bridge)	L293D (двойной H-мост)
+its input	вход
+its inputs	каждый из входов
+runs at	работает от
+and a	— серия
+is made for	рассчитана на питание от
+to	до
+more than its supply	больше напряжения питания
+stays at	напряжение держится на
+at	при
+needs more than	требует более
+to read 1 and less than	для чтения 1 и менее
+to read 0	для чтения 0
+Swap it for an HCT or use a level shifter	Замените на HCT или поставьте преобразователь уровней
+Use a level shifter	Поставьте преобразователь уровней
+Family	Серия
+the contents must be up to 16 words of	содержимое — не более 16 слов, цифр в каждом:
+hexadecimal digit(s); anything else counts as 0	(шестнадцатеричных); нераспознанное считается как 0
+Selected	Выбран
+Output Y	Выход Y
+Data / enable	Данные / разрешение
+Selected output	Выбранный выход
+Result	Результат
+Operation	Операция
+Carry C	Перенос C
+A ≥ B, no borrow	A ≥ B, заёма нет
+A < B, borrow	A < B, заём
+Zero Z	Ноль Z
+Holds	Хранит
+Input D	Вход D
+Next clock edge	Следующий фронт
+in reset	в сбросе
+loads D	загрузит D
+keeps its value	сохранит значение
+Next bit in	Следующий бит
+Direction	Направление
+up	вверх
+down	вниз
+Enabled	Разрешение
+WRITE	ЗАПИСЬ
+READ	ЧТЕНИЕ
+Address	Адрес
+Stored word	Слово в памяти
+writes D at the address	пишет D по адресу
+changes nothing	ничего не меняет
+Data	Данные
+Input A	Вход A
+connected	подключён
+high impedance (Z)	высокий импеданс (Z)
+Bus voltage	Напряжение на шине
+Multiplexer 4:1	Мультиплексор 4:1
+Demux 1:4 / 2-to-4 decoder	Демультипл. 1:4 / дешифр. 2 на 4
+4-bit comparator	4-битный компаратор
+4-bit register	4-битный регистр
+Shift register	Сдвиговый регистр
+Up/down counter	Реверсивный счётчик
+16×4 RAM	ОЗУ 16×4
+Initial contents (16 hex)	Начальное содержимое (16 hex)
+16×8 ROM	ПЗУ 16×8
+Contents (16 hex bytes)	Содержимое (16 байт hex)
+Tri-state buffer	Буфер с 3 состояниями
+ADD	СУММА
+SUB	РАЗНОСТЬ
+AND	AND
+OR	OR
+XOR	XOR
+NOT A	NOT A
+PASS B	ПЕРЕДАЧА B
+Timer 3 in CTC (registers)	Timer 3 в режиме CTC (регистры)
+An LED on PB7 (pin 13) toggles every 100 ms without delay	Светодиод на PB7 (pin 13) переключается каждые 100 ms без delay
+Analog reading (XC8)	Аналоговое чтение (XC8)
+only AN0 is analog	аналоговый только AN0
+right justified	выравнивание вправо
+channel 0, ADC on	канал 0, АЦП включён
+Button and LED (XC8)	Кнопка и светодиод (XC8)
+every pin digital	все выводы цифровые
+pull-ups of port B	подтяжка порта B
+comparators off: RA0 to RA3 digital	компараторы выключены: RA0–RA3 цифровые
+XC8 C	C для XC8
+RD0: output	RD0: выход
+right justified, Fosc/32	выравнивание вправо, Fosc/32
+TMR0 interrupt (XC8)	Прерывание TMR0 (XC8)
+RD0 toggles every 100 ms	RD0 переключается каждые 100 ms
+GPIO with registers	GPIO через регистры
+LED on PC13, without HAL_GPIO	Светодиод на PC13, без HAL_GPIO
+clock of port C	тактирование порта C
+PC13 as output	PC13 как выход
+Timer 1 in CTC (registers)	Timer 1 в режиме CTC (регистры)
+PB0 toggles every 100 ms without delay	PB0 переключается каждые 100 ms без delay
+PWM with registers	ШИМ через регистры
+Fades up an LED on PB3 (OC0)	Плавно увеличивает яркость светодиода на PB3 (OC0)
+ADC with registers	АЦП через регистры
+Shows the top 8 bits of PA0 on PORTC	Показывает на PORTC старшие 8 бит PA0
+channel	канал
+External interrupt INT0 (registers)	Внешнее прерывание INT0 (регистры)
+A button between PD2 and ground toggles the LED on PB0	Кнопка между PD2 и землёй переключает светодиод на PB0
+pull-up	подтяжка
+falling edge	спадающий фронт
+UART with registers	UART через регистры
+pin	вывод
+carries	проводит
+but handles	допустимо
+above its supply of	выше напряжения питания
+Blink	Мигание
+Blink an LED	Мигает светодиодом
+Button and LED	Кнопка и светодиод
+The LED follows a button wired to GND	Светодиод повторяет состояние кнопки, подключённой к GND
+Fade (PWM)	Плавная яркость (ШИМ)
+Fade an LED in and out	Плавно меняет яркость светодиода
+Knob and servo	Ручка и серво
+A potentiometer moves the servo	Потенциометр управляет серво
+Servo sweep	Качание серво
+Distance alarm (HC-SR04)	Сигнализатор расстояния (HC-SR04)
+Light the LED when something is closer than 30 cm	Включает светодиод, если до предмета меньше 30 cm
+Read a sensor	Чтение датчика
+Print the voltage on the serial port	Выводит напряжение в последовательный порт
+Parallel LCD 16×2	LCD 16×2, параллельный
+I²C LCD 16×2	LCD 16×2 по I²C
+Temperature and humidity (DHT22)	Температура и влажность (DHT22)
+NeoPixel strip	Лента NeoPixel
+Button interrupt	Прерывание от кнопки
+Every press fires an interrupt	Каждое нажатие вызывает прерывание
+Plain C with registers	C и регистры
+Timer 1 interrupts every 100 ms and toggles PB5 (pin 13)	Timer 1 даёт прерывание каждые 100 ms и переключает PB5 (pin 13)
+LED brightness on PD6 (pin 6) with timer 0	Яркость светодиода на PD6 (pin 6) через timer 0
+A button from PD2 (pin 2) to GND toggles PB5	Кнопка между PD2 (pin 2) и GND переключает PB5
+Timer 1 with interrupt	Timer 1 с прерыванием
+Toggles PB0 every 50 ms	Переключает PB0 каждые 50 ms
+RB0 toggles every 100 ms	RB0 переключается каждые 100 ms
+internal clock, prescaler 1:16	внутренний генератор, предделитель 1:16
+Blink PC13 with registers; HAL only keeps time	Мигает PC13 через регистры; HAL только отсчитывает время
+port C clock	тактирование порта C
+PC13: push-pull output, 2 MHz	PC13: двухтактный выход, 2 MHz
+Hardware timer	Аппаратный таймер
+A timer toggles the LED without delay (Arduino core 3.x)	Таймер переключает светодиод без delay (ядро Arduino 3.x)
+every 100 ms, repeating	каждые 100 ms, с повтором
+Two FreeRTOS tasks	Две задачи FreeRTOS
+Each task keeps its own pace	Каждая задача работает в своём темпе
+Temperature (TMP36)	Температура (TMP36)
+TMP36 on GPIO34; the LED lights above 30 °C	TMP36 на GPIO34; светодиод горит выше 30 °C
+ESP-IDF style	Стиль ESP-IDF
+STM32 HAL style	Стиль STM32 HAL
+Pico SDK	Pico SDK
+OLED display	OLED-дисплей
+Tilt (MPU6050)	Наклон (MPU6050)
+Move the acceleration of the sensor and watch the angle	Меняйте ускорение датчика и следите за углом
+MPU6050 not found	MPU6050 не найден
+Angle	Угол
+Pressure and altitude (BMP280)	Давление и высота (BMP280)
+Reads the sensor twice a second	Читает датчик дважды в секунду
+BMP280 not found	BMP280 не найден
+Code	Код
+Power out	Отдаваемая мощность
+Power	Мощность
+Keyboard key	Клавиша
+Sources	Источники
+Passive	Пассивные
+Switches	Коммутация
+Semiconductors	Полупроводники
+ICs	Микросхемы
+Digital	Цифровые
+Control	Управление
+Micros	МК
+Sensors	Датчики
+Automation	Автоматика
+Outputs	Выходы
+through one LED: it takes 30 mA. Each one needs a resistor	через один светодиод: допустимо 30 mA. Каждому нужен резистор
+Red	Красный
+Green	Зелёный
+Blue	Синий
+no power on +	нет питания на +
+powered	питание есть
+Commanded	Задано
+Signal	Сигнал
+Speed	Скорость
+Torque	Момент
+Coil A current	Ток обмотки A
+Coil B current	Ток обмотки B
+Total current	Общий ток
+Input resistance	Входное сопротивление
+Average	Среднее
+Lamp	Лампа
+Resistance	Сопротивление
+Rated power	Ном. мощность
+RGB LED	RGB-светодиод
+8-LED bar	Линейка из 8 светодиодов
+NeoPixel strip (WS2812)	Лента NeoPixel (WS2812)
+Number of LEDs	Число светодиодов
+LCD 16×2 (parallel)	LCD 16×2 (параллельный)
+LCD 16×2 (I²C)	LCD 16×2 (I²C)
+I²C address	Адрес I²C
+OLED 128×64 (SSD1306)	OLED 128×64 (SSD1306)
+Servo motor	Сервопривод
+Speed (°/s)	Скорость (°/s)
+Start angle (°)	Начальный угол (°)
+DC motor	Двигатель DC
+Winding resistance	R обмотки
+Winding inductance	L обмотки
+Motor constant (V·s/rad)	Постоянная (V·s/rad)
+Rotor inertia (kg·m²)	Инерция (kg·m²)
+Friction (N·m·s)	Трение (N·m·s)
+Stepper motor (bipolar)	Шаговый двигатель (биполярный)
+Coil inductance	L обмотки
+Steps per turn	Шагов на оборот
+28BYJ-48 (unipolar)	28BYJ-48 (униполярный)
+Buzzer	Зуммер
+Sounds above	Звучит от
+Speaker	Динамик
+Impedance	Импеданс
+Inductance	Индуктивность
+Voltmeter	Вольтметр
+Ammeter	Амперметр
+Wattmeter	Ваттметр
+Text note	Текстовая заметка
+Text	Текст
+Charge	Заряд
+Stored energy	Энергия
+sees	под напряжением
+dissipates	рассеивает
+but is rated for	допустимо
+is backwards: it sees reverse voltage	полярность перепутана: обратное напряжение
+V end A	V конца A
+V wiper	V движка
+V end B	V конца B
+I wiper	Ток движка
+I end A	Ток конца A
+Resistance now	Сопротивление сейчас
+Primary voltage	V первичной
+Primary current	Ток первичной
+Secondary voltage	V вторичной
+Secondary current	Ток вторичной
+Primary	Первичная
+Secondary	Вторичная
+blown	перегорел
+intact	цел
+Connected to	Соединение
+upper contact	верхний контакт
+lower contact	нижний контакт
+V common	V общего
+opens at	размыкает в
+closes at	замыкает в
+energized (COM to NO)	включено (COM–NO)
+released (COM to NC)	отключено (COM–NC)
+Resistor	Резистор
+Power rating	Макс. мощность
+Tolerance %	Допуск %
+Capacitor	Конденсатор
+Capacitance	Ёмкость
+ESR	ESR
+Voltage rating	Макс. напряжение
+Electrolytic cap	Электролитический конденсатор
+Inductor	Катушка индуктивности
+Potentiometer	Потенциометр
+Wiper	Движок
+Thermistor (NTC)	Термистор (NTC)
+R at 25 °C	R при 25 °C
+Beta (K)	Beta (K)
+Temperature °C	Температура °C
+Photoresistor	Фоторезистор
+Dark resistance	R в темноте
+Lit resistance	R при свете
+Light	Свет
+Transformer	Трансформатор
+Turns ratio Np:Ns	Витки Np:Ns
+Primary inductance	L первичной обмотки
+Coupling	Коэф. связи
+Crystal	Кварц
+Q factor	Добротность Q
+Fuse	Предохранитель
+Time at 2× (ms)	Время при 2× (ms)
+Switch	Выключатель
+Push button	Кнопка
+Changeover switch	Переключатель
+Position	Положение
+Timed switch	Выключатель с таймером
+Switch time	Время
+Action	Действие
+Relay	Реле
+Keypad 4×4	Клавиатура 4×4
+Key held	Нажатая клавиша
+Open	Разомкнут
+Closed	Замкнут
+Yes	Да
+No	Нет
+Upper contact	Верхний контакт
+Lower contact	Нижний контакт
+Closes	Замыкает
+Opens	Размыкает
+conducting	проводит
+reverse conducting	обратная проводимость
+blocking	закрыт
+carries on average	проводит в среднем
+sees a reverse voltage of	под обратным напряжением
+holds off	под напряжением
+cut-off	отсечка
+saturation	насыщение
+active	активный режим
+V base–emitter	V база-эмиттер
+I base	Ток базы
+I collector	Ток коллектора
+I emitter	Ток эмиттера
+on (linear)	открыт (линейный режим)
+on (saturation)	открыт (насыщение)
+V gate–source	V затвор-исток
+V drain–source	V сток-исток
+I drain	Ток стока
+its limit is	предел
+latched on	открыт (удержание)
+Gate current	Ток управления
+green	зелёный
+blue	синий
+yellow	жёлтый
+white	белый
+red	красный
+limit	предел
+Use a larger series resistor.	Увеличьте последовательное сопротивление.
+AC input	Вход AC
+DC output	Выход DC
+Gain β	Усиление β
+Threshold	Пороговое напряжение
+Pinch-off voltage	Напряжение отсечки
+Idss	Idss
+Gate trigger current	Отпирающий ток управления
+Holding current	Ток удержания
+Diode	Диод
+Schottky diode	Диод Шоттки
+Zener diode	Стабилитрон
+Zener voltage	V стабилизации
+LED	Светодиод
+Bridge rectifier	Диодный мост
+SCR	Тиристор
+TRIAC	Симистор
+Yellow	Жёлтый
+White	Белый
+Detecting	Обнаружение
+yes	да
+no	нет
+Distance	Расстояние
+Echo length	Длит. эха
+Trigger	Запуск
+Echo	Эхо
+Temperature	Температура
+Law	Закон
+Humidity	Влажность
+Acceleration	Ускорение
+Rotation	Вращение
+Pressure	Давление
+Date	Дата
+Ultrasonic HC-SR04	Ультразвуковой HC-SR04
+Distance (cm)	Расстояние (cm)
+Temperature TMP36	Температура TMP36
+Temperature (°C)	Температура (°C)
+DHT22 (temp. and humidity)	DHT22 (темп. и влажность)
+Humidity (%)	Влажность (%)
+Acceleration X (g)	Ускорение X (g)
+Acceleration Y (g)	Ускорение Y (g)
+Acceleration Z (g)	Ускорение Z (g)
+Rotation X (°/s)	Вращение X (°/s)
+Rotation Y (°/s)	Вращение Y (°/s)
+Rotation Z (°/s)	Вращение Z (°/s)
+Pressure (hPa)	Давление (hPa)
+Time at the start	Время при запуске
+Date (year-month-day)	Дата (год-месяц-день)
+Joystick	Джойстик
+Left to right	Влево-вправо
+Down to up	Вниз-вверх
+Button	Кнопка
+MPU6050 (motion)	MPU6050 (движение)
+BMP280 (pressure, temp.)	BMP280 (давление, темп.)
+DS1307 (clock)	DS1307 (часы)
+Moisture (%)	Влажность (%)
+Gas (%)	Газ (%)
+Motion	Есть движение
+No motion	Нет движения
+Obstacle	Препятствие
+Clear	Свободно
+Touched	Касание
+Idle	Нет касания
+missing	не хватает
+it has too many brackets	слишком много скобок
+not a number:	не число:
+unknown name	неизвестное имя
+it is incomplete	формула не закончена
+unexpected:	здесь не подходит:
+Life at this current	Время работы при этом токе
+days	дн.
+is overloaded and its voltage sags:	перегрузка, напряжение проседает, ток:
+the formula can't be read and counts as 0	формула не распознана и считается равной 0
+Control voltage	Управление
+Cell type	Тип элемента
+Internal resistance	Внутр. сопротивление
+Capacity (mAh)	Ёмкость (mAh)
+Amplitude	Амплитуда
+DC offset	Смещение DC
+Phase (°)	Фаза (°)
+Low level	Низкий уровень
+High level	Высокий уровень
+Duty cycle %	Коэф. заполнения %
+Rise share %	Доля подъёма %
+Ground	Земля
+Supply rail	Шина питания
+Net label	Метка цепи
+Name	Имя
+Test point	Контрольная точка
+Voltage-controlled V	V, управляемое V (ИНУН)
+Gain (V/V)	Усиление (V/V)
+Voltage-controlled I	I, управляемый V (ИТУН)
+Gain (A/V)	Крутизна (A/V)
+Custom	Другой
+There is no part	Нет компонента
+ground	земля
+Choose a two-terminal part as the load, not a source or an ammeter.	Выберите в качестве нагрузки двухполюсник, но не источник и не амперметр.
+Some results are missing, so the equivalent cannot be found.	Не хватает результатов, эквивалент рассчитать нельзя.
+The load is a short: give it some resistance.	Нагрузка — короткое замыкание: задайте ей какое-нибудь сопротивление.
+The circuit is not linear: this equivalent is the tangent at the present operating point of the load, and holds only near it.	Схема нелинейная: этот эквивалент — касательная в текущей рабочей точке нагрузки и верен только вблизи неё.
+Rth is negative: the dependent sources deliver energy, so there is no maximum-power load.	Rth отрицательно: зависимые источники отдают энергию, поэтому нагрузки с максимальной мощностью нет.
+Choose a two-terminal part.	Выберите двухполюсник.
+There are no DC sources.	Нет источников постоянного тока.
+Some results are missing, so the sources cannot be added.	Не хватает результатов, вклады источников сложить нельзя.
+The sum differs from the full result: the circuit is not linear, so superposition does not apply.	Сумма не совпадает с полным результатом: схема нелинейная, суперпозиция неприменима.
+Choose an AC or three-phase source.	Выберите источник AC или трёхфазный источник.
+Node	Узел
+The program is not running: see the message	Программа не выполняется: смотрите сообщение
+Wait for the calculation to finish	Дождитесь окончания расчёта
+This is the first recorded line	Это первая записанная строка
+Mark a line by clicking its number	Отметьте строку, щёлкнув её номер
+Nothing else runs within this time	В этом интервале больше ничего не выполняется
+This circuit has no source	В этой схеме нет источника
+Type limits like 1k and 10k	Введите пределы, например 1k и 10k
+There are no values to change	Нет значений для изменения
+Place 1 to 6 logic inputs and at least one logic probe	Поставьте от 1 до 6 логических входов и хотя бы один логический пробник
+Select a part to see its signals, and tick them in its panel to keep them here	Выберите компонент, чтобы увидеть его сигналы, и отметьте их в его панели, чтобы закрепить здесь
+Tick two signals in the panel of their parts	Отметьте два сигнала в панелях их компонентов
+Choose which value changes and its limits, then press Measure	Выберите, какое значение менять и в каких пределах, и нажмите «Измерить»
+A source sweeps a range and the settled result is measured	Источник проходит диапазон, и измеряется установившийся результат
+Now	Сейчас
+Min	Мин
+Max	Макс
+Peak-peak	Размах
+Mean	Среднее
+Duty	Заполнение
+Rise	Нарастание
+Pick the input source and press Measure. The output is whatever is selected or ticked.	Выберите входной источник и нажмите «Измерить». Выход — то, что выбрано или отмечено.
+Select the part where the output is	Выберите компонент, на котором измеряется выход
+Each run changes resistors, capacitors and inductors within tolerance. Press Measure.	В каждом прогоне резисторы, конденсаторы и катушки меняются в пределах допуска. Нажмите «Измерить».
+Select the part to watch	Выберите компонент для наблюдения
+maximum	максимум
+runs	прогонов
+Needs logic inputs and logic probes on the sheet. Press Measure.	На листе нужны логические входы и логические пробники. Нажмите «Измерить».
+Gain margin	Запас по усилению
+Phase margin	Запас по фазе
+Peak gain	Макс. усиление
+Oscilloscope	Осциллограф
+Signals against time, with zoom and two cursors	Сигналы во времени, с масштабом и двумя курсорами
+Multimeter	Мультиметр
+Minimum, maximum, mean, RMS, frequency, duty and rise time	Минимум, максимум, среднее, RMS, частота, заполнение и время нарастания
+Bode plotter	Плоттер Боде
+Gain and phase against frequency	Усиление и фаза в зависимости от частоты
+Spectrum	Спектр
+Fourier transform and distortion (THD)	Преобразование Фурье и искажения (THD)
+Logic analyzer	Логический анализатор
+Digital signals, one per row	Цифровые сигналы, по одному в строке
+XY mode	Режим XY
+One signal against another: curves and Lissajous	Один сигнал относительно другого: кривые и фигуры Лиссажу
+Value sweep	Вариация параметра
+Repeats the run with different values of one part	Повторяет расчёт с разными значениями одного компонента
+Tolerances	Допуски
+Monte Carlo: how much things move with real-world parts	Монте-Карло: насколько всё меняется с реальными компонентами
+DC sweep	Развёртка DC
+Transfer and transistor curves	Передаточные и транзисторные характеристики
+Truth table	Таблица истинности
+Every combination, Karnaugh map and minimal form	Все комбинации, карта Карно и минимальная форма
+Circuit theory	Теория цепей
+Nodes, Thévenin, superposition, phasors and power	Узлы, Тевенен, суперпозиция, векторы и мощность
+Step response	Переходная характеристика
+Overshoot, rise, settling and error	Перерегулирование, нарастание, установление и ошибка
+Del	Del
+Backspace	Backspace
+Space	Пробел
+Ins	Ins
+PageUp	PageUp
+PageDown	PageDown
+Home	Home
+End	End
+Select a microcontroller	Выберите микроконтроллер
+Undo	Отменить
+Redo	Повторить
+Copy	Копировать
+Cut	Вырезать
+Paste	Вставить
+Duplicate	Дублировать
+Select all	Выбрать всё
+Delete	Удалить
+Rotate	Повернуть
+Flip	Отразить
+Save in your projects	Сохранить в проекты
+Wire	Провод
+Select an area	Выделить область
+Move the sheet	Двигать лист
+Pause or run	Пауза или пуск
+Back to the start	Вернуться в начало
+Fit	Показать всё
+Zoom in	Приблизить
+Zoom out	Отдалить
+Find a part	Найти компонент
+Microcontrollers	Микроконтроллеры
+Instruments	Приборы
+Program of the selected chip	Программа выбранного МК
+Sheet options	Параметры листа
+Real parts	Реальные компоненты
+Examples	Примеры
+Keyboard shortcuts	Сочетания клавиш
+Start or leave step by step	Начать или закончить пошаговый режим
+Edit	Правка
+Tools	Инструменты
+Simulation and view	Моделирование и вид
+Windows	Окна
+Program step by step	Программа по шагам
+Place a part	Поставить компонент
+Get to know the sheet	Знакомство с листом
+Current, voltage and how to change a value	Ток, напряжение и как изменить значение
+Click switch SW1 to open it.	Щёлкните переключатель SW1, чтобы разомкнуть его.
+Without a complete path there is no current: the dots stop and the LED goes out.	Без замкнутого пути тока нет: точки останавливаются, и светодиод гаснет.
+Close it again.	Замкните его снова.
+The moving dots are the current. Each wire's colour is its voltage, and it changes across a part.	Движущиеся точки — это ток. Цвет провода показывает его напряжение, и на компоненте оно меняется.
+Click resistor R1. On a phone, then tap the gear.	Щёлкните резистор R1. На телефоне затем коснитесь шестерёнки.
+Here is everything about that part: what it does, its readings right now and its value.	Здесь всё об этом компоненте: что он делает, его текущие показания и номинал.
+Change its resistance from 330 to 1k.	Измените его сопротивление с 330 на 1k.
+With three times the resistance a third of the current flows, and the LED is dimmer. That is Ohm's law: I = V / R.	При втрое большем сопротивлении ток втрое меньше, и светодиод светит слабее. Это закон Ома: I = V / R.
+Open the instruments.	Откройте «Приборы».
+The oscilloscope draws signals against time. Nothing changes here, so the lines are flat.	Осциллограф рисует сигналы во времени. Здесь ничего не меняется, поэтому линии ровные.
+Build your first circuit	Соберите первую схему
+Light an LED starting from a blank sheet	Зажгите светодиод, начав с пустого листа
+Open the list of parts.	Откройте список «Компоненты».
+Put a DC source on the sheet. Drag it, or tap it and then tap the sheet.	Поместите на лист «Источник DC». Перетащите его или коснитесь его, а затем листа.
+The source pushes the current. It leaves through + and comes back through −.	Источник толкает ток. Ток выходит из + и возвращается в −.
+Now a Resistor (in Passive) and an LED (in Semiconductors).	Теперь «Резистор» (в разделе «Пассивные») и светодиод (в разделе «Полупроводники»).
+The LED does not limit its own current. Without the resistor it would burn out.	Светодиод сам не ограничивает свой ток. Без резистора он сгорит.
+Now the Ground, which is in Sources.	Теперь «Земля», она в разделе «Источники».
+Ground is the 0 V point. Every voltage is measured against it.	Земля — это точка 0 V. Все напряжения измеряются относительно неё.
+Join the dots by dragging from one to another: the source's + to the resistor, the resistor to the LED, and the LED's other side to − and to ground. If it stays dark, flip the LED.	Соедините точки, перетаскивая от одной к другой: + источника с резистором, резистор со светодиодом, а другую сторону светодиода с − и с землёй. Если он не горит, переверните светодиод.
+It lights up. Current leaves +, crosses the resistor and the LED, and returns to the source.	Он загорелся. Ток выходит из +, проходит через резистор и светодиод и возвращается в источник.
+Save it: open the menu, go to Projects and choose Save this circuit.	Сохраните её: откройте меню, зайдите в «Проекты» и выберите «Сохранить эту схему».
+You can open it again from Projects whenever you want.	Вы сможете снова открыть её из меню «Проекты», когда захотите.
+Split a voltage	Разделите напряжение
+The divider, and what loading does to it	Делитель и что делает с ним нагрузка
+Select R2 and find its voltage. On a phone, then tap the gear.	Выделите R2 и найдите его напряжение. На телефоне затем коснитесь шестерёнки.
+R1 and R2 are in series and share the 12 V. R2 gets about 7.2 V.	R1 и R2 включены последовательно и делят между собой 12 V. На R2 приходится около 7.2 V.
+Delete R3 and look at R2's voltage again.	Удалите R3 и снова посмотрите на напряжение R2.
+It rose to 8.25 V, just what the formula gives: 12 × 2.2 / (1 + 2.2). R3 was taking current from that point and pulling it down.	Оно выросло до 8.25 V, как и даёт формула: 12 × 2.2 / (1 + 2.2). R3 забирал ток из этой точки и снижал напряжение.
+Change R2 to 1k, the same as R1.	Измените R2 на 1k, как у R1.
+Two equal resistors leave exactly half: 6 V.	Два одинаковых резистора дают ровно половину: 6 V.
+Use the oscilloscope	Работа с осциллографом
+Watch a capacitor charge	Посмотрите, как заряжается конденсатор
+Click capacitor C1.	Щёлкните конденсатор C1.
+Its voltage rises fast at first and then ever more slowly. In a time τ = R · C = 1 ms it reaches 63 %.	Его напряжение сначала растёт быстро, а затем всё медленнее. За время τ = R · C = 1 ms оно достигает 63 %.
+Change C1 to 4.7u. On a phone, tap the gear to see its value.	Измените C1 на 4.7u. На телефоне коснитесь шестерёнки, чтобы увидеть номинал.
+Now τ is 4.7 ms, almost as long as each half of the wave. It no longer has time to charge fully.	Теперь τ равно 4.7 ms, почти столько же, сколько длится полупериод. Конденсатор уже не успевает зарядиться полностью.
+Choose Multimeter in the list of instruments.	Выберите «Мультиметр» в списке приборов.
+It gives in numbers what the oscilloscope draws: minimum, maximum, mean and frequency.	Он показывает числами то, что рисует осциллограф: минимум, максимум, среднее и частоту.
+Measure a filter	Измерьте фильтр
+Which frequencies get through, with Bode	Какие частоты проходят, на диаграмме Боде
+Open the instruments, choose Bode and press Measure.	Откройте «Приборы», выберите «Боде» и нажмите «Измерить».
+Low frequencies get through whole (0 dB). From 1 kHz on the signal falls: 10 times the frequency, a tenth of the signal.	Низкие частоты проходят целиком (0 dB). Начиная с 1 kHz сигнал падает: частота в 10 раз выше — сигнал в десять раз меньше.
+Change C1 from 100n to 1u.	Измените C1 со 100n на 1u.
+With 10 times the capacitance the cut-off drops to 100 Hz: f = 1 / (2πRC). Press Measure again to check.	При ёмкости в 10 раз больше частота среза падает до 100 Hz: f = 1 / (2πRC). Снова нажмите «Измерить», чтобы проверить.
+Add with gates	Сложение на логических элементах
+Bits, carry and truth tables	Биты, перенос и таблицы истинности
+Click input B to set it to 1, along with A.	Щёлкните вход B, чтобы установить его в 1 вместе с A.
+1 + 1 is 2, written 10 in binary. That is why the sum is 0 and the carry is 1.	1 + 1 равно 2, в двоичной записи 10. Поэтому сумма равна 0, а перенос равен 1.
+Open the instruments, choose Truth table and press Measure.	Откройте «Приборы», выберите «Таблица истинности» и нажмите «Измерить».
+These are all the combinations at once. The sum column is an XOR and the carry column an AND.	Это все комбинации сразу. Столбец суммы — это XOR, а столбец переноса — AND.
+Your first program	Ваша первая программа
+A microcontroller blinking an LED	Микроконтроллер мигает светодиодом
+Click chip U1 and choose Open the program. On a phone it is the </> button.	Щёлкните микроконтроллер U1 и выберите «Открыть программу». На телефоне это кнопка </>.
+setup() runs once at power-on. loop() repeats forever: on, wait, off, wait.	setup() выполняется один раз при включении. loop() повторяется бесконечно: включить, ждать, выключить, ждать.
+Change both delay(500) to delay(100).	Замените оба delay(500) на delay(100).
+It blinks 5 times faster. The program compiles again by itself, and any mistake shows below the code.	Он мигает в 5 раз быстрее. Программа компилируется заново сама, а ошибки видны под кодом.
+Choose Step by step, above the code.	Выберите «По шагам» над кодом.
+Go forward three lines or more with the arrows below.	Пройдите вперёд на три строки или больше стрелками внизу.
+The marked line is the next one. Below you see what each variable is worth at that moment, and you can go back too.	Отмеченная строка будет выполнена следующей. Ниже видно, чему равна каждая переменная в этот момент; можно идти и назад.
+Read a knob	Прочитайте ручку
+Analog input, console and a servo	Аналоговый вход, консоль и сервопривод
+Select potentiometer RV1 and move its position. On a phone, tap the gear.	Выделите потенциометр RV1 и подвигайте его движок. На телефоне коснитесь шестерёнки.
+The servo follows the knob. analogRead turns 0 to 5 V into a number from 0 to 1023.	Сервопривод следует за ручкой. analogRead превращает напряжение от 0 до 5 V в число от 0 до 1023.
+Open U1's program and choose Console.	Откройте программу U1 и выберите «Консоль».
+Serial.print writes here. It is the easiest way to know what is going on inside the program.	Сюда пишет Serial.print. Это самый простой способ узнать, что происходит внутри программы.
+In map(), change 180 to 90.	В map() замените 180 на 90.
+Now a full turn of the knob moves the servo only 90°.	Теперь полный оборот ручки поворачивает сервопривод только на 90°.
+First circuits	Первые схемы
+AC, RC and filters	Переменный ток, RC и фильтры
+Diodes, transistors and 555	Диоды, транзисторы и 555
+Supplies, relays and motors	Источники питания, реле и двигатели
+Gates and memory	Логические элементы и память
+Inside a processor	Внутри процессора
+Sensors, displays and actuators	Датчики, экраны и исполнительные устройства
+Shared circuit	Схема по ссылке
+My circuit	Моя схема
+This browser blocks saving. Use Export so you don't lose your work.	Этот браузер не даёт сохранять. Используйте «Экспорт», чтобы не потерять работу.
+Too large for your account: it stays in this browser. Download it.	Слишком большой для вашего аккаунта: остаётся в этом браузере. Скачайте его.
+Project saved	Проект сохранён
+Put a net label on each point that should become a pin	Поставьте метку цепи в каждой точке, которая должна стать выводом
+A block cannot contain a microcontroller or another block	Блок не может содержать микроконтроллер или другой блок
+Block	Блок
+That file is empty or larger than 5 MB	Файл пуст или больше 5 MB
+That file comes from a newer version. Reload the page.	Файл создан в более новой версии. Обновите страницу.
+That file is neither a circuit nor a SPICE model	Этот файл не схема и не модель SPICE
+That file has no usable diodes or transistors	В этом файле нет пригодных диодов или транзисторов
+parts added	компонентов добавлено
+parts added for now only: the browser has no room	компонентов добавлено только на этот раз: в браузере нет места
+Untitled	Без имени
+Another part already has that name	Компонент с таким именем уже есть
+See it in Measure	Смотрите в «Измерить»
+Start	Главная
+Learn	Обучение
+Projects	Проекты
+Parts	Компоненты
+Instruments and analysis	Приборы и анализ
+Circuit review	Проверка схемы
+Assistant	Помощник
+Export	Экспорт
+Settings	Настройки
+Help	Справка
+This circuit has no AC source	В этой схеме нет источника AC
+Settled voltage, current and power of every part, with the equations of every node. Press Measure.	Установившиеся напряжение, ток и мощность каждого компонента и уравнения каждого узла. Нажмите «Измерить».
+Select the part that is the load and press Measure: the rest becomes one source and one resistor.	Выберите компонент-нагрузку и нажмите «Измерить»: остальное сведётся к одному источнику и одному резистору.
+Leaves one source on at a time and adds what each contributes to the part you choose.	Оставляет включённым по одному источнику и складывает вклад каждого в выбранный компонент.
+Magnitude and angle of every voltage and current, impedances and power factor.	Модуль и угол каждого напряжения и тока, импедансы и коэффициент мощности.
+not within this window	не успевает в этом интервале
+Overshoot	Перерегулирование
+Rise 10–90%	Нарастание 10–90%
+Settling 2%	Установление 2%
+Final error	Конечная ошибка
+Reference	Задание
+Sum of products:	Сумма произведений:
+Product of sums:	Произведение сумм:
+Power delivered	Отдаваемая мощность
+absorbed	потребляемая
+Load for maximum power	Нагрузка для макс. мощности
+Maximum power	Максимальная мощность
+With the present load	С текущей нагрузкой
+Equivalent seen by	Эквивалент со стороны
+Sum	Сумма
+All together	Все вместе
+Source on	Включён источник
+lagging (inductive)	отстающий (индуктивный)
+leading (capacitive)	опережающий (ёмкостный)
+power factor	коэффициент мощности
+per phase	на фазу
+To raise it to 0.95 add in parallel	Чтобы повысить его до 0.95, добавьте параллельно
+Magnitudes are peak values.	Модули — амплитудные значения.
+Nodes and power	Узлы и мощность
+Thévenin and Norton	Тевенен и Нортон
+Superposition	Суперпозиция
+Phasors	Векторы
+networking and Bluetooth do not exist in the simulator	сети и Bluetooth в симуляторе нет
+FreeRTOS queues, semaphores and notifications are not supported yet; use a volatile variable	очереди, семафоры и уведомления FreeRTOS пока не поддерживаются; используйте переменную volatile
+of the STM32 HAL only pins (HAL_GPIO_…) and HAL_Delay are simulated; use analogRead(), analogWrite() and Serial	из HAL для STM32 моделируются только выводы (HAL_GPIO_…) и HAL_Delay; используйте analogRead(), analogWrite() и Serial
+FreeRTOS tasks are only simulated on the ESP32, and not every function	задачи FreeRTOS моделируются только на ESP32, и не все их функции
+that hardware timer is not simulated here; AVR, PIC and ESP32 have theirs	этот аппаратный таймер здесь не моделируется; у AVR, PIC и ESP32 таймеры есть
+Remove from	Уберите из
+on line	в строке
+the extra	лишний знак
+there is no loop() function; Arduino will not build without it, even an empty one	нет функции loop(); без неё Arduino не компилирует программу, пусть даже функция пустая
+global variables take	глобальные переменные занимают
+and this chip only has	— а у этого микроконтроллера всего
+The variables do not fit in the chip's memory	Переменные не помещаются в память микроконтроллера
+goto: there is no label	goto: нет метки
+the label is inside another block; jumps only reach the same block or an outer one	метка находится внутри другого блока; перейти можно только в тот же блок или во внешний
+can end without a return; its result would be anything	может завершиться без return; результат будет случайным
+the simulator does not know that library; nothing that comes from it will exist	симулятор не знает эту библиотеку; ничего из неё не будет доступно
+the end of the program	конец программы
+Missing	Не хватает
+before	— дальше идёт
+A name goes here, not	Здесь нужно имя, а не
+Extra	Лишняя
+is never closed: missing	не закрыта: не хватает
+Does it go before	Может быть, она нужна перед
+line	строка
+Unknown type	Неизвестный тип
+There is no class	Нет класса
+A class can only have one base here	У класса здесь может быть только один базовый класс
+is not supported inside a class	не поддерживается внутри класса
+Missing } in	Не хватает } в
+here	здесь
+A field or method goes here, not	Здесь нужно поле или метод, а не
+Custom operators are not supported; use a method	Свои операторы не поддерживаются; используйте метод
+Static methods are not supported; use a function	Методы static не поддерживаются; используйте функцию
+Static fields are not supported; use a global variable	Поля static не поддерживаются; используйте глобальную переменную
+The field name is missing before	Не хватает имени поля, дальше идёт
+a struct cannot hold itself; use a pointer (*)	struct не может содержать саму себя; используйте указатель (*)
+That many bits do not fit in the type	Столько битов не помещается в этот тип
+Missing { after	Не хватает { после
+has no field	не имеет поля
+the value is missing	не хватает значения
+has no constructor; give it values between { }	не имеет конструктора; задайте значения в { }
+The array size must be constant: a number, a #define or a const with a fixed value	Размер массива должен быть константой: число, #define или const с фиксированным значением
+That array size is not valid	Такой размер массива недопустим
+This needs a constant number	Здесь нужно постоянное число
+templates are not supported; write the function once for each type	шаблоны (template) не поддерживаются; напишите функцию отдельно для каждого типа
+namespace is not supported; remove it	namespace не поддерживается; уберите его
+there is an extra }	есть лишняя }
+that interrupt is not simulated	это прерывание не моделируется
+this chip has no such interrupt vector	у этого микроконтроллера нет такого вектора прерывания
+ISR() is only for AVR	ISR() есть только у AVR
+__CONFIG() belongs to the old compiler; XC8 takes #pragma config FOSC = XT, WDTE = OFF	__CONFIG() — из старого компилятора; в XC8 пишут #pragma config FOSC = XT, WDTE = OFF
+The statement	Инструкция
+is outside a function. Is there an extra } before it?	стоит вне функции. Нет ли перед ней лишней }?
+A name is missing before	Не хватает имени, дальше идёт
+Missing ; after	Не хватает ; после
+is not declared in the class	— такого объявления в классе нет
+Missing ( after	Не хватает ( после
+was already defined on line	уже определена в строке
+this one is used	используется эта
+The variable name is missing before	Не хватает имени переменной, дальше идёт
+is already declared here	— это имя здесь уже объявлено
+a function cannot be inside another one; check that the one above closes its }	функция не может быть внутри другой функции; проверьте, закрыта ли } у предыдущей
+auto needs an initial value	auto требует начального значения
+A variable cannot be void	Переменная не может быть void
+There is no struct	Нет struct
+Missing }	Не хватает }
+Give a size or values to the array	Укажите размер или значения массива
+was already declared; this one is used	— это имя уже объявлено; используется новое объявление
+The reference has a different type	У ссылки другой тип
+Declare it like this:	Объявите так:
+object	объект
+function	функция
+needs the values of its constructor	требует значений для конструктора
+The text does not fit in the array	Текст не помещается в массив
+the text fills the array and leaves no room for its final zero; make it	текст занимает весь массив, и для завершающего нуля нет места; задайте размер
+Array values go between { }	Значения массива пишутся в { }
+More values than the array holds:	Значений больше, чем вмещает массив:
+Cannot convert	Нельзя преобразовать тип
+There is no field	Нет поля
+More values than fields	Значений больше, чем полей
+This needs	Здесь нужно
+This { is never closed	Эта { не закрыта
+The program is nested too deeply	В программе слишком глубокая вложенность
+a single = stores the value; use == to compare	один знак = записывает значение; для сравнения используйте ==
+there is a ; right after the	стоит ; сразу после
+what follows does not depend on it	следующий код от него не зависит
+This cannot be used as a condition	Это нельзя использовать как условие
+Missing while after do { }	Не хватает while после do { }
+for (x : list) needs an array	for (x : list) требует массив
+switch needs a whole number	switch требует целое число
+A void function returns no value	Функция void не возвращает значение
+assembly does not run here; only NOP	ассемблер здесь не выполняется; только NOP
+is not supported	не поддерживается
+There is an else without its if	Есть else без своего if
+it is two words: else if	пишется в два слова: else if
+delete needs a pointer	delete требует указатель
+that label already exists	такая метка уже есть
+The reference needs a variable of the same type	Для ссылки нужна переменная того же типа
+The function takes	Функция принимает
+values and the pointer expects	знач., а указатель ожидает
+That function returns no value	Эта функция не возвращает значение
+A bit field has no address	У битового поля нет адреса
+This needs a variable	Здесь нужна переменная
+It is a constant, so it cannot be assigned	Это константа, ей нельзя присвоить значение
+A value cannot be assigned to this	Этому нельзя присвоить значение
+The expression is too long	Выражение слишком длинное
+A whole array cannot be assigned	Нельзя присвоить массив целиком
+A String only supports +=	String поддерживает только +=
+That operation does not work on pointers	Эта операция не работает с указателями
+Cannot combine	Нельзя совместить типы
+with	и
+That operation is only for whole numbers	Эта операция только для целых чисел
+That operation does not work on String	Эта операция не работает со String
+That operation is only for whole numbers (use fmod for decimals)	Эта операция только для целых чисел (для дробных используйте fmod)
+This is not a number	Это не число
+~ is only for whole numbers	~ только для целых чисел
+* needs a pointer	* требует указатель
+A register has no address here	Здесь нельзя взять адрес регистра
+Malformed cast	Неправильно записано приведение типа
+The size must be a whole number	Размер должен быть целым числом
+has no constructor	не имеет конструктора
+needs these values:	требует такие значения:
+Keypad: rows and columns go in byte arrays	Keypad: строки и столбцы задаются массивами byte
+The program ends in the middle of a statement	Программа обрывается посреди инструкции
+Lambda functions [](){ } are not supported; write the function apart and use its name	Лямбда-функции [](){ } не поддерживаются; напишите отдельную функцию и используйте её имя
+Unexpected	Здесь не ожидается
+needs	требует
+values and got	знач., а получено
+only takes numbers	принимает только числа
+There is no function	Нет функции
+is stored, but its peripheral is not simulated	сохраняет значение, но эта периферия не моделируется
+of the STM32 registers only GPIOA, GPIOB, GPIOC, RCC and FLASH are simulated	из регистров STM32 моделируются только GPIOA, GPIOB, GPIOC, RCC и FLASH
+is a function and needs its parentheses	— это функция, ей нужны скобки
+The type	Тип
+is where a value goes	стоит там, где нужно значение
+is not declared	— это имя не объявлено
+none of its versions takes	ни один вариант функции не принимает
+and got	а получено
+the text asks for	текст требует
+values with % and got	знач. с %, а получено
+is for whole numbers; a decimal one takes %f	— для целых чисел; для дробного нужен %f
+is for decimal numbers; a whole one takes %d	— для дробных чисел; для целого нужен %d
+%s is for text; a number takes %d or %f	%s — для текста; для числа нужен %d или %f
+%s takes a char*: use .c_str() on the String	%s требует char*: используйте .c_str() у String
+a 32-bit number (long) takes	для 32-битного числа (long) нужен
+on AVR printf does not write decimals and puts a ?; use dtostrf() or Serial.print(x, 2)	на AVR printf не пишет дробные числа и ставит ?; используйте dtostrf() или Serial.print(x, 2)
+Did you mean	Возможно, имелось в виду
+The index must be a whole number	Индекс должен быть целым числом
+is not an array	— это не массив
+has no register	не имеет регистра
+is not a pointer	— это не указатель
+is private in	— закрытый член класса
+put it after public:	перенесите его после public:
+has no method	не имеет метода
+That register has no bit	В этом регистре нет бита
+has no	не имеет
+needs parentheses	пишется со скобками
+That cannot be printed	Это нельзя напечатать
+A String cannot be stored with put(); use a char array	String нельзя сохранить через put(); используйте массив char
+++ and -- are for numbers	++ и -- только для чисел
+That function needs	Эта функция требует
+belongs to desktop C++; use Serial.print() and Serial.read() here	— из C++ для компьютера; здесь используйте Serial.print() и Serial.read()
+a chip has no keyboard; read what arrives with Serial.parseInt() or Serial.readStringUntil()	у микроконтроллера нет клавиатуры; читайте то, что приходит, через Serial.parseInt() или Serial.readStringUntil()
+there are no files here	файлов здесь нет
+belongs to the CCS compiler; XC8 takes PORTBbits.RB0 = 1 and __delay_ms()	— из компилятора CCS; в XC8 пишут PORTBbits.RB0 = 1 и __delay_ms()
+the C++ standard library is not here	стандартной библиотеки C++ здесь нет
+has no power: it gets	без питания: получает
+and needs at least	а нужно не меньше
+is stopped: its reset pin is held low	не работает: на выводе сброса низкий уровень
+its program drives a display or strip that is not wired to those pins:	программа управляет экраном или лентой, но они не подключены к этим выводам:
+has an error on line	содержит ошибку в строке
+has an error in its program	содержит ошибку в программе
+Program and circuit did not settle after 8 passes; the end of the run may be off.	Программа и схема не согласовались за 8 проходов; конец расчёта может быть неточным.
+Malformed number near	Неправильно записано число рядом с
+Malformed number:	Неправильно записано число:
+A string is never closed	Не закрыты кавычки строки
+Single quotes hold one character	В одинарных кавычках должен быть один символ
+. Use straight quotes, like " or '	. Используйте прямые кавычки, такие как " или '
+. Names only take plain letters, digits and _	. В именах допустимы только латинские буквы, цифры и _
+I don't understand the character	Непонятный символ
+#define needs a name	У #define нет имени
+Missing ) in #define	Не хватает ) в #define
+belongs to the CCS compiler and this one takes XC8 C: #pragma config, TRISB, PORTBbits.RB0 and __delay_ms()	— из компилятора CCS, а здесь используется C для XC8: #pragma config, TRISB, PORTBbits.RB0 и __delay_ms()
+Missing #endif	Не хватает #endif
+Missing ) in macro	Не хватает ) в макросе
+Endless macro:	Бесконечный макрос:
+# goes before a macro argument	# ставится перед аргументом макроса
+the MPU6050 starts asleep and answers 0: write 0 to its register 0x6B to wake it	MPU6050 при включении спит и отвечает 0: запишите 0 в его регистр 0x6B, чтобы разбудить его
+starts as an analog pin, so it always reads 0. Make it digital with	при запуске работает как аналоговый вход, поэтому всегда читается 0. Сделайте его цифровым с помощью
+capture and compare are not simulated; PWM is	захват и сравнение не моделируются, а ШИМ моделируется
+has no clock, so its registers do not respond. Turn it on with	не имеет тактового сигнала, поэтому его регистры не отвечают. Включите его с помощью
+That task does not exist	Такой задачи нет
+xTaskCreate needs the name of a function	xTaskCreate требует имя функции
+is declared but has no body	объявлена, но не имеет тела
+Too many tasks: the simulator takes 16	Слишком много задач: симулятор допускает 16
+The task's variables do not fit in its stack	Переменные задачи не помещаются в её стек
+is still 1 when the interrupt ends, so it repeats forever. Serve it or set it to 0	всё ещё равен 1 при выходе из прерывания, поэтому оно повторяется бесконечно. Обработайте этот флаг или сбросьте его в 0
+The timer is set to count outside pulses, which is not simulated: choose the internal clock	Таймер настроен на счёт внешних импульсов, а это не моделируется: выберите внутренний тактовый сигнал
+An interrupt is on but there is no	Прерывание включено, но нет
+the real chip would restart	реальный микроконтроллер перезапустился бы
+In the simulator the ADC only triggers itself in free-running mode (ADTS = 0)	В симуляторе АЦП запускается сам только в режиме непрерывного преобразования (ADTS = 0)
+TXREG does not send: TXEN and SPEN are off	TXREG не передаёт: TXEN и SPEN выключены
+UDR0 does not send: TXEN0 is off in UCSR0B	UDR0 не передаёт: TXEN0 выключен в UCSR0B
+A character was lost: wait for the transmitter to be free (UDRE0 or TXIF) before writing the next	Потерян символ: дождитесь, пока передатчик освободится (UDRE0 или TXIF), и только потом пишите следующий
+timerBegin needs a frequency from 1 Hz to 80 MHz	timerBegin требует частоту от 1 Hz до 80 MHz
+This chip only has	У этого микроконтроллера только
+timers	таймера
+That timer does not exist: call timerBegin() first	Такого таймера нет: сначала вызовите timerBegin()
+timerAttachInterrupt needs the name of a function	timerAttachInterrupt требует имя функции
+The program needs setup() and loop(), or a main() function	Программе нужны setup() и loop() или функция main()
+This chip has no pin	У этого микроконтроллера нет вывода
+changes too many times for this time window. Put a delay() in the loop or shorten the window.	меняется слишком много раз для этого окна времени. Поставьте delay() в цикл или сократите окно.
+changes every	меняется каждые
+Is a delay() missing in the loop? It is drawn slower, with the same share of time high	Может быть, в цикле не хватает delay()? Сигнал нарисован медленнее, но с той же долей высокого уровня
+pinMode(pin, OUTPUT) is missing, so digitalWrite does not drive it	не хватает pinMode(pin, OUTPUT), поэтому digitalWrite им не управляет
+Serial.begin(9600) is missing in setup(); a real chip sends nothing without it	не хватает Serial.begin(9600) в setup(); без него реальный микроконтроллер ничего не отправит
+can only be an input on this chip	может быть только входом на этом микроконтроллере
+A null pointer was used	Использован нулевой указатель
+Wrote outside memory: check an array index	Запись за пределами памяти: проверьте индекс массива
+Read outside memory: check an array index	Чтение за пределами памяти: проверьте индекс массива
+That text is too long	Этот текст слишком длинный
+free() got something that did not come from malloc(), or that was already freed	free() получила то, что не выделяла malloc(), или то, что уже освобождено
+A text is missing its final zero	У текста нет завершающего нуля
+The index is before the start of the array	Индекс находится перед началом массива
+That pointer does not point to a GPIO port	Этот указатель не указывает на порт GPIO
+Too many nested calls: does a function call itself forever? Its base case has to stop it	Слишком много вложенных вызовов: может быть, функция бесконечно вызывает саму себя? Её должен остановить базовый случай
+index	индекс
+is outside the array, which goes from 0 to	вне массива, индексы которого идут от 0 до
+Division by zero	Деление на ноль
+The pointer does not point to a function	Указатель не указывает на функцию
+was used before it was created	— объект использован до его создания
+A String grew too large	Строка String стала слишком большой
+analogRead needs an analog pin:	analogRead требует аналоговый вывод:
+does nothing on this chip; write	ничего не делает на этом микроконтроллере; пишите
+attachInterrupt needs the name of a function	attachInterrupt требует имя функции
+On this chip only these pins have interrupts:	На этом микроконтроллере прерывания есть только у этих выводов:
+dacWrite only works on GPIO 25 and 26	dacWrite работает только на GPIO 25 и 26
+the DAC output is simulated as a PWM with that average	выход ЦАП моделируется как ШИМ с таким же средним значением
+Call ledcAttach(pin, frequency, bits) first	Сначала вызовите ledcAttach(pin, frequency, bits)
+LiquidCrystal needs 6 pins: (rs, en, d4, d5, d6, d7)	LiquidCrystal требует 6 выводов: (rs, en, d4, d5, d6, d7)
+Stepper needs 4 pins: Stepper(steps, p1, p2, p3, p4)	Stepper требует 4 вывода: Stepper(steps, p1, p2, p3, p4)
+AccelStepper takes DRIVER, FULL2WIRE, FULL4WIRE or HALF4WIRE	AccelStepper принимает DRIVER, FULL2WIRE, FULL4WIRE или HALF4WIRE
+AccelStepper needs its pins	AccelStepper требует указать выводы
+That pin can only be an input	Этот вывод может быть только входом
+Circuit sheet	Лист схемы
+Graphite	Графит
+Purple board	Фиолетовая плата
+Engineering pad	Тетрадь
+High contrast	Высокий контраст
+Line	Строка
+Program	Программа
+Pins	Выводы
+Dock to the right	Закрепить справа
+Float the window	Открепить окно
+Normal size	Обычный размер
+Enlarge	Увеличить
+Close	Закрыть
+Console	Консоль
+Step by step	По шагам
+Starter programs	Примеры программ
+Go to the line	Перейти к строке
+No errors	Ошибок нет
+Find and replace (Ctrl F)	Найти и заменить (Ctrl F)
+Smaller letters (Ctrl −)	Шрифт меньше (Ctrl −)
+Larger letters (Ctrl +)	Шрифт больше (Ctrl +)
+changes	замен
+Find	Найти
+Match case	Учитывать регистр
+Previous (Shift Enter)	Предыдущее (Shift Enter)
+Next (Enter)	Следующее (Enter)
+Replace with	Заменить на
+Replace	Заменить
+All	Все
+Program in C	Программа на C
+Send to the program	Отправить программе
+Send	Отправить
+What the program sends with Serial.println shows up here	Здесь появится то, что программа отправит через Serial.println
+unused	не используется
+input	вход
+output low	выход, низкий
+output high	выход, высокий
+Connect the chip and run the simulation	Подключите чип и запустите моделирование
+Link copied	Ссылка скопирована
+Open the program	Открыть программу
+Measure	Измерить
+Route again	Проложить заново
+Select the whole node	Выбрать весь узел
+Copy a link	Копировать ссылку
+By voltage	По напряжению
+Colour	Цвет
+Instrument	Прибор
+Chart. Drag to zoom; right click sets a cursor	График. Перетащите, чтобы приблизить; правый щелчок ставит курсор
+Karnaugh map	Карта Карно
+Phasor diagram	Векторная диаграмма
+from	от
+X axis	Ось X
+steps	шагов
+Too short to hear: use a window of at least 100 ms	Слишком коротко, чтобы услышать: задайте интервал не менее 100 ms
+Clear signals	Убрать сигналы
+Show all	Показать всё
+Hear the first signal	Прослушать первый сигнал
+Save the data (CSV)	Сохранить данные (CSV)
+Expression	Выражение
+Draw	Начертить
+Details	Подробности
+stopped by an error	остановлено из-за ошибки
+running	выполняется
+This part no longer exists	Этого компонента больше нет
+What it does	Назначение
+Move it while it runs	Меняйте во время работы
+Right now	Прямо сейчас
+Show on the instruments	Показать на приборах
+Values	Значения
+type a number like 4.7k, 100n or 12	введите число, например 4.7k, 100n или 12
+That part number is not in the database	Этого номера модели нет в базе
+Ideal. Choose…	Идеальный. Выбрать…
+Back to the ideal model	Вернуть идеальную модель
+Press a key…	Нажмите клавишу…
+None	Нет
+Voltage to ground	V относительно земли
+Joins	Соединяет
+Cable	Провод
+Arrange	Упорядочить
+Drag a segment to move it. Double click takes the whole node.	Перетащите участок, чтобы сдвинуть его. Двойной щелчок выделяет весь узел.
+parts	компонентов
+Turn into a block	Превратить в блок
+The net labels in the selection become its pins. The block goes to the Mine tab.	Метки цепей в выделении станут его выводами. Блок появится на вкладке «Мои».
+Create block	Создать блок
+Current flow	Движение тока
+Colour by voltage	Цвет по напряжению
+Voltage and current on every part	Напряжение и ток на каждом компоненте
+Names only, no values	Только имена, без значений
+Type a time like 20m or 1.5	Введите время, например 20m или 1.5
+Sheet	Лист
+Simulation	Моделирование
+Simulated time	Время моделирования
+Start already settled	Начать с установившегося режима
+What to show	Что показывать
+Cables	Провода
+Tidy every cable	Упорядочить все провода
+Review	Проверка
+No problems in this circuit	В этой схеме проблем нет
+is used by the browser or the sheet. Try another	— клавиша занята браузером или листом. Попробуйте другую
+was taken from	— клавиша снята с действия
+or	или
+Remove	Убрать
+cancel and go back to selecting	отменить и вернуться к выбору
+move the selection	двигать выделенное
+with the mouse, move the sheet	с мышью — двигать лист
+Fixed	Постоянные
+Restore the original keys	Вернуть исходные клавиши
+A key tied to a switch or button of your circuit wins over these shortcuts.	Клавиша, назначенная выключателю или кнопке в схеме, важнее этих сочетаний.
+Fold	Свернуть
+Unfold	Развернуть
+Guide	Подсказка
+What happens in this circuit?	Что происходит в этой схеме?
+Try	Попробуйте
+of	из
+Finish	Завершить
+Next	Далее
+Skip this step	Пропустить шаг
+You finished this lesson. The circuit is yours: change it and see what happens.	Урок пройден. Схема ваша: меняйте её и смотрите, что получится.
+Stay here	Остаться здесь
+Up next	Дальше
+Lessons	Уроки
+Basic ideas	Основные идеи
+When you select a part, its panel also explains what it does. Every example comes with an explanation and something to try.	Когда вы выбираете компонент, его панель тоже объясняет, что он делает. К каждому примеру есть объяснение и задание для пробы.
+Short lessons on the sheet that check every step, and the ideas behind them	Короткие уроки на листе с проверкой каждого шага и идеи, на которых они строятся
+They run as soon as they open, explain what happens, and you can change them	Запускаются сразу при открытии, объясняют, что происходит, и их можно менять
+Click a part and then the sheet	Щёлкните компонент, а затем лист
+Parts with a part number, a SPICE model and limits	Компоненты с номером модели, моделью SPICE и пределами
+The bare chip, no board: you give it power, ground and a program	Один чип без платы: питание, землю и программу добавляете вы
+They measure the selected part or the signals you tick	Измеряют выбранный компонент или отмеченные сигналы
+Click a key and press the new one. They are kept in this browser	Щёлкните клавишу и нажмите новую. Они хранятся в этом браузере
+Wiring, the limits of each part and program errors	Соединения, пределы каждого компонента и ошибки программы
+Claude sees your circuit, its readings and its program	Claude видит вашу схему, её измерения и программу
+There are problems	Есть проблемы
+Menu	Меню
+Go to the sheet (Esc)	К листу (Esc)
+Back	Назад
+Circuit name	Имя схемы
+Continue editing	Продолжить работу
+New circuit	Новая схема
+Open a file	Открыть файл
+First time here?	Вы здесь впервые?
+Keep learning	Продолжить обучение
+See lessons	Смотреть уроки
+Begin	Начать
+Start from one of these	Начните с одной из этих
+part	компонент
+Open it	Открыть
+Yes, delete	Да, удалить
+Saved in your account, so they show up on your other devices.	Хранятся в вашем аккаунте и доступны на других ваших устройствах.
+Here they are saved in this browser only. Download the important ones.	Здесь они хранятся только в этом браузере. Важные скачайте.
+Save this circuit	Сохранить эту схему
+Download .csim	Скачать .csim
+Nothing saved yet.	Пока ничего не сохранено.
+No example with those words in this topic.	В этой теме нет примера с такими словами.
+Find an example	Найти пример
+ngspice message	Сообщение ngspice
+All good	Всё в порядке
+The assistant only works when you open the simulator inside Claude while signed in.	Помощник работает, только если открыть симулятор внутри Claude, войдя в аккаунт.
+Why doesn't it work as I expect?	Почему она работает не так, как я ожидаю?
+Explain this circuit step by step	Объясни эту схему шаг за шагом
+What would you improve?	Что здесь можно улучшить?
+Your question	Ваш вопрос
+Type your question	Введите вопрос
+Thinking…	Думаю…
+Ask	Спросить
+The sheet is empty	Лист пуст
+Copied	Скопировано
+Circuit (.csim)	Схема (.csim)
+To open it here again, on any device	Чтобы снова открыть её здесь, на любом устройстве
+Whoever opens it sees your circuit and can edit their own copy	Кто откроет ссылку, увидит вашу схему и сможет менять свою копию
+Link of the circuit	Ссылка на схему
+It is long: some chats cut it. If that happens, send the .csim file.	Она длинная: некоторые чаты её обрезают. В таком случае отправьте файл .csim.
+Save in Projects	Сохранить в «Проекты»
+It stays in your account and on your other devices	Остаётся в вашем аккаунте и на других ваших устройствах
+It stays in this browser	Остаётся в этом браузере
+PNG image	Изображение PNG
+For a report or a deck, in the present theme	Для отчёта или презентации, в текущей теме
+SVG drawing	Рисунок SVG
+White background, sharp at any size	Белый фон, чёткий при любом размере
+SPICE netlist	Нетлист SPICE
+For LTspice, ngspice or KiCad	Для LTspice, ngspice или KiCad
+Bill of materials	Перечень элементов
+CSV table with quantities and values	Таблица CSV с количеством и значениями
+Copy as text	Копировать как текст
+The whole circuit on the clipboard	Вся схема в буфере обмена
+Theme	Тема
+Language	Язык
+Animation speed	Скорость анимации
+When pinching the screen	При щипке на экране
+Zoom the whole page	Масштабировать всю страницу
+Zoom only the circuit	Масштабировать только схему
+What the sheet shows	Что показывать на листе
+Drag from Parts	Перетащить из «Компонентов»
+places a part	ставит компонент
+Drag from a node	Потянуть от узла
+draws a cable that goes around parts	проводит провод в обход компонентов
+Click a cable	Щёлкнуть провод
+selects all of it; Delete removes it	выделяет его целиком; Delete удаляет
+Click a node again	Щёлкнуть узел ещё раз
+goes to the next cable that meets there	переходит к следующему проводу в этой точке
+Drag a segment	Перетащить участок
+moves it and keeps right angles	сдвигает его, сохраняя прямые углы
+Drop a part on a cable	Отпустить компонент на проводе
+puts it in series	включает его последовательно
+Drag on empty space	Потянуть по пустому месту
+selects an area; to the left it takes whatever it touches	выделяет область; влево — захватывает всё, чего касается
+Wheel	Колесо
+zooms the circuit	масштабирует схему
+Space and drag	Пробел и перетаскивание
+moves the sheet	двигает лист
+Right click	Правый щелчок
+opens the menu of what is there	открывает меню того, что под курсором
+Tap a part, then the sheet	Коснуться компонента, затем листа
+places it	ставит его
+Hold a part and drag	Удерживать компонент и тянуть
+takes it to the sheet	переносит его на лист
+draws a cable	проводит провод
+One finger on empty space	Один палец на пустом месте
+Pinch	Щипок
+zooms the whole page, or only the circuit if you choose so in Settings	масштабирует всю страницу или только схему, если так выбрано в «Настройках»
++ and −	+ и −
+zoom the circuit	масштабируют схему
+Tap a switch	Коснуться выключателя
+flips it	переключает его
+k thousand, M million, m milli, u micro, n nano, p pico	k тысяча, M миллион, m милли, u микро, n нано, p пико
+in a value: the next standard value (E12)	в поле значения: следующий стандартный номинал (E12)
+Programs are interpreted; the chip's machine code is not run. WiFi, Bluetooth and networking are not simulated. ICs use behavioural models with typical data. There is no PCB design.	Программы интерпретируются; машинный код чипа не выполняется. WiFi, Bluetooth и сеть не моделируются. Для микросхем используются поведенческие модели с типовыми данными. Проектирования печатных плат нет.
+See the lessons	Смотреть уроки
+Take the tour	Пройти обзор
+On a phone	На телефоне
+When writing a value	При вводе значения
+Limits	Ограничения
+Made with	Сделано на
+Rust, Leptos and ngspice (EEcircuit). JetBrains Mono typeface. GPL-3.0 licence.	Rust, Leptos и ngspice (EEcircuit). Шрифт JetBrains Mono. Лицензия GPL-3.0.
+Source code on GitHub	Исходный код на GitHub
+and	и
+licences	лицензии
+Made by you	Созданные вами
+Nothing by that name. If it is a part number, look in Real parts.	Ничего с таким именем. Если это номер модели, ищите в «Реальных компонентах».
+Go to Real parts	Открыть «Реальные компоненты»
+Mine	Мои
+all	все
+Comparison	Сравнение
+Chip	Чип
+Per pin	На вывод
+parts; type part of the number to narrow it down	компонентов; введите часть номера, чтобы сузить поиск
+Not here? Paste its SPICE model or load a library in the tabs above.	Нет в списке? Вставьте модель SPICE или загрузите библиотеку на вкладках выше.
+Choosing a part for	Выбор компонента для
+Cancel	Отмена
+Paste a model	Вставить модель
+My library	Моя библиотека
+Part number: 2N2222, IRF540…	Номер модели: 2N2222, IRF540…
+Part number	Номер модели
+Every maker	Все производители
+up to	до
+input up to	вход до
+Op-amps	Операционные усилители
+Regulators	Стабилизаторы
+Paste the maker's .model or .subckt, or open its file.	Вставьте .model или .subckt от производителя или откройте его файл.
+SPICE model	Модель SPICE
+Create part	Создать компонент
+Open file	Открыть файл
+If you have LTspice installed, load its files standard.dio, standard.bjt, standard.mos and standard.jft (lib/cmp folder). Any .lib with several .model lines works too.	Если у вас установлен LTspice, загрузите его файлы standard.dio, standard.bjt, standard.mos и standard.jft (папка lib/cmp). Подойдёт и любой .lib с несколькими строками .model.
+Those models belong to whoever publishes them: they stay in this browser and never go into your files or your account.	Эти модели принадлежат тем, кто их публикует: они остаются в этом браузере и не попадают ни в ваши файлы, ни в ваш аккаунт.
+ parts loaded	 компонентов загружено
+Load a file	Загрузить файл
+Yes, remove all	Да, убрать все
+Remove all	Убрать все
+Diodes	Диоды
+Schottky	Шоттки
+Zener	Стабилитроны
+LEDs	Светодиоды
+BJT	BJT
+MOSFET	MOSFET
+JFET	JFET
+Pause	Пауза
+Run	Запустить
+Moment of the simulation	Момент моделирования
+Some things need a look	Есть что проверить
+Export and download	Экспорт и скачивание
+Ask the assistant	Спросить помощника
+Real parts from manufacturers	Реальные компоненты производителей
+engine unavailable	движок недоступен
+solving…	расчёт…
+no result	нет результата
+Tap the sheet	Коснитесь листа
+Readings and values	Показания и значения
+Panels	Панели
+Area	Область
+ngspice could not start in this browser. You can draw but not simulate.	ngspice не запустился в этом браузере. Можно чертить, но не моделировать.
+Open Parts, tap one and then tap the sheet	Откройте «Компоненты», коснитесь одного из них, затем листа
+Open Parts and drag one onto the sheet to begin	Откройте «Компоненты» и перетащите один на лист, чтобы начать
+Starting ngspice…	Запуск ngspice…
+Start here	Начать здесь
+Stops the program at this moment and walks through it line by line, forwards or backwards. The circuit stays at the moment of each line.	Останавливает программу в этот момент и проходит её строка за строкой, вперёд или назад. Схема остаётся в моменте каждой строки.
+There are no variables yet	Переменных пока нет
+Tour	Обзор
+Skip	Пропустить
+Go to the first lesson	К первому уроку
+This circuit is already running	Эта схема уже работает
+Click the switch SW1 and watch the current stop and the LED go out. The moving dots are the current.	Щёлкните выключатель SW1 и посмотрите, как ток прекращается и светодиод гаснет. Движущиеся точки — это ток.
+Add parts	Добавьте компоненты
+Open Parts and drag one onto the sheet. Click it to change its value.	Откройте «Компоненты» и перетащите один на лист. Щёлкните его, чтобы изменить значение.
+Join them with wires	Соедините их проводами
+Drag from the dot of a pin to another one. The wire goes around the parts by itself, and everything is solved again.	Потяните от точки одного вывода к другому. Провод сам обходит компоненты, и всё рассчитывается заново.
+Select a part and open Instruments: oscilloscope, multimeter, Bode and nine more.	Выберите компонент и откройте «Приборы»: осциллограф, мультиметр, Боде и ещё девять.
+The rest is in the menu	Остальное — в меню
+Explained examples, microcontrollers with their programs and your projects. Learn has short lessons that check every step.	Примеры с объяснениями, микроконтроллеры с программами и ваши проекты. В «Обучении» — короткие уроки с проверкой каждого шага.
+Width of the window	Ширина окна
+Drag to change the width; double click to restore it	Перетащите, чтобы изменить ширину; двойной щелчок вернёт обычную
+Height of this part	Высота этой части
+LED and switch	Светодиод и переключатель
+Click the switch to open it	Щёлкните переключатель, чтобы разомкнуть его
+Voltage divider with load	Делитель напряжения с нагрузкой
+Watch the current split at the node	Посмотрите, как ток разделяется в узле
+RC charge and discharge	Заряд и разряд RC
+Select the capacitor to see its curve	Выделите конденсатор, чтобы увидеть его кривую
+Half-wave rectifier	Однополупериодный выпрямитель
+A diode and a smoothing capacitor	Диод и сглаживающий конденсатор
+Transistor switch	Транзистор как ключ
+A small base current drives the LED	Малый ток базы зажигает светодиод
+Inverting amplifier	Инвертирующий усилитель
+Gain of −4.7 with an op-amp	Усиление −4.7 на операционном усилителе
+555 blinker	Мигалка на 555
+Astable timer flashing an LED	Таймер в автоколебательном режиме мигает светодиодом
+Regulated 5 V supply	Стабилизированный источник на 5 V
+Bridge rectifier, filter and regulator	Мостовой выпрямитель, фильтр и стабилизатор
+Relay driving a lamp	Реле включает лампу
+A 5 V coil switches a 12 V load	Катушка на 5 V коммутирует нагрузку на 12 V
+Half adder	Полусумматор
+Click inputs A and B to toggle them	Щёлкайте входы A и B, чтобы переключать их
+Pulse S to set, R to reset	Подайте импульс на S для установки, на R для сброса
+2-bit counter	2-битный счётчик
+Two D flip-flops dividing the clock	Два D-триггера делят тактовую частоту
+Counter with display	Счётчик с индикатором
+Counts 0 to F on a hex display	Считает от 0 до F на шестнадцатеричном индикаторе
+ATmega328P: blink	ATmega328P: мигание
+The bare chip on 5 V flashes an LED on pin 13	Сам микроконтроллер на 5 V мигает светодиодом на выводе 13
+ATmega328P: knob and servo	ATmega328P: ручка и сервопривод
+Move the potentiometer slider, the servo follows	Двигайте движок потенциометра, и сервопривод следует за ним
+ATmega328P: distance alarm	ATmega328P: сигнализация расстояния
+Slide the distance under 30 cm and the LED lights	Уменьшите расстояние до значения ниже 30 cm, и светодиод загорится
+ATmega328P: fade with PWM	ATmega328P: плавная яркость с ШИМ
+analogWrite dims an LED; put pin 9 on the scope	analogWrite меняет яркость светодиода; посмотрите вывод 9 на осциллографе
+ATtiny85: plain C	ATtiny85: чистый C
+No Arduino functions: DDRB, PORTB and main()	Без функций Arduino: DDRB, PORTB и main()
+ESP32: temperature	ESP32: температура
+A TMP36 on GPIO34; the LED lights above 30 °C	TMP36 на GPIO34; светодиод загорается выше 30 °C
+STM32F103: blink	STM32F103: мигание
+The 48-pin chip on 3.3 V toggles PC13	Микроконтроллер с 48 выводами на 3.3 V переключает PC13
+Keeps a fixed voltage between its terminals, however much current is drawn. Use it to feed the circuit; the long line is +.	Держит постоянное напряжение между своими выводами, какой бы ток ни потреблялся. Используйте его для питания схемы; длинная линия — это +.
+Like the DC source but with internal resistance: draw a lot of current and its voltage drops, as in a real cell.	Как источник DC, но с внутренним сопротивлением: при большом токе его напряжение падает, как у настоящей батареи.
+Gives a voltage relative to ground with a single terminal. Handy to feed several chips without wires all over the sheet.	Даёт напряжение относительно земли через один вывод. Удобно питать несколько микросхем без проводов по всему листу.
+Pushes a fixed current and sets whatever voltage that takes. It needs a closed path: left open, its voltage shoots up.	Создаёт постоянный ток и устанавливает такое напряжение, какое для этого нужно. Ему нужен замкнутый путь: без него напряжение резко растёт.
+A voltage that swings as a sine. Its amplitude is the peak, not the RMS value: 170 V peak is about 120 V RMS.	Напряжение, которое меняется по синусоиде. Амплитуда — это пиковое значение, а не RMS: пик 170 V — это около 120 V RMS.
+Jumps between two voltages. The duty cycle is the share of time it stays high; that is how PWM works.	Скачет между двумя напряжениями. Коэффициент заполнения — это доля времени на высоком уровне; так работает ШИМ.
+Rises and falls in straight lines. Good to see how a circuit answers to every voltage, one after another.	Растёт и падает по прямым линиям. Удобно смотреть, как схема отвечает на все напряжения по очереди.
+Its voltage comes from a formula you write, using time or other voltages of the circuit.	Напряжение задаётся формулой, которую пишете вы; в ней можно использовать время и другие напряжения схемы.
+The 0 V point. Every voltage is measured against it, so each circuit needs at least one ground.	Точка 0 V. Все напряжения измеряются относительно неё, поэтому в каждой схеме нужна хотя бы одна земля.
+Two labels with the same name are connected even with no wire between them. They keep the drawing clean.	Две метки с одинаковым именем соединены, даже если между ними нет провода. Они помогают сохранить схему аккуратной.
+Marks a node so the instruments can measure it. It draws no current and does not change the circuit.	Отмечает узел, чтобы приборы могли его измерить. Не потребляет ток и не меняет схему.
+Its output is a voltage equal to the input times a gain. It models an ideal amplifier.	На выходе — напряжение, равное входному, умноженному на коэффициент усиления. Это модель идеального усилителя.
+Its output is a current proportional to the input voltage. That is how a transistor is modelled for small signals.	На выходе — ток, пропорциональный входному напряжению. Так моделируют транзистор для малых сигналов.
+Limits current. It follows V = R · I: at the same voltage, twice the resistance lets half the current through. It turns energy into heat, so check its power in watts.	Ограничивает ток. Подчиняется закону V = R · I: при том же напряжении вдвое большее сопротивление пропускает вдвое меньший ток. Превращает энергию в тепло, поэтому проверяйте его мощность в ваттах.
+Stores charge. Its voltage cannot jump: it charges little by little through a resistor, in a time τ = R · C. In DC, once charged, it lets no current through.	Накапливает заряд. Его напряжение не может измениться скачком: он заряжается постепенно через резистор, за время τ = R · C. На постоянном токе заряженный конденсатор ток не пропускает.
+A large capacitor with polarity: + goes to the higher voltage. Reversed, it is damaged. Used to filter supplies.	Конденсатор большой ёмкости с полярностью: + подключают к более высокому напряжению. При обратном включении он портится. Используется для фильтрации питания.
+Stores energy in a magnetic field. Its current cannot jump: cut it and it makes a voltage spike. That is why motors and relays get a diode.	Накапливает энергию в магнитном поле. Его ток не может измениться скачком: если его разорвать, возникает выброс напряжения. Поэтому к двигателям и реле ставят диод.
+A resistor with a knob. Between its ends the value is fixed; the middle terminal splits the voltage by position. Used as an adjustable divider.	Резистор с ручкой. Между крайними выводами сопротивление постоянно; средний вывод делит напряжение в зависимости от положения. Используется как регулируемый делитель.
+Its resistance falls as temperature rises. Put it in a voltage divider to read it with a microcontroller.	Его сопротивление падает с ростом температуры. Включите его в делитель напряжения, чтобы читать микроконтроллером.
+Its resistance falls with more light. Put it in a voltage divider to tell day from night.	Его сопротивление падает, когда света больше. Включите его в делитель напряжения, чтобы отличать день от ночи.
+Changes the level of an AC voltage by its turns ratio and isolates both sides. It does not work with DC.	Меняет величину переменного напряжения по отношению числа витков и изолирует обе стороны. На постоянном токе не работает.
+Vibrates at a very exact frequency. It sets the pace of clocks and microcontrollers.	Колеблется с очень точной частотой. Задаёт ритм часам и микроконтроллерам.
+Opens when the current goes over its rating, to protect the rest. It goes in series, right at the supply.	Размыкает цепь, когда ток превышает номинал, и защищает остальное. Включается последовательно, сразу после питания.
+Opens or closes the path of the current. Click it while the circuit runs.	Размыкает или замыкает путь тока. Щёлкайте его, пока схема работает.
+Conducts only while pressed. With a microcontroller add a pull-up or pull-down resistor, so the pin is never left floating.	Проводит, только пока нажата. С микроконтроллером добавьте резистор pull-up или pull-down, чтобы вывод никогда не оставался неподключённым.
+Sends a common terminal to one of two paths. Use it to choose between two sources or two loads.	Соединяет общий вывод с одним из двух путей. Используйте его для выбора между двумя источниками или двумя нагрузками.
+16 keys in 4 rows and 4 columns. The chip drives one row at a time and reads which column answers, so 8 pins are enough.	16 клавиш: 4 строки и 4 столбца. Микроконтроллер по очереди включает строки и читает, какой столбец ответил, поэтому хватает 8 выводов.
+A switch that flips by itself at the moment you set. Use it to see what happens when something is connected or cut.	Переключатель, который срабатывает сам в заданный вами момент. Используйте его, чтобы увидеть, что происходит при подключении или отключении.
+A coil moves a contact: a small current controls a large load, and both circuits stay isolated. Put a diode across the coil.	Катушка двигает контакт: малый ток управляет большой нагрузкой, а обе цепи остаются изолированными. Поставьте диод параллельно катушке.
+Lets current through in one direction only, the way the triangle points. While conducting it keeps about 0.7 V.	Пропускает ток только в одну сторону, туда, куда указывает треугольник. Когда проводит, на нём остаётся около 0.7 V.
+A diode that drops only about 0.3 V and switches very fast. Used in switching supplies and with PWM motors.	Диод, на котором падает всего около 0.3 V и который переключается очень быстро. Используется в импульсных источниках и с двигателями на ШИМ.
+Connected in reverse, it holds a fixed voltage across itself. It needs a series resistor to limit its current.	При обратном включении держит на себе постоянное напряжение. Ему нужен последовательный резистор, ограничивающий ток.
+A diode that gives light. It drops 2 to 3 V depending on colour and does not limit its own current: always add a resistor. For 10 mA, R = (Vsupply − Vled) / 0.01.	Диод, который светит. На нём падает от 2 до 3 V в зависимости от цвета, и сам он не ограничивает свой ток: всегда ставьте резистор. Для 10 mA R = (Vsupply − Vled) / 0.01.
+Four diodes that turn AC into pulses of a single direction, using both halves of the wave. You lose the drop of two diodes.	Четыре диода, которые превращают переменный ток в импульсы одного направления, используя обе полуволны. Теряется падение на двух диодах.
+A small base current lets a large one flow from collector to emitter. As a switch it sits between the load and ground, and the base always needs a resistor.	Малый ток базы позволяет большому току идти от коллектора к эмиттеру. Как ключ он стоит между нагрузкой и землёй, а базе всегда нужен резистор.
+The mirror of the NPN: it conducts when the base is below the emitter. As a switch it sits between the supply and the load.	Зеркальный вариант NPN: проводит, когда напряжение базы ниже, чем у эмиттера. Как ключ он стоит между питанием и нагрузкой.
+A voltage-controlled switch: it conducts when the gate is above the source by more than its threshold. The gate takes almost no current. It sits between the load and ground.	Ключ, управляемый напряжением: проводит, когда напряжение затвора выше, чем у истока, больше чем на порог. Затвор почти не потребляет ток. Стоит между нагрузкой и землёй.
+Conducts when the gate is below the source. Used to cut the supply on the positive side.	Проводит, когда напряжение затвора ниже, чем у истока. Используется для отключения питания со стороны плюса.
+A transistor that conducts with no gate voltage and closes as the gate is reverse biased. Its input takes almost no current, so it suits weak signals.	Транзистор, который проводит без напряжения на затворе и закрывается при обратном смещении затвора. Его вход почти не потребляет ток, поэтому он подходит для слабых сигналов.
+A diode with a trigger: a gate pulse turns it on, and it stays on until the current falls almost to zero.	Диод с управлением: импульс на управляющем электроде включает его, и он остаётся включённым, пока ток не упадёт почти до нуля.
+Like two SCRs in opposite directions: once triggered it conducts both ways. It is the heart of a light dimmer.	Как два тиристора, включённых навстречу: после отпирания проводит в обе стороны. Это основа регулятора яркости света.
+Multiplies the difference between its two inputs enormously. With feedback to the − input it moves its output until both are equal. It cannot go beyond its supply.	Огромно усиливает разность между двумя входами. С обратной связью на вход − меняет выход, пока входы не сравняются. Выход не может выйти за пределы питания.
+Compares two voltages and says which is higher: the output goes to one end or the other.	Сравнивает два напряжения и показывает, какое выше: выход уходит к одному краю или к другому.
+A timer. It flips its output when a capacitor's voltage crosses 1/3 and 2/3 of the supply. Two resistors and a capacitor make it an oscillator.	Таймер. Переключает выход, когда напряжение конденсатора пересекает 1/3 и 2/3 питания. С двумя резисторами и конденсатором получается генератор.
+Delivers a fixed voltage even if the input varies. The input must be about 2 V higher, and the excess becomes heat.	Даёт постоянное напряжение, даже если вход меняется. Вход должен быть примерно на 2 V выше, а излишек превращается в тепло.
+A regulator that keeps 1.25 V between its output and its adjust pin. Two resistors set the voltage: 1.25 · (1 + R2/R1).	Стабилизатор, который держит 1.25 V между выходом и выводом регулировки. Напряжение задают два резистора: 1.25 · (1 + R2/R1).
+An LED turns on a phototransistor inside the chip. The signal travels as light, so the two sides never touch electrically.	Светодиод открывает фототранзистор внутри микросхемы. Сигнал передаётся светом, поэтому две стороны электрически не связаны.
+Seven switches to ground for loads a chip cannot drive alone: relays, stepper motors, LED strips. It already has protection diodes.	Семь ключей на землю для нагрузок, с которыми микроконтроллер сам не справится: реле, шаговые двигатели, светодиодные ленты. Защитные диоды уже внутри.
+Two H-bridges: turns a motor both ways from a chip's signals. EN enables it, or sets the speed with PWM.	Два H-моста: вращают двигатель в обе стороны по сигналам микроконтроллера. EN включает его или задаёт скорость с помощью ШИМ.
+A 0 or a 1 you change with a click. Use it as an input to try your gates.	0 или 1, которые меняются щелчком. Используйте как вход, чтобы проверять логические элементы.
+Alternates between 0 and 1 at a steady pace. It sets the step of flip-flops, counters and registers.	Чередует 0 и 1 в постоянном ритме. Задаёт такт триггерам, счётчикам и регистрам.
+Gives a number from 0 to F on four wires, from the least to the most significant bit.	Даёт число от 0 до F на четырёх проводах, от младшего бита к старшему.
+Repeats its input. Used to give more current or to separate two parts of the circuit.	Повторяет свой вход. Используется, чтобы дать больше тока или разделить две части схемы.
+Inverts: 0 gives 1, and 1 gives 0.	Инвертирует: 0 даёт 1, а 1 даёт 0.
+Gives 1 only when every input is 1. It is the logical “and”, a multiplication of bits.	Даёт 1, только когда все входы равны 1. Это логическое «И», умножение битов.
+Gives 1 when at least one input is 1. It is the logical “or”.	Даёт 1, когда хотя бы один вход равен 1. Это логическое «ИЛИ».
+An inverted AND: gives 0 only when every input is 1. Any logic circuit can be built from NANDs alone.	Инвертированный AND: даёт 0, только когда все входы равны 1. Из одних NAND можно построить любую логическую схему.
+An inverted OR: gives 1 only when every input is 0. It is also enough by itself to build any logic.	Инвертированный OR: даёт 1, только когда все входы равны 0. Его одного тоже достаточно для построения любой логики.
+Gives 1 when the inputs differ. It adds two bits without the carry.	Даёт 1, когда входы разные. Складывает два бита без переноса.
+Gives 1 when the inputs match. Used to compare bits.	Даёт 1, когда входы одинаковые. Используется для сравнения битов.
+An inverter with two thresholds: one going up and another going down. It cleans slow or noisy signals.	Инвертор с двумя порогами: один при росте сигнала, другой при спаде. Очищает медленные или зашумлённые сигналы.
+Stores one bit. On the rising edge of the clock it copies D to Q, and holds it until the next edge.	Хранит один бит. По фронту тактового сигнала копирует D в Q и держит его до следующего фронта.
+Stores one bit. On each edge: J sets it, K clears it, and with both at 1 it toggles.	Хранит один бит. По каждому фронту: J устанавливает 1, K сбрасывает в 0, а если оба равны 1, состояние меняется на противоположное.
+With T at 1 it toggles on every edge, so it divides the clock frequency by two.	При T = 1 переключается по каждому фронту, поэтому делит тактовую частоту на два.
+A one-bit memory with no clock: S sets it and R clears it. Do not activate both at once.	Память на один бит без тактового сигнала: S устанавливает 1, а R сбрасывает в 0. Не включайте оба сразу.
+Adds one on every clock edge and shows the count on 4 bits, from 0 to 15. The up/down one can also subtract.	Прибавляет один по каждому фронту тактового сигнала и выдаёт счёт 4 битами, от 0 до 15. Реверсивный счётчик умеет и вычитать.
+Four flip-flops on the same clock: it stores a 4-bit number.	Четыре триггера с общим тактовым сигналом: хранит 4-битное число.
+On each edge it moves the bits one place and takes in a new one. It turns serial data into parallel: 3 pins control 8 outputs.	По каждому фронту сдвигает биты на одно место и принимает новый. Превращает последовательные данные в параллельные: 3 вывода управляют 8 выходами.
+Chooses which input reaches the output, according to the select bits. It is a selector controlled by numbers.	Выбирает, какой вход пройдёт на выход, по битам выбора. Это переключатель, которым управляют числа.
+Takes a number and activates only the matching output. Used to select a chip or a memory position.	Принимает число и включает только соответствующий выход. Используется для выбора микросхемы или ячейки памяти.
+Adds two 4-bit numbers and a carry in. The carry out tells you when the result did not fit.	Складывает два 4-битных числа и входной перенос. Выходной перенос показывает, что результат не поместился.
+Tells whether A is greater than, equal to or less than B.	Показывает, A больше, равно или меньше B.
+Turns a digit from 0 to 9 into the seven segments that must light up to show it.	Превращает цифру от 0 до 9 в семь сегментов, которые нужно зажечь, чтобы её показать.
+With its enable off, the output is disconnected. That lets several circuits share one wire, one at a time.	Когда разрешение снято, выход отключён. Так несколько схем могут по очереди использовать один провод.
+Turns a 4-bit number into a voltage. Each step is 1/16 of the reference voltage.	Превращает 4-битное число в напряжение. Каждая ступень равна 1/16 опорного напряжения.
+The calculator of a processor: adds, subtracts and does logic with two numbers. OP picks the operation.	Калькулятор процессора: складывает, вычитает и выполняет логические операции над двумя числами. OP выбирает операцию.
+Stores 16 numbers of 4 bits. The address picks one; with WE at 1 it writes on the clock edge. It forgets when powered off.	Хранит 16 чисел по 4 бита. Адрес выбирает одно; при WE = 1 запись идёт по фронту тактового сигнала. Без питания всё забывает.
+16 numbers of 8 bits that you write and that never change while running. Holds a program or a table.	16 чисел по 8 бит, которые пишете вы и которые не меняются во время работы. Хранит программу или таблицу.
+Shows whether a wire is at 0 or 1. It does not affect the circuit.	Показывает, 0 или 1 на проводе. Не влияет на схему.
+Shows the number on four wires as a digit from 0 to F.	Показывает число с четырёх проводов как цифру от 0 до F.
+Seven LEDs shaped like an 8. Each segment needs its own resistor, or a decoder to drive them.	Семь светодиодов в форме цифры 8. Каждому сегменту нужен свой резистор или дешифратор, который ими управляет.
+Adds or subtracts signals. Subtracting the output from the reference gives the error of a control loop.	Складывает или вычитает сигналы. Если из задания вычесть выход, получится ошибка контура управления.
+Multiplies the signal by a number K.	Умножает сигнал на число K.
+Accumulates its input over time: with a constant input, the output ramps up.	Накапливает вход во времени: при постоянном входе выход растёт линейно.
+A system that responds gradually: it reaches 63.2 % in a time τ and is almost there after 5τ. An RC filter or a motor behaves this way.	Система, которая реагирует постепенно: достигает 63.2 % за время τ и почти конечного значения за 5τ. Так ведут себя RC-фильтр и двигатель.
+A system that can oscillate. ωn says how fast and ζ how damped: below 1 it overshoots, at 1 or more it does not.	Система, которая может колебаться. ωn показывает, насколько она быстрая, а ζ — насколько сильно затухание: при ζ меньше 1 есть перерегулирование, при 1 и больше его нет.
+Write the coefficients of your H(s), highest power first, and see its response in time or in Bode.	Запишите коэффициенты вашей H(s), начиная со старшей степени, и посмотрите отклик во времени или на диаграмме Боде.
+Corrects the error in three ways: Kp by how much is missing, Ki by what has built up and Kd by how fast it changes. Ki removes the final error; too much makes it oscillate.	Исправляет ошибку тремя способами: Kp — по тому, сколько не хватает, Ki — по накопленному, Kd — по скорости изменения. Ki убирает конечную ошибку; слишком большой вызывает колебания.
+Clips the signal at a maximum and a minimum, like an actuator that can give no more.	Ограничивает сигнал максимумом и минимумом, как исполнительное устройство, которое больше дать не может.
+Delivers the same signal, only later. Delays make control loops unstable.	Выдаёт тот же сигнал, но позже. Задержки делают контуры управления неустойчивыми.
+Jumps from one value to another at the moment you choose. It is the classic test of how a system responds.	Скачком переходит от одного значения к другому в выбранный момент. Это классическая проверка того, как реагирует система.
+The chip of the Arduino Uno, without the board. It needs 5 V on VCC, ground on GND and your program. Each pin gives 40 mA at most.	Микроконтроллер платы Arduino Uno, без самой платы. Ему нужны 5 V на VCC, земля на GND и ваша программа. Каждый вывод даёт не больше 40 mA.
+The chip of the Arduino Mega: 86 input and output pins, 16 analog inputs and 6 timers. For projects with many connections.	Микроконтроллер платы Arduino Mega: 86 выводов ввода-вывода, 16 аналоговых входов и 6 таймеров. Для проектов с большим числом соединений.
+Classic 40-pin AVR chips. They are mostly programmed with registers, whose names differ a little from the ATmega328P's.	Классические микроконтроллеры AVR с 40 выводами. Обычно их программируют через регистры, имена которых немного отличаются от ATmega328P.
+An 8-pin chip for small projects: 5 usable pins, 3 of them analog.	Микроконтроллер с 8 выводами для небольших проектов: доступно 5 выводов, 3 из них аналоговые.
+A 40-pin PIC common in courses. Programmed in C with XC8: TRIS picks input or output and PORT reads or writes.	PIC с 40 выводами, часто встречается на занятиях. Программируется на C в XC8: TRIS выбирает вход или выход, а PORT читает или пишет.
+Like the 877A, with 14 analog inputs. Its pins start as analog: write ANSEL = 0 and ANSELH = 0 to use them as digital.	Как 877A, но с 14 аналоговыми входами. При запуске его выводы аналоговые: запишите ANSEL = 0 и ANSELH = 0, чтобы использовать их как цифровые.
+An 18-pin PIC with no analog converter. Write CMCON = 7 to use RA0 to RA3 as digital.	PIC с 18 выводами без АЦП. Запишите CMCON = 7, чтобы использовать RA0–RA3 как цифровые.
+A 40-pin PIC with more memory. Write to LAT and read from PORT. ADCON1 = 0x0F makes every pin digital.	PIC с 40 выводами и большей памятью. Пишите в LAT, а читайте из PORT. ADCON1 = 0x0F делает все выводы цифровыми.
+A 240 MHz chip with WiFi in real life; WiFi is not simulated here. It works at 3.3 V: 5 V on a pin damages it.	Микроконтроллер на 240 MHz, в реальности с WiFi; здесь WiFi не моделируется. Работает на 3.3 V: 5 V на выводе его повредят.
+A newer ESP32 with more pins and 20 analog inputs. It works at 3.3 V.	Более новый ESP32: больше выводов и 20 аналоговых входов. Работает на 3.3 V.
+A small, cheap, single-core ESP32. It works at 3.3 V.	Маленький и дешёвый одноядерный ESP32. Работает на 3.3 V.
+The ESP32's predecessor: fewer pins and a single analog input. It works at 3.3 V.	Предшественник ESP32: меньше выводов и один аналоговый вход. Работает на 3.3 V.
+The ARM chip of the Blue Pill board. Before using a port you must turn on its clock in RCC. It works at 3.3 V.	Микроконтроллер ARM с платы Blue Pill. Перед использованием порта нужно включить его тактирование в RCC. Работает на 3.3 V.
+The ARM chip of the Black Pill board, faster than the F103. Its pins are set up with MODER. It works at 3.3 V.	Микроконтроллер ARM с платы Black Pill, быстрее, чем F103. Его выводы настраиваются через MODER. Работает на 3.3 V.
+The chip of the Raspberry Pi Pico: two cores and 30 pins. It works at 3.3 V.	Микроконтроллер платы Raspberry Pi Pico: два ядра и 30 выводов. Работает на 3.3 V.
+Measures acceleration and rotation on three axes, over I²C. Still and flat it reads 1 g on Z, which is gravity. It starts asleep: wake it first.	Измеряет ускорение и вращение по трём осям, по I²C. Неподвижный и ровно лежащий, показывает 1 g по Z — это сила тяжести. При включении спит: сначала разбудите его.
+Measures pressure and temperature over I²C. Altitude is worked out from the pressure.	Измеряет давление и температуру по I²C. По давлению вычисляют высоту.
+A clock that keeps time and date even when the chip is off. Read over I²C; it stores its numbers in BCD.	Часы, которые хранят время и дату, даже когда микроконтроллер выключен. Читаются по I²C; числа хранят в BCD.
+Gives a voltage that follows temperature: 750 mV at 25 °C and 10 mV more per degree.	Даёт напряжение, которое зависит от температуры: 750 mV при 25 °C и ещё 10 mV на каждый градус.
+Sends temperature and humidity over one wire. Read it with its library, no more than once every 2 seconds.	Передаёт температуру и влажность по одному проводу. Читайте его с помощью библиотеки, не чаще одного раза в 2 секунды.
+Gives a voltage that follows soil moisture. Read it with an analog input.	Даёт напряжение, которое зависит от влажности почвы. Читайте его аналоговым входом.
+Gives more voltage the more gas it detects. A real one must warm up before it measures well.	Даёт тем больше напряжения, чем больше газа обнаружит. Настоящему датчику нужно прогреться, чтобы измерять точно.
+Measures distance with ultrasound: pulse TRIG, and ECHO stays high for as long as the echo took. Centimetres = microseconds / 58.	Измеряет расстояние ультразвуком: подайте импульс на TRIG, и ECHO останется на высоком уровне столько, сколько шло эхо. Сантиметры = микросекунды / 58.
+Goes high when it detects something warm moving, such as a person.	Переходит на высокий уровень, когда замечает движение чего-то тёплого, например человека.
+Detects something in front of it by the reflection of infrared light.	Замечает предмет перед собой по отражению инфракрасного света.
+A button that works at the touch of a finger. It gives a clean digital signal.	Кнопка, которая срабатывает от касания пальца. Даёт чистый цифровой сигнал.
+Two potentiometers, one per axis, and a button. At the centre each axis gives half the voltage.	Два потенциометра, по одному на ось, и кнопка. В центре каждая ось даёт половину напряжения.
+Normally open push button: it conducts only while pressed. In control panels it is the start button.	Нормально разомкнутая кнопка: проводит, только пока нажата. На щитах управления это кнопка «Пуск».
+Normally closed push button: it conducts until pressed. In control panels it is the stop button.	Нормально замкнутая кнопка: проводит, пока её не нажмут. На щитах управления это кнопка «Стоп».
+Pressing it cuts the circuit and it stays that way until released on purpose. It goes in series with all the control wiring.	При нажатии размыкает цепь и остаётся так, пока её специально не отпустят. Включается последовательно со всей цепью управления.
+A switch pressed by a machine when it reaches a given position.	Переключатель, на который нажимает машина, когда доходит до заданного положения.
+Closes its contact some time after being energised. Used to start things one after another.	Замыкает контакт через некоторое время после подачи питания. Используется, чтобы запускать устройства по очереди.
+Closes when energised and waits some time to open once power is removed.	Замыкается при подаче питания и размыкается через некоторое время после его снятия.
+A panel light showing that something is on. It runs at the control voltage.	Лампа на щите, которая показывает, что что-то включено. Работает от напряжения цепи управления.
+A large relay for motors: three power contacts and an auxiliary one, used to latch itself on.	Большое реле для двигателей: три силовых контакта и один вспомогательный, который используют для самоподхвата.
+Three equal voltages 120° apart. It is how industry is fed.	Три равных напряжения со сдвигом 120°. Так питается промышленность.
+A three-phase load with a resistance and a coil per phase, as the mains sees it. Its rotation is not simulated.	Трёхфазная нагрузка с резистором и катушкой в каждой фазе, какой её видит сеть. Вращение не моделируется.
+Three LEDs in one: red, green and blue. Mixing their brightness gives any colour. Each needs its own resistor.	Три светодиода в одном: красный, зелёный и синий. Смешивая их яркость, можно получить любой цвет. Каждому нужен свой резистор.
+An incandescent bulb: it glows with the power it receives. Works on DC and AC.	Лампа накаливания: светит в зависимости от получаемой мощности. Работает на постоянном и переменном токе.
+Eight LEDs in a row to show a level. Each needs its own resistor.	Восемь светодиодов в ряд для показа уровня. Каждому нужен свой резистор.
+Colour LEDs that take orders over a single wire. Each keeps its own data and passes the rest along.	Цветные светодиоды, которые получают команды по одному проводу. Каждый берёт свои данные и передаёт остальные дальше.
+A display of 16 characters by 2 lines, connected with 6 wires. Contrast is set on V0.	Экран на 16 символов и 2 строки, подключается 6 проводами. Контраст задаётся на V0.
+The same 16×2 display with an I²C adapter: it only needs SDA and SCL. Its address is usually 0x27.	Тот же экран 16×2 с адаптером I²C: нужны только SDA и SCL. Его адрес обычно 0x27.
+A 128×64 dot display over I²C. You draw in memory and then send it all with display().	Экран 128×64 точек по I²C. Вы рисуете в памяти, а затем отправляете всё сразу через display().
+A motor that goes to an angle and stays there. The angle comes from the width of a pulse, about 1 to 2 ms, repeated every 20 ms.	Двигатель, который поворачивается на угол и остаётся там. Угол задаёт ширина импульса, примерно от 1 до 2 ms, который повторяется каждые 20 ms.
+Turns according to its voltage. It draws far more current when starting: a chip's pin cannot move it, so use a transistor and a diode.	Вращается в зависимости от напряжения. При пуске потребляет намного больше тока: вывод микроконтроллера с ним не справится, поэтому используйте транзистор и диод.
+Moves in exact steps as its two coils are energised in order. It needs an H-bridge per coil.	Движется точными шагами, когда питание подаётся на две его обмотки по порядку. Нужен H-мост на каждую обмотку.
+A small geared stepper. Driven by a ULN2003, activating four phases in order.	Маленький шаговый двигатель с редуктором. Управляется через ULN2003, который включает четыре фазы по порядку.
+Sounds when given voltage. With a microcontroller you can play notes with tone().	Звучит, когда на него подано напряжение. С микроконтроллером можно играть ноты через tone().
+Turns the signal into sound. It has only a few ohms, so it draws a lot of current. Listen to it with the oscilloscope's speaker button.	Превращает сигнал в звук. Его сопротивление всего несколько ом, поэтому он потребляет большой ток. Послушайте его кнопкой с динамиком в осциллографе.
+Measures the voltage between two points. Connect it in parallel, without opening the circuit.	Измеряет напряжение между двумя точками. Подключайте его параллельно, не разрывая цепь.
+Measures the current through it. Connect it in series: open the circuit and put it in between. In parallel it is a short circuit.	Измеряет ток, который через него проходит. Подключайте его последовательно: разорвите цепь и вставьте его в разрыв. При параллельном включении это короткое замыкание.
+Measures power: it combines the load's voltage with the current through it.	Измеряет мощность: объединяет напряжение нагрузки и ток через неё.
+Text to explain your circuit. It connects to nothing.	Текст для пояснений к вашей схеме. Ни к чему не подключается.
+The source pushes current through the switch, the resistor and the LED, and back through ground. The LED keeps about 2 V and the resistor the rest: (9 − 2) / 330 gives about 21 mA.	Источник толкает ток через переключатель, резистор и светодиод и обратно через землю. На светодиоде остаётся около 2 V, а на резисторе — остальное: (9 − 2) / 330 даёт около 21 mA.
+Change R1 to 1k and watch the current and the brightness fall.	Измените R1 на 1k и посмотрите, как падают ток и яркость.
+R1 and R2 share the 12 V. Alone they would give 8.25 V in the middle, but R3 takes current from that point and pulls it down to 7.2 V. That is called loading the divider.	R1 и R2 делят между собой 12 V. Без R3 в середине было бы 8.25 V, но R3 забирает ток из этой точки и снижает напряжение до 7.2 V. Это называется нагрузить делитель.
+Raise R3 to 1M: it draws almost nothing and the voltage goes back to 8.25 V.	Увеличьте R3 до 1M: он почти не потребляет ток, и напряжение возвращается к 8.25 V.
+Two sources feed the same resistor, R3. With superposition you work out what each gives on its own and add them: 6 V from V1 plus 1.5 V from V2.	Два источника питают один резистор, R3. По методу наложения вы считаете, что даёт каждый отдельно, и складываете: 6 V от V1 плюс 1.5 V от V2.
+Set V2 to 0 and check that only the 6 V remain.	Установите V2 в 0 и убедитесь, что остаются только 6 V.
+Seen from R4, everything else behaves as a single 8 V source with 3 kΩ in series. That is the Thévenin equivalent.	Со стороны R4 всё остальное ведёт себя как один источник 8 V с последовательным сопротивлением 3 kΩ. Это эквивалентная схема Тевенина.
+Try R4 at 1k, 3k and 10k and note its power: it peaks at 3k, the same as the internal resistance.	Попробуйте R4 на 1k, 3k и 10k и запишите его мощность: она максимальна при 3k, то есть при сопротивлении, равном внутреннему.
+Two dividers side by side, with the voltmeter reading the difference. When both branches split alike it reads zero. This is how resistances are measured very precisely.	Два делителя рядом, а вольтметр показывает разность между ними. Когда обе ветви делят одинаково, он показывает ноль. Так измеряют сопротивления с очень высокой точностью.
+Set R4 to 2k and the bridge is balanced.	Установите R4 на 2k, и мост уравновесится.
+The square wave charges and discharges the capacitor through R1. In a time τ = R · C = 1 ms it reaches 63 %, and after 5 ms it is almost done.	Меандр заряжает и разряжает конденсатор через R1. За время τ = R · C = 1 ms он достигает 63 %, а через 5 ms заряд почти завершён.
+Change C1 to 4.7u: it needs longer than each half cycle and no longer charges fully.	Измените C1 на 4.7u: ему нужно больше времени, чем длится полупериод, и он уже не заряжается полностью.
+At low frequency the capacitor barely conducts and the signal passes whole. At high frequency it sends it to ground. The cut-off, 1 / (2πRC), is at 1 kHz, where 70.7 % gets through.	На низкой частоте конденсатор почти не проводит, и сигнал проходит целиком. На высокой частоте он отводит сигнал на землю. Частота среза, 1 / (2πRC), равна 1 kHz: на ней проходит 70.7 %.
+Open Bode in Instruments and change C1 to move the cut-off.	Откройте «Боде» в меню «Приборы» и меняйте C1, чтобы сдвинуть частоту среза.
+At 1.59 kHz the coil and the capacitor cancel out and only R1 is left. Current peaks and the capacitor builds up 10 times the source voltage.	На 1.59 kHz катушка и конденсатор компенсируют друг друга, и остаётся только R1. Ток максимален, а на конденсаторе накапливается напряжение в 10 раз больше, чем у источника.
+Change V1's frequency to 1k and watch it collapse.	Измените частоту V1 на 1k и посмотрите, как всё резко упадёт.
+The coil makes the current lag the voltage, and the source delivers more current than the load uses. The capacitor supplies just the part the coil asks for.	Из-за катушки ток отстаёт от напряжения, и источник отдаёт больше тока, чем использует нагрузка. Конденсатор даёт как раз ту часть, которую требует катушка.
+Close SW1: the power factor rises from 0.6 to 0.95 and the source delivers less current for the same work.	Замкните SW1: коэффициент мощности вырастет с 0.6 до 0.95, и источник будет отдавать меньше тока для той же работы.
+The diode only lets the positive half of the wave through. C1 charges at each peak and feeds R1 until the next one, which leaves a ripple.	Диод пропускает только положительную полуволну. C1 заряжается на каждом пике и питает R1 до следующего, поэтому остаются пульсации.
+Raise C1 to 470u and the ripple almost disappears.	Увеличьте C1 до 470u, и пульсации почти исчезнут.
+Closing SW1 sends less than 1 mA into the base, and that lets about 20 mA through the LED. It is saturated: it works as a closed switch.	Когда SW1 замкнут, в базу идёт меньше 1 mA, и это пропускает через светодиод около 20 mA. Транзистор в насыщении: он работает как замкнутый ключ.
+Raise R2 to 1M: the base no longer gets enough and the LED turns dim.	Увеличьте R2 до 1M: базе уже не хватает тока, и светодиод светит слабо.
+The op-amp moves its output until its − input sits at 0 V. For that, the current of R1 has to go through R2, and out comes an inverted signal 4.7 times larger.	Операционный усилитель меняет выход, пока на его входе − не станет 0 V. Для этого ток R1 должен пройти через R2, и на выходе получается инвертированный сигнал в 4.7 раза больше.
+Change R2 to 10k: the gain is −R2/R1, so it is now −10.	Измените R2 на 10k: усиление равно −R2/R1, значит, теперь оно −10.
+R1 and R2 leave the transistor half conducting. The 10 mV input moves the base slightly, and that change comes out amplified and inverted across R3.	R1 и R2 держат транзистор наполовину открытым. Входные 10 mV немного меняют напряжение базы, и это изменение выходит на R3 усиленным и инвертированным.
+Remove C1 and the gain collapses, because R4 starts to hold the transistor back.	Уберите C1, и усиление резко упадёт, потому что R4 начнёт сдерживать транзистор.
+C1 charges through R1 and R2 up to 2/3 of the supply, then discharges through R2 down to 1/3. The 555 flips its output at each crossing, and the LED blinks.	C1 заряжается через R1 и R2 до 2/3 питания, затем разряжается через R2 до 1/3. Микросхема 555 переключает выход при каждом пересечении, и светодиод мигает.
+Change C1 to 10u and it blinks 10 times slower.	Измените C1 на 10u, и он будет мигать в 10 раз медленнее.
+A classic power supply: the bridge straightens the AC, C1 fills the gaps between peaks and the regulator removes the excess to leave a steady 5 V.	Классический источник питания: мост выпрямляет переменный ток, C1 заполняет промежутки между пиками, а стабилизатор убирает лишнее и оставляет ровные 5 V.
+Lower C1 to 47u: the ripple grows and, if the input dips too far, the regulator can no longer hold 5 V.	Уменьшите C1 до 47u: пульсации вырастут, и, если вход просядет слишком сильно, стабилизатор уже не сможет держать 5 V.
+With 5 V and 50 mA in the coil, a contact that handles 12 V closes. The two circuits never touch. D1 absorbs the spike the coil releases when it turns off.	При 5 V и 50 mA в катушке замыкается контакт, который коммутирует 12 V. Эти две цепи не соединены. D1 поглощает выброс, который даёт катушка при выключении.
+Open and close SW1. Then delete D1 and look at the coil voltage as it opens.	Размыкайте и замыкайте SW1. Затем удалите D1 и посмотрите на напряжение катушки при размыкании.
+The MOSFET switches the motor 500 times a second. The motor cannot follow each pulse, so it feels the average: that is PWM.	MOSFET включает и выключает двигатель 500 раз в секунду. Двигатель не успевает за каждым импульсом и чувствует среднее: это и есть ШИМ.
+Lower V1's duty cycle and the motor slows down. D1 gives the current a path while the transistor is off.	Уменьшите коэффициент заполнения V1, и двигатель замедлится. D1 даёт току путь, пока транзистор закрыт.
+It adds two bits. XOR gives the sum and AND the carry, because 1 + 1 = 10 in binary.	Схема складывает два бита. XOR даёт сумму, а AND — перенос, потому что 1 + 1 = 10 в двоичной системе.
+Set A and B to 1: the sum is 0 and the carry is 1.	Установите A и B в 1: сумма равна 0, а перенос равен 1.
+Each gate feeds the other, and that is why the circuit remembers. S sets the output to 1, and it stays there even after S is released.	Выход каждого логического элемента подан на вход другого, поэтому схема помнит. S устанавливает выход в 1, и он остаётся таким даже после того, как S отпущен.
+Set S to 1, put it back to 0 and see that the output does not change. R clears it.	Установите S в 1, верните в 0 и убедитесь, что выход не меняется. R сбрасывает его.
+Each flip-flop changes once for every two edges of its clock, so it halves the frequency. Together they count 00, 01, 10, 11.	Каждый триггер меняется один раз на каждые два фронта своего тактового сигнала, поэтому делит частоту пополам. Вместе они считают 00, 01, 10, 11.
+Add a third one, fed by the second, to count up to 7.	Добавьте третий такой же, подключённый к выходу второго, чтобы считать до 7.
+The counter adds one on every clock edge and the display shows its four bits as a hexadecimal digit.	Счётчик прибавляет один по каждому фронту тактового сигнала, а индикатор показывает его четыре бита как шестнадцатеричную цифру.
+Lower the clock frequency to follow the count at ease.	Уменьшите тактовую частоту, чтобы спокойно следить за счётом.
+The output is 1 when A and B are 1, or when C is 0. Each gate does one part of the expression.	Выход равен 1, когда A и B равны 1 или когда C равен 0. Каждый логический элемент выполняет одну часть выражения.
+Open Truth table in Instruments to see all 8 combinations, or Karnaugh to simplify it.	Откройте «Таблица истинности» в меню «Приборы», чтобы увидеть все 8 комбинаций, или карту Карно, чтобы упростить выражение.
+Two flip-flops hold which light is on. The gates work out the next one from the current one: that is a state machine.	Два триггера хранят, какой свет горит. Логические элементы вычисляют следующий по текущему: это и есть конечный автомат.
+Change the clock frequency to make each light last longer.	Измените тактовую частоту, чтобы каждый свет горел дольше.
+Subtracting is adding the two's complement: invert every bit and add 1. The XORs invert B when M is 1, and M also goes in as the carry.	Вычесть — значит прибавить дополнительный код: инвертировать все биты и прибавить 1. Элементы XOR инвертируют B, когда M равен 1, и M же подаётся как перенос.
+Set A = 7, B = 5 and M to 1: you get 2.	Установите A = 7, B = 5 и M в 1: получится 2.
+The ALU does every operation of a processor on the same inputs. The three OP bits choose which one comes out.	АЛУ выполняет все операции процессора над одними и теми же входами. Три бита OP выбирают, какой результат выйдет.
+Walk OP from 000 to 111 and compare the result with your own sums.	Переберите OP от 000 до 111 и сравните результат со своими вычислениями.
+Four registers hold one number each. The demultiplexer picks which one is written and the multiplexers which one is read.	Четыре регистра хранят по одному числу. Демультиплексор выбирает, в какой записать, а мультиплексоры — какой прочитать.
+Write a different number into each register, then walk R1 R0 to read them back.	Запишите в каждый регистр своё число, а затем переберите R1 R0, чтобы прочитать их.
+Address A picks one of 16 cells. With WE at 1, data D is stored there on each clock edge; with WE at 0 it is only read.	Адрес A выбирает одну из 16 ячеек. При WE = 1 данные D записываются туда по каждому фронту тактового сигнала; при WE = 0 ячейка только читается.
+Store three numbers at different addresses, turn WE off and find them again.	Сохраните три числа по разным адресам, выключите WE и найдите их снова.
+A first-order system approaches its goal ever more slowly. After τ seconds it is at 63.2 %, and after 4τ at 98 %.	Система первого порядка приближается к цели всё медленнее. Через τ секунд она на 63.2 %, а через 4τ — на 98 %.
+Change τ in B1 and see that the shape is the same, only slower or faster.	Измените τ в B1 и убедитесь, что форма та же, только медленнее или быстрее.
+With little damping the system overshoots and oscillates before settling, like a spring.	При слабом затухании система проскакивает цель и колеблется, прежде чем успокоиться, как пружина.
+Raise ζ to 0.7: it barely overshoots and settles fast. At 1 or more it no longer oscillates.	Увеличьте ζ до 0.7: перерегулирования почти нет, и система быстро устанавливается. При 1 и больше колебаний уже нет.
+The controller compares the output with the reference and corrects the error. The proportional part pushes, the integral removes what is missing and the derivative brakes.	Регулятор сравнивает выход с заданием и исправляет ошибку. Пропорциональная часть толкает, интегральная убирает остаток, а дифференциальная тормозит.
+Set Ki to 0: the output falls short. Then raise Kp and it gets closer, but oscillates more.	Установите Ki в 0: выход не дойдёт до задания. Затем увеличьте Kp: он приблизится, но будет сильнее колебаться.
+A motor as blocks: the electrical part makes current, current gives torque and torque speeds up the mass. The back-EMF is subtracted from the voltage.	Двигатель в виде блоков: электрическая часть создаёт ток, ток даёт момент, а момент разгоняет массу. Противо-ЭДС вычитается из напряжения.
+Remove the integral part (Ki = 0) and see how much speed is missing.	Уберите интегральную часть (Ki = 0) и посмотрите, сколько скорости не хватает.
+The real circuit is on top and its transfer function below. Both curves match: H(s) = 1 / (RCs + 1) describes the filter exactly.	Сверху реальная схема, снизу её передаточная функция. Обе кривые совпадают: H(s) = 1 / (RCs + 1) точно описывает фильтр.
+Change C1 to 2u and then fix B1's coefficients so they match again.	Измените C1 на 2u, а затем исправьте коэффициенты B1, чтобы кривые снова совпали.
+A square wave is a sum of sines: 100, 300, 500 Hz and so on. The system resonates at 100 Hz, lets that one through and wipes out nearly all the others.	Меандр — это сумма синусоид: 100, 300, 500 Hz и так далее. Система резонирует на 100 Hz, пропускает эту синусоиду и почти полностью убирает остальные.
+Look at the input and the output in Spectrum.	Посмотрите вход и выход в приборе «Спектр».
+Pressing S2 energises coil KM1, and its auxiliary contact sits in parallel with the button: release it and current still flows that way. S1 cuts it.	При нажатии S2 включается катушка KM1, а её вспомогательный контакт стоит параллельно кнопке: отпустите её, и ток пойдёт этим путём. S1 его разрывает.
+Press S2, release it and then press S1.	Нажмите S2, отпустите, а затем нажмите S1.
+Closing SQ1 starts timer KT1. One second later its contact closes and the contactor pulls in.	При замыкании SQ1 запускается реле времени KT1. Через секунду его контакт замыкается, и включается контактор.
+Press the emergency stop: everything goes off and has to start over.	Нажмите аварийный стоп: всё выключится, и придётся начинать заново.
+The three currents are 120° apart and add up to zero at every moment. That is why the neutral carries nothing with a balanced load.	Три тока сдвинуты на 120° и в любой момент дают в сумме ноль. Поэтому при симметричной нагрузке по нейтрали ток не идёт.
+Look at the three phases on the oscilloscope and add their values at one moment.	Посмотрите три фазы на осциллографе и сложите их значения в один и тот же момент.
+setup() runs once and makes pin 13 an output. loop() repeats: turn on, wait, turn off, wait.	setup() выполняется один раз и делает вывод 13 выходом. loop() повторяется: включить, ждать, выключить, ждать.
+Change the numbers in delay() to make it blink faster.	Измените числа в delay(), чтобы он мигал быстрее.
+analogWrite switches the pin hundreds of times a second. Your eye sees the average: at 64 out of 255, a quarter of the brightness.	analogWrite переключает вывод сотни раз в секунду. Глаз видит среднее: при 64 из 255 — четверть яркости.
+Open the oscilloscope on the LED and watch the pulse get wider.	Откройте осциллограф на светодиоде и посмотрите, как импульс становится шире.
+The potentiometer gives 0 to 5 V, analogRead turns that into a number from 0 to 1023 and map() makes it degrees for the servo.	Потенциометр даёт от 0 до 5 V, analogRead превращает это в число от 0 до 1023, а map() переводит его в градусы для сервопривода.
+Move RV1 while it runs.	Двигайте RV1 во время работы.
+The same blink, talking straight to the chip: DDRB makes the pin an output and PORTB sets it to 1 or 0.	То же мигание, но с прямым обращением к микроконтроллеру: DDRB делает вывод выходом, а PORTB устанавливает на нём 1 или 0.
+Use step by step (F9) to see each line.	Используйте режим «По шагам» (F9), чтобы увидеть каждую строку.
+A 3.3 V ARM chip blinking the LED on PC13. The program looks like Arduino's, but the chip is different.	Микроконтроллер ARM на 3.3 V мигает светодиодом на PC13. Программа похожа на программу для Arduino, но микроконтроллер другой.
+Open Pins in the program window to see what each one can do.	Откройте «Выводы» в окне программы, чтобы увидеть, что умеет каждый из них.
+On a PIC, TRISB decides whether each pin of PORTB is an input (1) or an output (0). __delay_ms needs the clock speed, hence _XTAL_FREQ.	В PIC регистр TRISB решает, будет ли каждый вывод PORTB входом (1) или выходом (0). __delay_ms нужно знать тактовую частоту, поэтому задан _XTAL_FREQ.
+Turn on another bit of PORTB and give it an LED.	Включите другой бит PORTB и подключите к нему светодиод.
+The library drives one row at a time and checks the columns; the crossing tells which key it is.	Библиотека по очереди включает строки и проверяет столбцы; их пересечение показывает, какая это клавиша.
+Open the console and press keys on the sheet.	Откройте консоль и нажимайте клавиши на листе.
+The chip pulses the sensor and times the echo. The speed of sound turns that into centimetres, halved because it goes there and back.	Микроконтроллер посылает датчику импульс и измеряет время эха. По скорости звука оно переводится в сантиметры и делится пополам, потому что звук идёт туда и обратно.
+Move US1's distance below 30 cm and the LED turns on.	Уменьшите расстояние US1 ниже 30 cm, и светодиод загорится.
+The TMP36 gives 10 mV per degree plus 500 mV. The ESP32 reads that voltage, works out the temperature and lights the LED above 30 °C.	TMP36 даёт 10 mV на градус плюс 500 mV. ESP32 читает это напряжение, вычисляет температуру и зажигает светодиод выше 30 °C.
+Raise TS1's temperature.	Увеличьте температуру TS1.
+The chip sends each character as two halves of 4 bits, and a pulse on E tells the display when to read them.	Микроконтроллер отправляет каждый символ двумя половинами по 4 бита, а импульс на E говорит экрану, когда их читать.
+Change the text of lcd.print in the program.	Измените текст lcd.print в программе.
+The clock and the display share two wires. Each has its own address, 0x68 and 0x27, and only answers when called by it.	Часы и экран используют одни и те же два провода. У каждого свой адрес, 0x68 и 0x27, и устройство отвечает, только когда вызывают его адрес.
+Change SN1's time in its panel.	Измените время SN1 на его панели.
+At rest the sensor only feels gravity. From how much falls on X and how much on Z, atan2 works out the tilt.	В покое датчик чувствует только силу тяжести. По тому, сколько её приходится на X и сколько на Z, atan2 вычисляет наклон.
+Move SN1's X acceleration and watch the angle in the console.	Меняйте ускорение SN1 по X и следите за углом в консоли.
+The program clears the memory, draws the ball at its new place and sends it all to the display. Repeated quickly, it looks like motion.	Программа очищает память, рисует шарик на новом месте и отправляет всё на экран. При быстром повторении это выглядит как движение.
+Change how far the ball moves on each lap.	Измените, насколько шарик сдвигается за каждый проход цикла.
+A single wire carries the colour of every LED. Each keeps the first 24 bits it receives and passes the rest on.	Один провод несёт цвет всех светодиодов. Каждый оставляет себе первые 24 бита, которые получил, и передаёт остальные дальше.
+Lower the brightness with setBrightness.	Уменьшите яркость через setBrightness.
+The H-bridge connects the motor one way or the other depending on which input is at 1. With both alike, it brakes.	H-мост подключает двигатель в одном или в другом направлении в зависимости от того, какой вход равен 1. Если оба одинаковы, двигатель тормозит.
+Use analogWrite on EN to control the speed.	Используйте analogWrite на EN, чтобы управлять скоростью.
+The ULN2003 energises the four coils in order, and the rotor moves one step each time. Reversing the order reverses the turn.	ULN2003 включает четыре обмотки по порядку, и ротор каждый раз делает один шаг. Обратный порядок меняет направление вращения.
+Change the wait between steps to go faster.	Измените паузу между шагами, чтобы двигатель шёл быстрее.
+Voltage, current and resistance	Напряжение, ток и сопротивление
+Think of water in a pipe. Voltage is the pressure that pushes, current is how much water flows and resistance is how narrow the pipe is.	Представьте воду в трубе. Напряжение — это давление, которое толкает, ток — сколько воды течёт, а сопротивление — насколько узкая труба.
+Voltage is measured between two points, in volts. Current goes through a part, in amperes. On the sheet, a wire's colour is its voltage and the moving dots are the current.	Напряжение измеряют между двумя точками, в вольтах. Ток проходит через компонент, в амперах. На листе цвет провода — это его напряжение, а движущиеся точки — это ток.
+Ohm's law: V = R · I	Закон Ома: V = R · I
+Two values give you the third. A 330 Ω resistor with 7 V across it lets I = 7 / 330 = 21 mA through.	По двум значениям находят третье. Резистор 330 Ω с напряжением 7 V пропускает I = 7 / 330 = 21 mA.
+Mind the prefixes: 1 kΩ is 1000 Ω and 1 mA is 0.001 A. In values you can write 4.7k, 100n or 10m.	Следите за приставками: 1 kΩ — это 1000 Ω, а 1 mA — это 0.001 A. В значениях можно писать 4.7k, 100n или 10m.
+Ground and nodes	Земля и узлы
+A node is everything joined by wire: its voltage is the same everywhere. Ground is the node we call 0 V, and the rest are measured against it.	Узел — это всё, что соединено проводом: его напряжение везде одинаково. Земля — это узел, который мы называем 0 V, а остальные измеряются относительно него.
+What enters a node equals what leaves it (Kirchhoff's current law). Around a closed loop, voltages add up to zero (voltage law).	Сколько тока входит в узел, столько и выходит (закон Кирхгофа для токов). По замкнутому контуру сумма напряжений равна нулю (закон для напряжений).
+Series and parallel	Последовательно и параллельно
+In series the same current goes through all of them, and resistances add: 1k + 2k = 3k.	При последовательном соединении через все резисторы идёт один и тот же ток, а сопротивления складываются: 1k + 2k = 3k.
+In parallel they share the same voltage, and the total is less than the smallest: two of 1k give 500 Ω.	При параллельном соединении напряжение на всех одинаково, а общее сопротивление меньше самого малого: два по 1k дают 500 Ω.
+Power and heat: P = V · I	Мощность и тепло: P = V · I
+Power is energy per second, in watts. In a resistor it becomes heat: P = I² · R.	Мощность — это энергия в секунду, в ваттах. В резисторе она превращается в тепло: P = I² · R.
+A common resistor stands 1/4 W. Give it more and it burns; the simulator warns you.	Обычный резистор выдерживает 1/4 W. Если дать больше, он сгорит; симулятор вас предупредит.
+Capacitors and time: τ = R · C	Конденсаторы и время: τ = R · C
+A capacitor charges fast at first and then ever more slowly. At τ it has 63 %, at 3τ 95 %, and at 5τ it counts as charged.	Конденсатор сначала заряжается быстро, а затем всё медленнее. Через τ он заряжен на 63 %, через 3τ — на 95 %, а через 5τ считается заряженным.
+With 1 kΩ and 1 µF, τ is 1 ms. Used for delays, filtering noise and smoothing supplies.	При 1 kΩ и 1 µF τ равно 1 ms. Используется для задержек, фильтрации шума и сглаживания питания.
+Alternating current	Переменный ток
+Voltage changes direction many times a second; how many is the frequency, in hertz. Homes in Mexico get about 127 V at 60 Hz.	Напряжение меняет направление много раз в секунду; сколько именно — это частота, в герцах. В Мексике в домах около 127 V при 60 Hz.
+Those 127 V are the RMS value: the DC that would heat the same. The peak is 1.414 times higher, about 180 V.	Эти 127 V — значение RMS: постоянное напряжение, которое нагревало бы так же. Пик в 1.414 раза больше, около 180 V.
+Filters and Bode	Фильтры и диаграмма Боде
+A filter lets some frequencies through and holds others back. The cut-off is where 70.7 % of the signal gets out, which is −3 dB.	Фильтр пропускает одни частоты и задерживает другие. Частота среза — та, на которой выходит 70.7 % сигнала, то есть −3 dB.
+A Bode plot shows how much passes at each frequency. −20 dB means one tenth.	Диаграмма Боде показывает, сколько проходит на каждой частоте. −20 dB означает одну десятую.
+Digital: zeros and ones	Цифровая техника: нули и единицы
+A digital wire has only two states: near 0 V is 0 and near the supply is 1. Gates combine those bits.	У цифрового провода только два состояния: около 0 V — это 0, а около напряжения питания — это 1. Логические элементы объединяют эти биты.
+With 4 bits you count from 0 to 15, written 0 to F in hexadecimal. An unconnected pin is not 0: it floats.	4 битами можно считать от 0 до 15, в шестнадцатеричной записи от 0 до F. Неподключённый вывод — это не 0: его уровень не определён.
+Pull-up and pull-down	Pull-up и pull-down
+A released button connects to nothing, and the pin would read noise. A resistor of about 10 kΩ to the supply (pull-up) or to ground (pull-down) gives it a fixed value meanwhile.	Отпущенная кнопка ни с чем не соединена, и вывод читал бы шум. Резистор около 10 kΩ к питанию (pull-up) или к земле (pull-down) пока даёт ему определённый уровень.
+Most chips have an internal pull-up: pinMode(2, INPUT_PULLUP). With it the button goes to ground, and pressed reads as 0.	У большинства микроконтроллеров есть внутренний pull-up: pinMode(2, INPUT_PULLUP). С ним кнопку подключают к земле, и нажатая читается как 0.
+3.3 V and 5 V together	3.3 V и 5 V вместе
+An ESP32 or an STM32 works at 3.3 V, and an ATmega or a 74HC gate usually at 5 V. A 74HC at 5 V needs 3.5 V or more to be sure of a 1, so 3.3 V falls short: sometimes it works and sometimes it does not.	ESP32 или STM32 работает на 3.3 V, а ATmega или логический элемент 74HC — обычно на 5 V. Элементу 74HC на 5 V нужно не меньше 3.5 V, чтобы уверенно видеть 1, поэтому 3.3 V не хватает: иногда работает, а иногда нет.
+A 74HCT reads anything above 2 V as a 1, so it works as a bridge. The other way round, 5 V on a 3.3 V pin damages it: bring the signal down with a divider or a level shifter.	Элемент 74HCT читает всё, что выше 2 V, как 1, поэтому подходит для согласования. В обратную сторону 5 V на выводе 3.3 V его повредят: понизьте сигнал делителем или преобразователем уровня.
+PWM: brightness and speed	ШИМ: яркость и скорость
+A digital pin only gives 0 or 5 V, but switching it very fast the average can be anything. High 25 % of the time, the average is 1.25 V.	Цифровой вывод даёт только 0 или 5 V, но если переключать его очень быстро, среднее может быть любым. При высоком уровне 25 % времени среднее равно 1.25 V.
+That is how an LED's brightness or a motor's speed is controlled.	Так управляют яркостью светодиода или скоростью двигателя.
+Reading a voltage: the ADC	Чтение напряжения: АЦП
+The analog-to-digital converter turns a voltage into a number. With 10 bits, 0 V is 0 and 5 V is 1023, so each step is about 4.9 mV.	Аналого-цифровой преобразователь превращает напряжение в число. При 10 битах 0 V — это 0, а 5 V — это 1023, поэтому каждая ступень равна примерно 4.9 mV.
+To go back to volts: reading × 5 / 1023.	Чтобы вернуться к вольтам: показание × 5 / 1023.
+I²C: many chips on two wires	I²C: много микросхем на двух проводах
+SDA carries the data and SCL the pace. Each device has an address, and only answers when the chip calls it by it.	SDA передаёт данные, а SCL задаёт ритм. У каждого устройства есть адрес, и оно отвечает, только когда микроконтроллер вызывает этот адрес.
+Both wires need pull-up resistors. If a sensor does not show up, check its address and that SDA and SCL are not swapped.	Обоим проводам нужны резисторы pull-up. Если датчик не находится, проверьте его адрес и не перепутаны ли SDA и SCL.
+My circuit does not work	Моя схема не работает
+Check in this order: there is a ground, the current has a complete path out and back, diodes point the right way and each chip has power.	Проверьте по порядку: есть земля, у тока есть полный путь туда и обратно, диоды стоят в правильную сторону и у каждой микросхемы есть питание.
+Then open Circuit review in the menu: it lists loose wires, parts beyond their limits and program errors.	Затем откройте «Проверка схемы» в меню: там показаны неподключённые провода, компоненты за пределами допустимого и ошибки программы.
+Op-amp	ОУ
+Comparator	Компаратор
+Supplies	Питание
+Signals	Сигналы
+Controlled	Управляемые
+Basic	Основные
+Variable	Переменные
+Other	Прочие
+By hand	Ручные
+Automatic	Автоматические
+Transistors	Транзисторы
+Analog	Аналоговые
+Inputs	Входы
+Gates	Вентили
+Memory	Память
+Blocks	Блоки
+Computer	Компьютер
+Displays	Дисплеи
+AVR	AVR
+PIC	PIC
+ESP	ESP
+ARM	ARM
+On I²C	По I²C
+Environment	Среда
+Presence	Присутствие
+Controls	Управление
+Lights	Свет
+Sound	Звук
+Meters	Измерители
+Notes	Заметки
+NPN transistor	Транзистор NPN
+PNP transistor	Транзистор PNP
+N-MOSFET	N-канальный MOSFET
+P-MOSFET	P-канальный MOSFET
+N-JFET	N-канальный JFET
+P-JFET	P-канальный JFET
+Soil moisture	Влажность почвы
+Gas MQ-2	Газ MQ-2
+Motion sensor (PIR)	Датчик движения (PIR)
+IR obstacle	ИК-препятствие
+Touch button	Сенсорная кнопка
+DC source	Источник DC
+Battery	Батарея
+AC source	Источник AC
+Square wave	Прямоугольный сигнал
+Triangle wave	Треугольный сигнал
+Formula source	Источник по формуле
+Current source	Источник тока
+Paste here	Вставить сюда
+Another part…	Другой компонент…
+Previous line	Предыдущая строка
+Next line	Следующая строка
+Into the function	Войти в функцию
+Out of the function	Выйти из функции
+To the next mark	До следующей метки

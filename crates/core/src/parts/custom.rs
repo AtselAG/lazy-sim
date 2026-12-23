@@ -163,8 +163,9 @@ fn block_net(c: &mut Net) {
             models: c.models,
             out: c.out,
             idx: c.idx + j,
+            lev: levels::Levels::of(p),
         };
-        (d.net)(&mut q)
+        levels::emit(&d, &mut q)
     }
     for f in fresh {
         c.l(format!("r_sh_{f} {f} 0 1e12"))

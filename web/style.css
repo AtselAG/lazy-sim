@@ -5,7 +5,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: non
 #app { touch-action: manipulation;
   position: fixed; inset: 0; overflow: hidden;
   background: var(--sheet); color: var(--ink);
-  font: 400 12.5px/1.5 "JetBrains Mono", ui-monospace, monospace;
+  font: 400 12.5px/1.5 "JetBrains Mono", ui-monospace, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", monospace;
   font-feature-settings: "calt" 0; -webkit-tap-highlight-color: transparent;
 }
 button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }

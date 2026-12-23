@@ -1,5 +1,10 @@
 //! `cs-cli run circuit.json` prints a report; `cs-cli netlist circuit.json` the SPICE deck; `cs-cli examples` lists them.
-use cs_core::{doc::Doc, examples, export, res::At, util::set_es};
+use cs_core::{
+    doc::Doc,
+    examples, export,
+    res::At,
+    util::{set_lang, Lang},
+};
 fn load(a: &str) -> Doc {
     if let Some(e) = examples::all().into_iter().find(|e| e.id == a) {
         return e.doc;
@@ -18,7 +23,7 @@ fn load(a: &str) -> Doc {
 }
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
-    set_es(std::env::var("CS_LANG").map_or(true, |l| l != "en"));
+    set_lang(Lang::from(&std::env::var("CS_LANG").unwrap_or("es".into())));
     match a.iter().map(|s| s.as_str()).collect::<Vec<_>>()[..] {
         ["examples"] => {
             for e in examples::all() {

@@ -22,6 +22,10 @@ pub enum Engine {
 pub trait Host {
     /// Milliseconds since 1970.
     fn now_ms(&self) -> f64;
+    /// Language of the browser, such as `de-AT`. Only asked on the first visit.
+    fn language(&self) -> String {
+        "es".into()
+    }
     /// Read from this browser's storage.
     fn get(&self, key: &str) -> Option<String>;
     /// Write to this browser's storage. False when it is blocked or full.

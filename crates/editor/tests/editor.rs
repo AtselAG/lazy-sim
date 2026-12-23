@@ -483,3 +483,66 @@ fn lessons_follow_what_the_person_does() {
     a.new_doc();
     assert!(a.guide.is_none())
 }
+
+/// The first visit takes the browser's language; after that, the one the person chose.
+#[test]
+fn the_language_is_the_persons() {
+    use cs_core::util::{lang, set_lang, t, Lang};
+    struct Abroad(Fake, &'static str);
+    impl Host for Abroad {
+        fn now_ms(&self) -> f64 {
+            1e12
+        }
+        fn language(&self) -> String {
+            self.1.into()
+        }
+        fn get(&self, k: &str) -> Option<String> {
+            self.0.get(k)
+        }
+        fn set(&self, k: &str, v: &str) -> bool {
+            self.0.set(k, v)
+        }
+        fn engine(&self) -> Engine {
+            Engine::Loading
+        }
+        fn run(&self, _: u32, _: &str) {}
+        fn poll(&self) -> Option<(u32, Raw)> {
+            None
+        }
+        fn cloud(&self) -> Option<Vec<Saved>> {
+            None
+        }
+        fn cloud_put(&self, _: &str, _: &str, _: &str) {}
+        fn cloud_delete(&self, _: &str) {}
+    }
+    for (code, l) in [("de-AT", Lang::De), ("zh-Hans-CN", Lang::Zh), ("pt-BR", Lang::En), ("es-MX", Lang::Es)]
+    {
+        let h = Rc::new(Abroad(Fake::default(), code));
+        let mut a = App::new(h.clone(), false, "");
+        assert_eq!(lang(), l, "{code}");
+        a.prefs.lang = "fr".into();
+        a.save_prefs();
+        App::new(h, false, "");
+        assert_eq!(lang(), Lang::Fr);
+    }
+    // the choice kept by versions with two languages
+    let h = Rc::new(Abroad(Fake::default(), "de"));
+    h.set("circuitsim.prefs6", r#"{"es":false}"#);
+    App::new(h, false, "");
+    assert_eq!(lang(), Lang::En);
+    // a text nobody has translated comes out in English
+    set_lang(Lang::Ru);
+    assert_eq!(t("algo sin traducir", "something untranslated"), "something untranslated");
+    set_lang(Lang::Es)
+}
+/// A part picked now is an HC; one that comes in a file says nothing about it and stays ideal.
+#[test]
+fn new_gates_are_like_the_real_ones() {
+    let mut a = app();
+    let id = put(&mut a, "nand", 10, 10);
+    assert_eq!((a.part(&id).unwrap().s("fam"), a.part(&id).unwrap().s("vdd")), ("hc".into(), "5".into()));
+    let mut d = a.doc.clone();
+    d.comps[0].p.clear();
+    a.load(d, "old", None);
+    assert_eq!(a.part(&id).unwrap().s("fam"), "ideal")
+}

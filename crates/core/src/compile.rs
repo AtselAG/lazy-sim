@@ -95,11 +95,19 @@ pub fn nets_of(comps: &[Part], wires: &[Wire]) -> NetMap {
     if gnd.is_empty() && !any_ref {
         if let Some((src, q, id)) = first {
             gnd.push(q);
-            m.note = if is_es() {
-                format!("No hay tierra: el {} de {id} se toma como 0 V. Agrega una tierra para elegir tu referencia.", if src { "negativo" } else { "segundo pin" })
-            } else {
-                format!("No ground placed, so the {} of {id} is used as 0 V. Add a ground to choose your own reference.", if src { "negative terminal" } else { "second pin" })
-            }
+            m.note = format!(
+                "{} {} {id}. {}",
+                t("No hay tierra, así que 0 V es", "There is no ground, so 0 V is"),
+                if src {
+                    t("el negativo de", "the negative terminal of")
+                } else {
+                    t("el segundo pin de", "the second pin of")
+                },
+                t(
+                    "Agrega una tierra para elegir tu referencia.",
+                    "Add a ground to choose your own reference."
+                )
+            )
         }
     }
     let roots: HashSet<usize> = gnd.iter().map(|q| u.find(*q)).collect();
@@ -374,8 +382,9 @@ pub fn compile(doc: &Doc, run: &Run) -> Job {
             models: &mut models,
             out: &mut lines,
             idx,
+            lev: parts::levels::Levels::of(p),
         };
-        (d.net)(&mut c);
+        parts::levels::emit(&d, &mut c);
         idx += 1;
         if let Some(f) = d.tmax {
             step = step.min(f(p))

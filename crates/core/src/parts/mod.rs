@@ -1,6 +1,6 @@
 //! The part registry. A part is one [`Def`]: its pins, its parameters and a few plain functions
 //! (how to draw it, its SPICE lines, its readings). To add a part, write one more `Def` in a family
-//! file and list it in that file's `defs()`. See docs/AGREGAR_COMPONENTES.md.
+//! file and list it in that file's `defs()`. See docs/ADDING_PARTS.md.
 use crate::{doc::*, pen::*, res::At, util::*};
 use serde_json::Value;
 use std::{
@@ -13,6 +13,7 @@ pub mod control;
 pub mod custom;
 pub mod digital;
 pub mod ics;
+pub mod levels;
 pub mod logic;
 pub mod micros;
 pub mod output;
@@ -22,6 +23,10 @@ pub mod sensors;
 pub mod sources;
 
 pub type L2 = (&'static str, &'static str); // Spanish, English
+/// Text of an option in a `PK::Select`, which holds both languages in one string.
+pub fn both(x: L2) -> String {
+    format!("{} / {}", x.0, x.1)
+}
 #[derive(Clone, Debug)]
 pub enum PK {
     Num,
@@ -79,6 +84,8 @@ pub struct Net<'a> {
     pub models: &'a mut BTreeSet<String>,
     pub out: &'a mut Vec<String>,
     pub idx: usize,
+    /// Levels at its pins, set by `levels::emit`.
+    pub lev: levels::Levels,
 }
 impl Net<'_> {
     pub fn l(&mut self, s: String) {
@@ -130,19 +137,27 @@ impl Net<'_> {
             Some(s) => pwl(&s.iter().map(|x| (x.0, f(x.1))).collect::<Vec<_>>(), 1.0),
         }
     }
-    /// Logic output: behavioural level, 50 ohm, with the gate delay as an RC.
+    /// Logic output pin: behavioural level at the part's supply, 50 ohm, with the gate delay as an RC.
     pub fn gate(&mut self, tag: &str, expr: &str, out: &str) {
+        self.push_pull(tag, expr, out, &self.lev.vdd.to_string())
+    }
+    /// The same for a node inside the part, always from 0 to 5 V.
+    pub fn cell(&mut self, tag: &str, expr: &str, out: &str) {
+        self.push_pull(tag, expr, out, "5")
+    }
+    /// `high` is the voltage of a 1: a number or an expression.
+    pub fn push_pull(&mut self, tag: &str, expr: &str, out: &str, high: &str) {
         let id = &self.id;
         let tau = self.tau * (1.0 + 0.07 * (self.idx % 5) as f64);
         let v = [
-            format!("b_{id}{tag} g_{id}{tag} 0 v = 5*({expr})"),
+            format!("b_{id}{tag} g_{id}{tag} 0 v = {high}*({expr})"),
             format!("r_{id}{tag} g_{id}{tag} {out} 50"),
             format!("c_{id}{tag} {out} 0 {}", e(tau / 50.0)),
         ];
         self.out.extend(v);
     }
 }
-/// Smooth logic level (0..1) of a node.
+/// Smooth logic level (0..1) of a node inside a part, which goes from 0 to 5 V. Pins go through `levels`.
 pub fn lv(n: &str) -> String {
     format!("(0.5+0.5*tanh((v({n})-2.5)*8))")
 }
@@ -200,7 +215,7 @@ pub struct Look<'a> {
 }
 impl Look<'_> {
     pub fn hi(&self, k: usize) -> bool {
-        self.at.map_or(false, |a| a.v(k) > 2.5)
+        self.at.map_or(false, |a| a.high(k))
     }
 }
 /// A check rule's finding for one part.
@@ -254,6 +269,8 @@ pub struct Def {
     pub periph: Option<&'static str>,
     pub bus: Option<fn(&Part, &dyn Fn(usize) -> Option<u16>) -> Option<Dev>>,
     pub chip: Option<Rc<micros::Chip>>,
+    /// Set for digital parts: which pins are inputs and where the supply comes from.
+    pub logic: Option<levels::Logic>,
     pub custom: Option<Rc<Custom>>,
     pub tags: &'static str,
 }
@@ -328,6 +345,7 @@ impl Def {
             periph: None,
             bus: None,
             chip: None,
+            logic: None,
             custom: None,
             tags: "",
         }
@@ -519,13 +537,6 @@ pub fn s_pins(p: &Part) -> Traces {
         .map(|k| (d.pin_name(k), "V", Sig::V(k)))
         .collect()
 }
-pub fn hl(v: f64) -> &'static str {
-    if v > 2.5 {
-        "1"
-    } else {
-        "0"
-    }
-}
 pub fn row(es: &str, en: &str, v: impl Into<String>) -> (String, String) {
     (t(es, en).into(), v.into())
 }
@@ -709,7 +720,7 @@ pub fn tabs() -> Vec<Tab> {
             id: "output",
             name: ("Salidas", "Outputs"),
             groups: vec![
-                g("Luz", "Light", &["led", "rgbled", "lamp", "bargraph", "neopixel"]),
+                g("Luz", "Lights", &["led", "rgbled", "lamp", "bargraph", "neopixel"]),
                 g("Pantallas", "Displays", &["lcd1602", "lcdi2c", "oled", "seg7"]),
                 g("Movimiento", "Motion", &["servo", "motor", "stepper", "byj48"]),
                 g("Sonido", "Sound", &["buzzer", "speaker"]),

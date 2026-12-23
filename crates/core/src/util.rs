@@ -1,19 +1,4 @@
-use std::cell::Cell;
-thread_local! { static ES: Cell<bool> = const { Cell::new(true) }; }
-pub fn set_es(v: bool) {
-    ES.with(|e| e.set(v))
-}
-pub fn is_es() -> bool {
-    ES.with(|e| e.get())
-}
-/// Pick the text for the current language.
-pub fn t<'a>(es: &'a str, en: &'a str) -> &'a str {
-    if is_es() {
-        es
-    } else {
-        en
-    }
-}
+pub use crate::lang::{lang, set_lang, t, Lang, LANGS};
 
 pub fn parse_si(s: &str) -> Option<f64> {
     let s = s.trim().replace(',', ".");

@@ -59,6 +59,9 @@ jobs:
           python3 tools/derive_models.py --check
           node tools/validate_models.mjs
 
+      - name: Translations
+        run: python3 tools/i18n.py
+
       - name: Format
         run: cargo fmt --check
 

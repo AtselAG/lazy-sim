@@ -4,6 +4,7 @@ use crate::{
     debug::Move,
     state::{App, Screen, Section, Tool, Under},
 };
+use cs_core::util::t;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Act {
@@ -159,22 +160,21 @@ pub fn combo(ctrl: bool, alt: bool, shift: bool, key: &str) -> String {
     }
 }
 /// How to show it: `Ctrl Z`, `Supr`.
-pub fn shown(c: &str, es: bool) -> String {
+pub fn shown(c: &str) -> String {
     let (mut head, mut key) = (vec![], c);
     while let Some((m, rest)) = key.split_once('+').filter(|x| !x.0.is_empty() && !x.1.is_empty()) {
         head.push(m);
         key = rest
     }
     let key = match key {
-        "Delete" if es => "Supr",
-        "Delete" => "Del",
-        "Backspace" if es => "Retroceso",
-        "Space" if es => "Espacio",
-        "Insert" => "Ins",
-        "PageUp" if es => "RePág",
-        "PageDown" if es => "AvPág",
-        "Home" if es => "Inicio",
-        "End" if es => "Fin",
+        "Delete" => t("Supr", "Del"),
+        "Backspace" => t("Retroceso", "Backspace"),
+        "Space" => t("Espacio", "Space"),
+        "Insert" => t("Ins", "Ins"),
+        "PageUp" => t("RePág", "PageUp"),
+        "PageDown" => t("AvPág", "PageDown"),
+        "Home" => t("Inicio", "Home"),
+        "End" => t("Fin", "End"),
         "ArrowUp" => "↑",
         "ArrowDown" => "↓",
         "ArrowLeft" => "←",
@@ -214,7 +214,7 @@ impl App {
     /// Name of a button with its shortcut: `Cable (W)`.
     pub fn tip(&self, name: &str, id: &str) -> String {
         match self.keys_of(id).first() {
-            Some(k) => format!("{name} ({})", shown(k, self.prefs.es)),
+            Some(k) => format!("{name} ({})", shown(k)),
             None => name.into(),
         }
     }
@@ -324,10 +324,10 @@ mod tests {
         assert_eq!(combo(true, false, true, "z"), "Ctrl+Shift+Z");
         assert_eq!(combo(false, false, true, "?"), "?");
         assert_eq!(combo(false, false, true, "P"), "Shift+P");
-        assert_eq!(shown("Ctrl+Shift+Z", true), "Ctrl Shift Z");
-        assert_eq!(shown("+", true), "+");
-        assert_eq!(shown("Ctrl++", true), "Ctrl +");
-        assert_eq!(shown("Delete", true), "Supr");
+        assert_eq!(shown("Ctrl+Shift+Z"), "Ctrl Shift Z");
+        assert_eq!(shown("+"), "+");
+        assert_eq!(shown("Ctrl++"), "Ctrl +");
+        assert_eq!(shown("Delete"), "Supr");
         assert!(taken("Ctrl+W") && taken("Escape") && !taken("W"))
     }
     #[test]

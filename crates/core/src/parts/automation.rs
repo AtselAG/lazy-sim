@@ -419,14 +419,8 @@ pub fn defs() -> Vec<Def> {
                 PK::Select(
                     semis::LEDS
                         .iter()
-                        .zip([
-                            "Rojo / Red",
-                            "Verde / Green",
-                            "Azul / Blue",
-                            "Amarillo / Yellow",
-                            "Blanco / White",
-                        ])
-                        .map(|(l, n)| (l.0.to_string(), n.to_string()))
+                        .zip(semis::LED_NAMES)
+                        .map(|(l, n)| (l.0.to_string(), both(n)))
                         .collect(),
                 ),
                 "green",

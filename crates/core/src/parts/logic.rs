@@ -99,6 +99,7 @@ pub fn defs() -> Vec<Def> {
             ],
             [-2.0, -3.8, 2.0, 4.2],
         )
+        .logic(6)
         .draw(|g, l| {
             if let Some(a) = l.at {
                 let k = bits(a, 5, 1) + 2 * bits(a, 4, 1);
@@ -124,7 +125,7 @@ pub fn defs() -> Vec<Def> {
             let k = bits(a, 5, 1) + 2 * bits(a, 4, 1);
             vec![
                 row("Selección", "Selected", format!("{k}  ({k:02b})")),
-                row("Salida Y", "Output Y", hl(a.v(6))),
+                row("Salida Y", "Output Y", a.hl(6)),
             ]
         }),
         chip(
@@ -142,6 +143,7 @@ pub fn defs() -> Vec<Def> {
             ],
             [-2.0, -3.8, 2.0, 4.2],
         )
+        .logic(3)
         .draw(|g, l| {
             if let Some(a) = l.at {
                 let k = bits(a, 2, 1) + 2 * bits(a, 1, 1);
@@ -163,7 +165,7 @@ pub fn defs() -> Vec<Def> {
         .info(|_, a| {
             let k = bits(a, 2, 1) + 2 * bits(a, 1, 1);
             vec![
-                row("Dato / habilitar", "Data / enable", hl(a.v(0))),
+                row("Dato / habilitar", "Data / enable", a.hl(0)),
                 row("Salida elegida", "Selected output", format!("Y{k}  ({k:02b})")),
             ]
         }),
@@ -186,6 +188,7 @@ pub fn defs() -> Vec<Def> {
             ],
             [-2.0, -4.6, 2.0, 4.6],
         )
+        .logic(8)
         .draw(|g, l| {
             if let Some(a) = l.at {
                 let (x, y) = (bits(a, 0, 4), bits(a, 4, 4));
@@ -264,6 +267,7 @@ pub fn defs() -> Vec<Def> {
             ],
             [-3.0, -5.6, 3.0, 5.0],
         )
+        .logic(11)
         .draw(|g, l| match l.at {
             None => g.text("ALU", 0.0, 0.0, 15.0),
             Some(a) => {
@@ -312,7 +316,7 @@ pub fn defs() -> Vec<Def> {
         })
         .info(|_, a| {
             let o = OPS[op(a)];
-            let c = hl(a.v(15));
+            let c = a.hl(15);
             vec![
                 row("Operación", "Operation", format!("{:03b}  {}  F = {}", op(a), t(o.0 .0, o.0 .1), o.1)),
                 row("A", "A", word(bits(a, 0, 4))),
@@ -334,7 +338,7 @@ pub fn defs() -> Vec<Def> {
                         c.into()
                     },
                 ),
-                row("Cero Z", "Zero Z", hl(a.v(16))),
+                row("Cero Z", "Zero Z", a.hl(16)),
             ]
         }),
         chip(
@@ -356,6 +360,7 @@ pub fn defs() -> Vec<Def> {
             ],
             [-2.0, -4.6, 2.0, 3.6],
         )
+        .logic(7)
         .draw(|g, l| big(g, l, "REG", 0.9, |a| format!("{:X}", bits(a, 7, 4))))
         .net(|c| {
             let n = c.n.clone();
@@ -377,9 +382,9 @@ pub fn defs() -> Vec<Def> {
                 row(
                     "Próximo flanco",
                     "Next clock edge",
-                    if a.v(6) > 2.5 {
+                    if a.high(6) {
                         t("en reset", "in reset")
-                    } else if a.v(4) > 2.5 {
+                    } else if a.high(4) {
                         t("carga D", "loads D")
                     } else {
                         t("conserva", "keeps its value")
@@ -402,6 +407,7 @@ pub fn defs() -> Vec<Def> {
             ],
             [-2.0, -3.8, 2.0, 3.8],
         )
+        .logic(3)
         .draw(|g, l| {
             big(g, l, "SI → Q", 2.0, |a| {
                 let v = bits(a, 3, 4);
@@ -424,8 +430,8 @@ pub fn defs() -> Vec<Def> {
         .info(|_, a| {
             vec![
                 row("Q3 Q2 Q1 Q0", "Q3 Q2 Q1 Q0", format!("{:04b}", bits(a, 3, 4))),
-                row("Entra después", "Next bit in", hl(a.v(0))),
-                row("Reset", "Reset", hl(a.v(2))),
+                row("Entra después", "Next bit in", a.hl(0)),
+                row("Reset", "Reset", a.hl(2)),
             ]
         }),
         // a bit toggles when every lower bit is 1 (counting up) or 0 (counting down)
@@ -445,13 +451,14 @@ pub fn defs() -> Vec<Def> {
             ],
             [-2.0, -3.8, 2.0, 3.8],
         )
+        .logic(4)
         .draw(|g, l| {
             big(g, l, "0–15", 0.0, |a| {
                 format!(
                     "{} {}",
-                    if a.v(1) < 2.5 {
+                    if !a.high(1) {
                         "="
-                    } else if a.v(0) > 2.5 {
+                    } else if a.high(0) {
                         "↑"
                     } else {
                         "↓"
@@ -482,13 +489,9 @@ pub fn defs() -> Vec<Def> {
             let v = bits(a, 4, 4);
             vec![
                 row("Cuenta", "Count", format!("{v}  ({v:04b})")),
-                row(
-                    "Sentido",
-                    "Direction",
-                    if a.v(0) > 2.5 { t("arriba", "up") } else { t("abajo", "down") },
-                ),
-                row("Habilitado", "Enabled", hl(a.v(1))),
-                row("Reset", "Reset", hl(a.v(3))),
+                row("Sentido", "Direction", if a.high(0) { t("arriba", "up") } else { t("abajo", "down") }),
+                row("Habilitado", "Enabled", a.hl(1)),
+                row("Reset", "Reset", a.hl(3)),
             ]
         }),
         // one capacitor per word: address, data and WE are sampled while the clock is low, the word line closes while it is high.
@@ -515,6 +518,7 @@ pub fn defs() -> Vec<Def> {
             ],
             [-3.0, -6.6, 3.0, 5.6],
         )
+        .logic(10)
         .par(
             "data",
             "Contenido inicial (16 hex)",
@@ -527,7 +531,7 @@ pub fn defs() -> Vec<Def> {
             Some(a) => {
                 g.text(&format!("[{:X}]", bits(a, 0, 4)), 0.0, -1.2, 11.0);
                 g.text(&format!("{:X}", bits(a, 10, 4)), 0.0, 0.8, 18.0);
-                g.text(if a.v(8) > 2.5 { t("ESCRIBE", "WRITE") } else { t("LEE", "READ") }, 0.0, 3.0, 9.0)
+                g.text(if a.high(8) { t("ESCRIBE", "WRITE") } else { t("LEE", "READ") }, 0.0, 3.0, 9.0)
             }
         })
         .net(|c| {
@@ -567,7 +571,7 @@ pub fn defs() -> Vec<Def> {
                 row(
                     "Próximo flanco",
                     "Next clock edge",
-                    if a.v(8) > 2.5 {
+                    if a.high(8) {
                         t("escribe D en la dirección", "writes D at the address")
                     } else {
                         t("no cambia nada", "changes nothing")
@@ -596,6 +600,7 @@ pub fn defs() -> Vec<Def> {
             ],
             [-3.0, -4.6, 3.0, 3.6],
         )
+        .logic(4)
         .par(
             "data",
             "Contenido (16 bytes hex)",
@@ -642,6 +647,7 @@ pub fn defs() -> Vec<Def> {
             &[(-2, 0), (0, -2), (2, 0)],
             [-2.0, -2.0, 2.0, 1.1],
         )
+        .logic(2)
         .leads(&[&[-2.0, 0.0, -1.0, 0.0], &[0.0, -2.0, 0.0, -0.45], &[2.0, 0.0, 0.9, 0.0]])
         .at(0.0, 1.5)
         .label(|_| "TRI".into())
@@ -655,7 +661,7 @@ pub fn defs() -> Vec<Def> {
             g.line(&[0.9, 0.0, 2.0, 0.0]);
             g.poly(&[-1.0, -1.0, -1.0, 1.0, 0.9, 0.0], Ink::None);
             if let Some(a) = l.at {
-                g.text(if l.hi(1) { hl(a.v(0)) } else { "Z" }, -0.5, 0.0, 9.0)
+                g.text(if l.hi(1) { a.hl(0) } else { "Z" }, -0.5, 0.0, 9.0)
             }
         })
         // the switch is a smooth conductance after the usual gate delay, so an open output leaves the bus to others
@@ -664,16 +670,16 @@ pub fn defs() -> Vec<Def> {
             let id = c.id.clone();
             let (g, en) = (format!("q_{id}"), format!("en_{id}"));
             c.gate("a", &lv(&n[0]), &g);
-            c.gate("e", &lv(&n[1]), &en);
+            c.cell("e", &lv(&n[1]), &en);
             c.l(format!("b_{id}o {g} {} i = (v({g})-v({}))*(1e-12+0.02*{})", n[2], n[2], lv(&en)))
         })
         .info(|_, a| {
             vec![
-                row("Entrada A", "Input A", hl(a.v(0))),
+                row("Entrada A", "Input A", a.hl(0)),
                 row(
                     "Salida",
                     "Output",
-                    if a.v(1) > 2.5 {
+                    if a.high(1) {
                         t("conectada", "connected")
                     } else {
                         t("alta impedancia (Z)", "high impedance (Z)")

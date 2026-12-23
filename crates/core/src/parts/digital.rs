@@ -1,4 +1,5 @@
-//! Logic: gates, flip-flops, blocks and displays. Levels are 0 and 5 V, solved by ngspice as behavioural sources.
+//! Logic: gates, flip-flops, blocks and displays, solved by ngspice as behavioural sources.
+//! They work from 0 to 5 V inside; `levels` takes care of the voltages at their pins.
 use super::*;
 pub(super) fn chip(id: &str, es: &str, en: &str, pins: &[(i32, i32, &str)], body: [f32; 4]) -> Def {
     Def::chip(id, es, en, "U", pins, body).with(|d| d.gnd_ref = true)
@@ -87,7 +88,8 @@ fn gate(id: &str, es: &str, en: &str) -> Def {
         _ => vec![(-2, -1), (-2, 0), (-2, 1)],
     };
     pins.push((2, 0));
-    let mut d = Def::multi(id, es, en, "U", &pins, [-2.0, -1.45, 2.0, 1.45]);
+    let mut d = Def::multi(id, es, en, "U", &pins, [-2.0, -1.45, 2.0, 1.45]).logic(n);
+    d.logic.as_mut().unwrap().raw = id == "schmitt";
     d.gnd_ref = true;
     d.leads = pins.iter().map(|p| vec![p.0 as f32, p.1 as f32, p.0.signum() as f32, p.1 as f32]).collect();
     d.pn = (0..n)
@@ -102,7 +104,7 @@ fn gate(id: &str, es: &str, en: &str) -> Def {
             let not = |x: &String| format!("(1-{x})");
             if c.p.ty == "schmitt" {
                 let o = c.n[1].clone();
-                let x = format!("(0.5+0.5*tanh((v({})-3.3+1.6*(v(g_{})/5))*12))", c.n[0], c.id);
+                let x = c.lev.trigger(&c.n[0], &format!("(v(g_{})/{})", c.id, c.lev.vdd));
                 c.gate("", &x, &o);
                 return;
             }
@@ -119,7 +121,7 @@ fn gate(id: &str, es: &str, en: &str) -> Def {
             let n = gate_kind(&p.ty).0;
             let d = get(&p.ty).unwrap();
             (0..=n)
-                .map(|k| (d.pin_name(k), format!("{}  ({})", hl(a.v(k)), fmt(a.v(k), "V"))))
+                .map(|k| (d.pin_name(k), format!("{}  ({})", a.hl(k), fmt(a.v(k), "V"))))
                 .chain([row("I salida", "Output current", fmt(-a.i(n), "A"))])
                 .collect()
         })
@@ -181,7 +183,7 @@ fn segs(g: &mut dyn Pen, b: &[f32], c: (u8, u8, u8), k: f32, dx: f32) {
     g.norm()
 }
 pub(super) fn bits(a: &At, from: usize, n: usize) -> usize {
-    (0..n).filter(|k| a.v(from + k) > 2.5).map(|k| 1 << k).sum()
+    (0..n).filter(|k| a.high(from + k)).map(|k| 1 << k).sum()
 }
 pub(super) fn window(x: &str, d: usize) -> String {
     format!("0.5*(tanh((v({x})-{})*14)-tanh((v({x})-{})*14))", d as f64 - 0.5, d as f64 + 0.5)
@@ -195,8 +197,9 @@ pub fn defs() -> Vec<Def> {
     let mut v = vec![
         Def::multi("logicin", "Entrada lógica", "Logic input", "IN", &[(2, 0)], [-1.1, -1.0, 2.0, 1.0])
             .leads(&[&[2.0, 0.0, 1.0, 0.0]])
-            .par("on", "Nivel", "Level", PK::Toggle(("1 (5 V)", "1 (5 V)"), ("0 (0 V)", "0 (0 V)")), false)
+            .par("on", "Nivel", "Level", PK::Toggle(("1", "1"), ("0", "0")), false)
             .par("name", "Etiqueta", "Label", PK::Text(10), "")
+            .supply("Voltaje del 1", "Voltage of a 1")
             .label(|p| p.s("name"))
             .with(|d| {
                 d.gnd_ref = true;
@@ -206,7 +209,7 @@ pub fn defs() -> Vec<Def> {
             })
             .draw(|g, l| io_box(g, l.p.b("on"), if l.p.b("on") { "1" } else { "0" }))
             .net(|c| {
-                let s = format!("v_{} {} 0 {}", c.id, c.n[0], c.follow("on", |x| x * 5.0));
+                let s = format!("v_{} {} 0 {}", c.id, c.n[0], c.follow("on", |x| x * c.lev.vdd));
                 c.l(s)
             })
             .info(|p, a| {
@@ -220,6 +223,7 @@ pub fn defs() -> Vec<Def> {
         Def::multi("clock", "Reloj", "Clock", "CLK", &[(2, 0)], [-1.1, -1.0, 2.0, 1.0])
             .leads(&[&[2.0, 0.0, 1.0, 0.0]])
             .num("f", "Frecuencia", "Frequency", "Hz", "100")
+            .supply("Voltaje del 1", "Voltage of a 1")
             .label(|p| fmt(p.n("f"), "Hz"))
             .with(|d| {
                 d.gnd_ref = true;
@@ -235,9 +239,10 @@ pub fn defs() -> Vec<Def> {
                 let per = 1.0 / c.p.q("f", 1e-3);
                 let tr = c.tau.min(per / 100.0);
                 let s = format!(
-                    "v_{} {} 0 pulse(0 5 {} {} {} {} {})",
+                    "v_{} {} 0 pulse(0 {} {} {} {} {} {})",
                     c.id,
                     c.n[0],
+                    c.lev.vdd,
                     e(per / 2.0),
                     e(tr),
                     e(tr),
@@ -247,10 +252,7 @@ pub fn defs() -> Vec<Def> {
                 c.l(s)
             })
             .info(|p, a| {
-                vec![
-                    row("Nivel", "Level", hl(a.v(0))),
-                    row("Periodo", "Period", fmt(1.0 / p.q("f", 1e-3), "s")),
-                ]
+                vec![row("Nivel", "Level", a.hl(0)), row("Periodo", "Period", fmt(1.0 / p.q("f", 1e-3), "s"))]
             })
             .scope(|_| vec![tr("Voltaje", "Voltage", "V", Sig::V(0))]),
         chip(
@@ -261,6 +263,7 @@ pub fn defs() -> Vec<Def> {
             [-2.0, -3.8, 2.0, 3.8],
         )
         .par("val", "Valor (0–15)", "Value (0–15)", PK::Range(0.0, 15.0), 5)
+        .supply("Voltaje del 1", "Voltage of a 1")
         .with(|d| d.live = &["val"])
         .draw(|g, l| segs(g, &hexb(l.p.n("val") as usize), (120, 200, 180), 1.4, -0.3))
         .net(|c| {
@@ -269,7 +272,7 @@ pub fn defs() -> Vec<Def> {
                     "v_{}x{k} {} 0 {}",
                     c.id,
                     c.n[k],
-                    c.follow("val", |x| if (x.round() as i64 >> k) & 1 == 1 { 5.0 } else { 0.0 })
+                    c.follow("val", |x| if (x.round() as i64 >> k) & 1 == 1 { c.lev.vdd } else { 0.0 })
                 );
                 c.l(s)
             }
@@ -277,6 +280,7 @@ pub fn defs() -> Vec<Def> {
         Def::multi("probe", "Sonda lógica", "Logic probe", "P", &[(-2, 0)], [-2.0, -1.0, 1.0, 1.0])
             .leads(&[&[-2.0, 0.0, -0.85, 0.0]])
             .par("name", "Etiqueta", "Label", PK::Text(10), "")
+            .supply("Voltaje del 1", "Voltage of a 1")
             .label(|p| p.s("name"))
             .with(|d| d.gnd_ref = true)
             .draw(|g, l| {
@@ -306,7 +310,7 @@ pub fn defs() -> Vec<Def> {
                 let s = format!("r_{} {} 0 10meg", c.id, c.n[0]);
                 c.l(s)
             })
-            .info(|_, a| vec![row("Lee", "Reads", hl(a.v(0))), row("Voltaje", "Voltage", fmt(a.v(0), "V"))])
+            .info(|_, a| vec![row("Lee", "Reads", a.hl(0)), row("Voltaje", "Voltage", fmt(a.v(0), "V"))])
             .scope(|_| vec![tr("Voltaje", "Voltage", "V", Sig::V(0))]),
         chip(
             "dff",
@@ -315,6 +319,7 @@ pub fn defs() -> Vec<Def> {
             &[(-2, -1, "D"), (-2, 1, ">CK"), (2, -1, "Q"), (2, 1, "Q̄")],
             [-1.2, -1.8, 1.2, 1.8],
         )
+        .logic(2)
         .net(|c| {
             let n = c.n.clone();
             ff(c, "", &n[0], &n[1], Some(&n[2]), Some(&n[3]), None)
@@ -326,6 +331,7 @@ pub fn defs() -> Vec<Def> {
             &[(-2, -1, "T"), (-2, 1, ">CK"), (2, -1, "Q"), (2, 1, "Q̄")],
             [-1.2, -1.8, 1.2, 1.8],
         )
+        .logic(2)
         .net(|c| {
             let n = c.n.clone();
             let id = c.id.clone();
@@ -340,6 +346,7 @@ pub fn defs() -> Vec<Def> {
             &[(-2, -1, "J"), (-2, 0, ">CK"), (-2, 1, "K"), (2, -1, "Q"), (2, 1, "Q̄")],
             [-1.2, -1.8, 1.2, 1.8],
         )
+        .logic(3)
         .net(|c| {
             let n = c.n.clone();
             let id = c.id.clone();
@@ -354,6 +361,7 @@ pub fn defs() -> Vec<Def> {
             &[(-2, -1, "S"), (-2, 1, "R"), (2, -1, "Q"), (2, 1, "Q̄")],
             [-1.2, -1.8, 1.2, 1.8],
         )
+        .logic(2)
         .net(|c| {
             let n = c.n.clone();
             let id = c.id.clone();
@@ -375,6 +383,7 @@ pub fn defs() -> Vec<Def> {
             &[(-3, -1, ">CK"), (-3, 1, "RST"), (3, -3, "Q0"), (3, -1, "Q1"), (3, 1, "Q2"), (3, 3, "Q3")],
             [-2.0, -3.8, 2.0, 3.8],
         )
+        .logic(2)
         .draw(|g, l| g.text(&l.at.map_or("0–15".into(), |a| bits(a, 2, 4).to_string()), 0.0, 2.9, 12.0))
         .net(|c| {
             let n = c.n.clone();
@@ -393,8 +402,8 @@ pub fn defs() -> Vec<Def> {
             let v = bits(a, 2, 4);
             vec![
                 row("Cuenta", "Count", format!("{v}  ({v:04b})")),
-                row("Reloj", "Clock", hl(a.v(0))),
-                row("Reset", "Reset", hl(a.v(1))),
+                row("Reloj", "Clock", a.hl(0)),
+                row("Reset", "Reset", a.hl(1)),
             ]
         }),
         Def::dip(
@@ -405,12 +414,18 @@ pub fn defs() -> Vec<Def> {
             &["VCC", "QA", "SER", "OE", "RCLK", "SRCLK", "SRCLR", "QH'"],
             3,
         )
-        .with(|d| d.gnd_ref = true)
+        // it has supply pins, so its levels come from them. Its inputs switch at 1.6 V, below what an HC does at 5 V:
+        // a 3.3 V chip drives it with room to spare, and the review says when that is out of the data sheet
+        .with(|d| {
+            d.gnd_ref = true;
+            d.logic = Some(levels::Logic { ins: vec![10, 11, 12, 13, 14], rails: Some((8, 7)), raw: true })
+        })
         .label(|_| "74HC595".into())
         .net(|c| {
             let n = c.n.clone();
             let id = c.id.clone();
             let sup = format!("(0.5+0.5*tanh((v({})-v({})-2)*4))", n[8], n[7]);
+            let high = format!("(v({})-v({}))", n[8], n[7]);
             c.l(format!("b_{id}clr clr_{id} 0 v = 5*(1-(0.5+0.5*tanh((v({})-1.6)*8)))", n[14]));
             c.l(format!("r_{id}clr {} {} 100k", n[14], n[8]));
             for (t, k) in [("ck", 13usize), ("rk", 12), ("sd", 10)] {
@@ -425,13 +440,14 @@ pub fn defs() -> Vec<Def> {
                 c.l(format!("b_{id}v{k} dr_{id}x{k} 0 v = 5*{}", lv(&format!("s_{id}x{k}"))));
                 ff(c, &format!("y{k}"), &format!("dr_{id}x{k}"), &format!("rk_{id}"), None, None, None);
                 let o = if k == 0 { &n[9] } else { &n[k - 1] };
-                c.gate(
+                c.push_pull(
                     &format!("o{k}"),
                     &format!("{}*{sup}*(1-{})", lv(&format!("s_{id}y{k}")), lv(&n[11])),
                     o,
+                    &high,
                 )
             }
-            c.gate("ov", &lv(&format!("s_{id}x7")), &n[15])
+            c.push_pull("ov", &lv(&format!("s_{id}x7")), &n[15], &high)
         }),
         chip(
             "mux2",
@@ -440,6 +456,7 @@ pub fn defs() -> Vec<Def> {
             &[(-2, -1, "0"), (-2, 1, "1"), (0, 2, "S"), (2, 0, "Y")],
             [-1.0, -1.7, 1.0, 1.4],
         )
+        .logic(3)
         .net(|c| {
             let n = c.n.clone();
             let s = lv(&n[2]);
@@ -467,6 +484,7 @@ pub fn defs() -> Vec<Def> {
             ],
             [-2.0, -5.6, 2.0, 5.6],
         )
+        .logic(9)
         .draw(|g, _| g.text("Σ", 0.4, 1.4, 18.0))
         .net(|c| {
             let n = c.n.clone();
@@ -500,6 +518,7 @@ pub fn defs() -> Vec<Def> {
             ],
             [-2.0, -4.6, 2.0, 3.6],
         )
+        .logic(3)
         .net(|c| {
             let n = c.n.clone();
             let x = format!("x_{}", c.id);
@@ -527,6 +546,7 @@ pub fn defs() -> Vec<Def> {
             ],
             [-2.0, -3.8, 2.0, 3.8],
         )
+        .logic(4)
         .net(|c| {
             let n = c.n.clone();
             let x = format!("x_{}", c.id);
@@ -545,6 +565,7 @@ pub fn defs() -> Vec<Def> {
             &[(-3, -3, "D0"), (-3, -1, "D1"), (-3, 1, "D2"), (-3, 3, "D3"), (3, 0, "OUT")],
             [-2.0, -3.8, 2.0, 3.8],
         )
+        .logic(4)
         .num("vref", "V de referencia", "Reference V", "V", "5")
         .net(|c| {
             let n = c.n.clone();
@@ -562,6 +583,7 @@ pub fn defs() -> Vec<Def> {
             [-2.0, -3.8, 2.0, 3.8],
         )
         .with(|d| d.pre = "DS")
+        .supply("Voltaje del 1", "Voltage of a 1")
         .draw(|g, l| segs(g, &l.at.map_or(vec![], |a| hexb(bits(a, 0, 4))), (60, 200, 160), 1.5, 0.25))
         .net(|c| {
             for k in 0..4 {

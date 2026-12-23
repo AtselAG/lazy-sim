@@ -46,7 +46,7 @@ pub fn Root() -> impl IntoView {
         >
             <Stage cx />
             {move || {
-                cx.es.track();
+                cx.lang.track();
                 view! {
                     <div class="shell" prop:inert=move || cx.see(|a| a.screen != Screen::Edit)>
                         <shell::Shell cx />

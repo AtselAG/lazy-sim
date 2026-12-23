@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
   if (/iP(hone|ad|od)/.test(navigator.userAgent)) document.querySelector('meta[name=viewport]').content += ', maximum-scale=1';
 </script>
 <title>Lazy Sim</title>
-<meta name="claude:search" content="Circuit simulator in the browser, in Spanish and English: draw a schematic with drag and drop, run it with ngspice and see voltages, moving current and waveforms on the drawing. Has an oscilloscope, Bode plot, truth tables, circuit theory tools, digital logic, control blocks and bare microcontrollers programmed in C. Similar to Tinkercad Circuits, Proteus, Multisim, Falstad or Wokwi. Dark floating panels over a dotted sheet.">
+<meta name="claude:search" content="Circuit simulator in the browser, in English, Spanish, German, French, Russian and Chinese: draw a schematic with drag and drop, run it with ngspice and see voltages, moving current and waveforms on the drawing. Has an oscilloscope, Bode plot, truth tables, circuit theory tools, digital logic, control blocks and bare microcontrollers programmed in C. Similar to Tinkercad Circuits, Proteus, Multisim, Falstad or Wokwi. Dark floating panels over a dotted sheet.">
 <!--STYLE-->
 <style>
   #boot { position: fixed; inset: 0; display: grid; place-items: center; background: #16181d; }
@@ -28,7 +28,7 @@
     var f = document.getElementById('fatal');
     if (!document.getElementById('boot') || !f.hidden) return;
     f.hidden = false;
-    f.textContent = 'Lazy Sim no pudo arrancar aquí. Si es una vista previa, descarga el archivo y ábrelo en tu navegador.\nLazy Sim could not start here. If this is a preview, download the file and open it in your browser.';
+    f.textContent = 'Lazy Sim could not start here. If this is a preview, download the file and open it in your browser.';
   }, 12000); });
 </script>
 <script type="module" src="./loader.js"></script>

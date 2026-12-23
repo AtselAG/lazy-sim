@@ -483,7 +483,7 @@ fn entries(s: &'static str) -> impl Iterator<Item = (&'static str, Vec<String>)>
     })
 }
 fn pick(p: &Pair) -> &str {
-    &p[!is_es() as usize]
+    t(&p[0], &p[1])
 }
 
 /// What a part does, in one or two sentences.

@@ -864,7 +864,7 @@ mod tests {
         assert_eq!(ms("C + B·0"), [1, 3]);
         assert_eq!(parse_expr("Cin(S1 + S0)' + S10").unwrap().0, ["Cin", "S0", "S1", "S10"]);
         assert_eq!(parse_expr("1").unwrap(), (vec![], vec![0]));
-        crate::util::set_es(true);
+        crate::util::set_lang(crate::util::Lang::Es);
         for (e, m) in [
             ("", "Escribe"),
             ("A +", "termina"),

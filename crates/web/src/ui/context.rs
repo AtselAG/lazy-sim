@@ -34,7 +34,7 @@ pub fn copy_link(a: &mut App) {
 fn rows(a: &App) -> Vec<Row> {
     let mut v = vec![];
     let act = |icon, es, en, id: &str, k: Act| {
-        let key = a.keys_of(id).first().map_or(String::new(), |k| shown(k, a.prefs.es));
+        let key = a.keys_of(id).first().map_or(String::new(), |k| shown(k));
         Row::Do(Item { icon, name: t(es, en).into(), key, run: Arc::new(move |a| a.run(k)) })
     };
     let own = |icon, name: String, f: Arc<dyn Fn(&mut App) + Send + Sync>| {

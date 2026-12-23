@@ -500,7 +500,10 @@ pub fn defs() -> Vec<Def> {
                 "act",
                 "Acción",
                 "Action",
-                PK::Select(vec![("closes".into(), "closes".into()), ("opens".into(), "opens".into())]),
+                PK::Select(vec![
+                    ("closes".into(), both(("Cierra", "Closes"))),
+                    ("opens".into(), both(("Abre", "Opens"))),
+                ]),
                 "closes",
             )
             .label(|p| {

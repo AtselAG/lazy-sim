@@ -5,7 +5,7 @@
     python3 tools/derive_models.py --check    fail if the model file is not what the tables give
 
 The tables hold facts from datasheets; every SPICE parameter is computed here from those facts and the
-textbook device equations. No maker's or library's model card is an input. docs/MODELOS.md explains the limits.
+textbook device equations. No maker's or library's model card is an input. docs/MODELS.md explains the limits.
 
 Tables: units are V, A, ohm, S unless the column name says otherwise (_pf, _ns, _ma, _us, _mhz).
 A cell "100..300" is a published range and stands for its geometric mean. An empty cell leaves out whatever

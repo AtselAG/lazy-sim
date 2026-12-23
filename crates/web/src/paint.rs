@@ -24,7 +24,10 @@ use web_sys::CanvasRenderingContext2d as Ctx;
 type P2 = (f32, f32);
 
 pub fn font(size: f32, bold: bool) -> String {
-    format!("{} {size:.1}px 'JetBrains Mono', monospace", if bold { 600 } else { 400 })
+    format!(
+        "{} {size:.1}px 'JetBrains Mono', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', monospace",
+        if bold { 600 } else { 400 }
+    )
 }
 fn path(g: &Ctx, pts: &[P2]) {
     g.begin_path();

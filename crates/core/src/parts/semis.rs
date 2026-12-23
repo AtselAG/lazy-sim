@@ -1,6 +1,9 @@
 //! Diodes and transistors. Each takes either an ideal model or a real part from the manufacturer database (`part`).
 use super::*;
 use crate::real;
+/// Names of the colours in `LEDS`.
+pub const LED_NAMES: [L2; 5] =
+    [("Rojo", "Red"), ("Verde", "Green"), ("Azul", "Blue"), ("Amarillo", "Yellow"), ("Blanco", "White")];
 pub const LEDS: [(&str, (u8, u8, u8), f64); 5] = [
     ("red", (255, 59, 48), 3.73),
     ("green", (47, 212, 90), 4.4),
@@ -516,18 +519,7 @@ pub fn defs() -> Vec<Def> {
                 "color",
                 "Color",
                 "Color",
-                PK::Select(
-                    LEDS.iter()
-                        .zip([
-                            "Rojo / Red",
-                            "Verde / Green",
-                            "Azul / Blue",
-                            "Amarillo / Yellow",
-                            "Blanco / White",
-                        ])
-                        .map(|(l, n)| (l.0.to_string(), n.to_string()))
-                        .collect(),
-                ),
+                PK::Select(LEDS.iter().zip(LED_NAMES).map(|(l, n)| (l.0.to_string(), both(n))).collect()),
                 "red",
             )
             .label(|p| {

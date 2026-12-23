@@ -1,23 +1,23 @@
-# Contribuir
+# Contributing
 
-## Preparar el entorno
+## Set up the environment
 
-Sigue «Compilar la app web» del [README](README.md). Para trabajar solo en el núcleo bastan Rust, Node y `npm i` dentro de `tools`.
+Follow "Build the web app" in the [README](README.md). To work only on the core, Rust, Node and `npm i` inside `tools` are enough.
 
-Antes de un cambio grande, lee [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) y [docs/DECISIONES.md](docs/DECISIONES.md). Si tu cambio contradice una decisión, primero se discute la decisión. Para piezas, librerías, instrumentos o temas, usa [docs/AGREGAR_COMPONENTES.md](docs/AGREGAR_COMPONENTES.md).
+Before a large change, read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DECISIONS.md](docs/DECISIONS.md). If your change contradicts a decision, the decision is discussed first. For parts, libraries, instruments or themes, use [docs/ADDING_PARTS.md](docs/ADDING_PARTS.md).
 
-## Reglas del código
+## Code rules
 
-- Identificadores y comentarios en inglés. Textos visibles en español e inglés, con `t("es", "en")`.
-- `cs-core`, `cs-mcu` y `cs-editor` no dependen de la interfaz ni del navegador. Lo que toque al navegador va en `cs-web`, detrás del trait `Host`.
-- En `cs-web`, no llames a `cx` dentro de otro cierre de `cx` ([por qué](docs/ARQUITECTURA.md#cx-leer-y-cambiar)).
-- El formato lo decide `cargo fmt`.
-- Los `id` de componentes, los nombres de parámetros y las posiciones de pines son formato de archivo. Cambiarlos rompe proyectos guardados.
-- Si agregas un campo al documento, ponle `#[serde(default)]`.
-- Un error debe decir qué pasó y qué hacer, con el nombre de la pieza o la línea del programa.
-- Comenta el porqué, no lo que ya dice el código.
+- Identifiers and comments in English. Visible texts in Spanish and English, with `t("es", "en")`.
+- `cs-core`, `cs-mcu` and `cs-editor` do not depend on the interface or the browser. Anything that touches the browser goes in `cs-web`, behind the `Host` trait.
+- In `cs-web`, do not call `cx` inside another `cx` closure ([why](docs/ARCHITECTURE.md#cx-read-and-change)).
+- `cargo fmt` decides the formatting.
+- Part `id`s, parameter names and pin positions are file format. Changing them breaks saved projects.
+- If you add a field to the document, give it `#[serde(default)]`.
+- An error must say what happened and what to do, with the name of the part or the line of the program.
+- Comment the why, not what the code already says.
 
-## Pruebas
+## Tests
 
 ```bash
 cargo fmt --check
@@ -26,23 +26,23 @@ cargo test -p cs-web
 node tools/build.mjs
 ```
 
-- Pieza nueva: una prueba con un valor que puedas calcular a mano, en `crates/cli/tests/regression.rs`.
-- Acción del editor (deshacer, mover, encolar corridas): `crates/editor/tests/editor.rs`, con su `Host` de prueba.
-- Función o librería para programas: `crates/mcu/tests/lang.rs`; errores comunes de clase, `student.rs`; registros y temporizadores, `timers.rs`.
-- Error corregido: una prueba que falle sin el arreglo.
+- New part: a test with a value you can work out by hand, in `crates/cli/tests/regression.rs`.
+- Editor action (undo, move, queue runs): `crates/editor/tests/editor.rs`, with its test `Host`.
+- Function or library for programs: `crates/mcu/tests/lang.rs`; common classroom mistakes, `student.rs`; registers and timers, `timers.rs`.
+- Fixed bug: a test that fails without the fix.
 
-De la interfaz solo se prueba el contraste de los temas. Revísalos en escritorio, en un teléfono o ventana angosta, solo con teclado y en el tema inicial oscuro.
+In the interface, only the contrast of the themes is tested. Check your changes on a desktop, on a phone or in a narrow window, with the keyboard only and in the initial dark theme.
 
-## Enviar el cambio
+## Send the change
 
-El repositorio es `AtselAG/lazy-sim`: haz un fork y manda un pull request.
+The repository is `AtselAG/lazy-sim`: fork it and send a pull request.
 
-1. Una rama por tema, con commits que expliquen el motivo.
-2. Actualiza `CHANGELOG.md` si quien usa la app lo va a notar.
-3. En el pull request di qué cambia, cómo lo probaste y qué quedó fuera. Con captura si se ve.
+1. One branch per topic, with commits that explain the reason.
+2. Update `CHANGELOG.md` if people who use the app will notice the change.
+3. In the pull request, say what changes, how you tested it and what was left out. Add a screenshot if it is visible.
 
-## Datos y licencias
+## Data and licenses
 
-Tu código se publica bajo GPL-3.0-or-later. No agregues fuentes, imágenes ni código sin una licencia que permita redistribuirlos, y anótalos en `THIRD_PARTY.md` y `web/licenses.txt`.
+Your code is published under GPL-3.0-or-later. Do not add fonts, images or code without a license that allows redistribution, and list them in `THIRD_PARTY.md` and `web/licenses.txt`.
 
-Para agregar una pieza real, pon sus cifras en `tools/data/` y corre `python3 tools/derive_models.py`. No copies parámetros de un modelo SPICE ajeno, aunque sea público. Los pasos están en [docs/MODELOS.md](docs/MODELOS.md).
+To add a real part, put its figures in `tools/data/` and run `python3 tools/derive_models.py`. Do not copy parameters from someone else's SPICE model, even if it is public. The steps are in [docs/MODELS.md](docs/MODELS.md).

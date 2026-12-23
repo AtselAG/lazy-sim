@@ -91,10 +91,9 @@ pub fn after(doc: &Doc, r: &Res) -> Vec<Issue> {
     let mut o = vec![];
     for p in &doc.comps {
         let Some(at) = At::new(r, p, r.end) else { continue };
-        if let Some(f) = at.d.check {
-            for q in f(p, &at) {
-                o.push(is(if q.hurt { Level::Bad } else { Level::Warn }, &p.id, q.text))
-            }
+        let own = at.d.check.map_or(vec![], |f| f(p, &at));
+        for q in own.into_iter().chain(parts::levels::check(&at)) {
+            o.push(is(if q.hurt { Level::Bad } else { Level::Warn }, &p.id, q.text))
         }
     }
     if r.imax > 100.0 {

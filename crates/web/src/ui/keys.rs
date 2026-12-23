@@ -23,11 +23,10 @@ pub fn Keys(cx: Cx) -> impl IntoView {
             return;
         }
         let c = combo(e.ctrl_key() || e.meta_key(), e.alt_key(), e.shift_key(), &key);
-        let es = is_es();
         if taken(&c) {
             say.set(format!(
                 "{} {}",
-                shown(&c, es),
+                shown(&c),
                 t(
                     "ya la usan el navegador o la hoja. Prueba otra",
                     "is used by the browser or the sheet. Try another"
@@ -37,7 +36,7 @@ pub fn Keys(cx: Cx) -> impl IntoView {
         }
         let lost = cx.act(|a| a.bind(r.id, &c));
         say.set(lost.map_or(String::new(), |n| {
-            format!("{} {} «{}»", shown(&c, es), t("se le quitó a", "was taken from"), t(n.0, n.1))
+            format!("{} {} «{}»", shown(&c), t("se le quitó a", "was taken from"), t(n.0, n.1))
         }));
         wait.set(None)
     };
@@ -51,7 +50,7 @@ pub fn Keys(cx: Cx) -> impl IntoView {
             if k.is_empty() {
                 t("Sin tecla", "None").into()
             } else {
-                k.iter().map(|k| shown(k, is_es())).collect::<Vec<_>>().join(t(" o ", " or "))
+                k.iter().map(|k| shown(k)).collect::<Vec<_>>().join(&format!(" {} ", t("o", "or")))
             }
         };
         view! {

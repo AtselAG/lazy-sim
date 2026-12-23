@@ -1,0 +1,1904 @@
+# English, tab, translation. A line break inside a text is written \n. See tools/i18n.py
+I don't understand the symbol	Je ne comprends pas le symbole
+position	position
+Too many nested parentheses or negations	Trop de parenthèses ou de négations imbriquées
+Missing the closing parenthesis for position	Il manque la parenthèse fermante de la position
+An input is missing before position	Il manque une entrée avant la position
+The expression ends too soon: an input is missing	L'expression s'arrête trop tôt : il manque une entrée
+Only the output name goes before the =, for example F = A·B	Avant le =, mets seulement le nom de la sortie, par exemple F = A·B
+Type an expression, for example A·B + C'	Écris une expression, par exemple A·B + C'
+The expression is too long (1000 characters at most)	L'expression est trop longue (1000 caractères au maximum)
+Extra parenthesis at position	Parenthèse en trop à la position
+Unexpected text at position	Texte inattendu à la position
+At most	Au maximum
+inputs are accepted	entrées acceptées
+The expression is always	L'expression vaut toujours
+there is no circuit to draw	il n'y a pas de circuit à dessiner
+is in parallel with another voltage source, or shorted. I added 1 mΩ in series so it can be solved.	est en parallèle avec une autre source de tension, ou en court-circuit. J'ai ajouté 1 mΩ en série pour pouvoir calculer.
+no longer exists as a part	n'existe plus comme composant
+asks for part	demande le composant
+which is not loaded: the ideal model is used instead. Load your library to use it.	qui n'est pas chargé : le modèle idéal est utilisé à la place. Charge ta bibliothèque pour l'utiliser.
+is not connected to anything	n'est relié à rien
+has one loose end, so no current can flow	a une extrémité en l'air, aucun courant ne peut passer
+has pin	a la broche
+unconnected	non connectée
+has both ends on the same wire	a ses deux extrémités sur le même fil
+There is a huge current	Il y a un courant énorme
+Almost certainly a short.	C'est sûrement un court-circuit.
+The circuit has no unique solution: look for shorted sources or parts with no path to ground.	Le circuit n'a pas de solution unique : cherche des sources en court-circuit ou des composants sans liaison à la masse.
+ngspice could not advance: something changes too fast. Check extreme values, or add a small resistance to switched capacitors and inductors.	ngspice n'a pas pu avancer : quelque chose change trop vite. Vérifie les valeurs extrêmes, ou ajoute une petite résistance aux condensateurs et bobines commutés.
+The run took too long. Use a shorter time window.	La simulation a pris trop de temps. Utilise une fenêtre de temps plus courte.
+no result returned	n'a renvoyé aucun résultat
+There is no ground, so 0 V is	Il n'y a pas de masse, donc 0 V est
+the negative terminal of	la borne négative de
+the second pin of	la deuxième broche de
+Add a ground to choose your own reference.	Ajoute une masse pour choisir ta référence.
+Stable	Stable
+Marginally stable: poles on the imaginary axis	Marginalement stable : pôles sur l'axe imaginaire
+Unstable: repeated poles on the imaginary axis	Instable : pôles multiples sur l'axe imaginaire
+Unstable: there are poles in the right half-plane	Instable : il y a des pôles dans le demi-plan droit
+RC low-pass filter	Filtre passe-bas RC
+Measure it with the Bode instrument: it cuts at 1 kHz	Mesure-le avec l'instrument Bode : il coupe à 1 kHz
+Common-emitter amplifier	Amplificateur à émetteur commun
+A real 2N3904 amplifies 10 mV more than 100 times	Un vrai 2N3904 amplifie 10 mV plus de 100 fois
+Motor with a MOSFET and PWM	Moteur avec MOSFET et PWM
+A real IRF540N and 1N5819; lower the duty cycle to slow the motor	De vrais IRF540N et 1N5819 ; baisse le rapport cyclique et le moteur ralentit
+GND	GND
+~11 PB3	~11 PB3
+PD3 ~3	PD3 ~3
+VDD	VDD
+RS	RS
+ATmega328P and a 16×2 LCD	ATmega328P et écran LCD 16×2
+The LCD is decoded from the real voltages on its pins	L'écran LCD est décodé à partir des tensions réelles sur ses broches
+PD6 ~6	PD6 ~6
+VSS	VSS
+H-bridge with an L293D	Pont en H avec un L293D
+The motor reverses every half second	Le moteur change de sens toutes les demi-secondes
+A5 PC5	A5 PC5
+SCL	SCL
+Clock with DS1307 and LCD	Horloge avec DS1307 et LCD
+Both share the I²C bus	Les deux partagent le bus I²C
+Tilt with MPU6050	Inclinaison avec MPU6050
+Change its acceleration and watch the console	Change son accélération et regarde la console
+VCC	VCC
+ESP32 and an OLED display	ESP32 et écran OLED
+Draws text and a moving ball	Dessine du texte et une balle qui bouge
+RP2040 and a NeoPixel strip	RP2040 et ruban NeoPixel
+A moving rainbow	Un arc-en-ciel qui défile
+PIC16F877A: blink	PIC16F877A : clignotement
+XC8 C with TRISB and PORTB	C de XC8 avec TRISB et PORTB
+~9 PB1	~9 PB1
+28BYJ-48 stepper motor	Moteur pas à pas 28BYJ-48
+A ULN2003 drives the four phases	Un ULN2003 commande les quatre phases
+PD5 ~5	PD5 ~5
+PD7 7	PD7 7
+4×4 keypad	Clavier 4×4
+Press a key and it appears on the serial port	Appuie sur une touche et elle apparaît sur le port série
+Combinational logic	Logique combinatoire
+F = A·B + C̄. Get its truth table in Instruments	F = A·B + C̄. Demande sa table de vérité dans Instruments
+First-order step response	Réponse à un échelon, premier ordre
+At t = τ the output is at 63.2 % of its final value	À t = τ, la sortie est à 63.2 % de sa valeur finale
+Second-order step response	Réponse à un échelon, second ordre
+With ζ = 0.3 it overshoots 37 % and rings; raise ζ to calm it down	Avec ζ = 0.3, elle dépasse de 37 % et oscille ; augmente ζ pour la calmer
+Closed loop with a PID	Boucle fermée avec un PID
+The integral term drives the error to zero; remove Ki and it no longer reaches the reference	L'action intégrale annule l'erreur ; enlève Ki et la sortie n'atteint plus la consigne
+DC motor speed control	Vitesse d'un moteur DC
+1/(Ls+R), Kt, 1/(Js+b) and the back EMF Ke, with a ±24 V PI. 1 V stands for 1 rad/s	1/(Ls+R), Kt, 1/(Js+b) et la force contre-électromotrice Ke, avec un PI de ±24 V. 1 V représente 1 rad/s
+RC filter against its H(s)	Filtre RC comparé à son H(s)
+1/(RCs+1) with RC = 1 ms gives the same curve as the real circuit; compare them in Bode too	1/(RCs+1) avec RC = 1 ms donne la même courbe que le circuit réel ; compare-les aussi dans Bode
+Fourier: square to sine	Fourier : du carré au sinus
+The system resonates at 100 Hz: the fundamental (4/π) comes out 5 times larger and the harmonics nearly vanish. Compare both in Spectrum	Le système résonne à 100 Hz : le fondamental (4/π) sort 5 fois plus grand et les harmoniques disparaissent presque. Compare les deux dans Spectre
+4-bit ALU	ALU 4 bits
+Change OP2 OP1 OP0: 000 add, 001 subtract, 010 AND, 011 OR, 100 XOR, 101 NOT A, 110 A<<1, 111 pass B	Change OP2 OP1 OP0 : 000 addition, 001 soustraction, 010 AND, 011 OR, 100 XOR, 101 NOT A, 110 A<<1, 111 laisse passer B
+false	false
+Bank of 4 registers	Banc de 4 registres
+W1 W0 picks where to write, WE allows it; R1 R0 picks which one is read, as in a processor	W1 W0 choisit où écrire, WE l'autorise ; R1 R0 choisit lequel est lu, comme dans un processeur
+RAM: write and read	RAM : écrire et lire
+With WE at 1, each rising edge stores D at address A. Set WE to 0 and step through the addresses to read	Avec WE à 1, chaque front montant range D à l'adresse A. Mets WE à 0 et parcours les adresses pour lire
+Traffic light with flip-flops	Feu tricolore à bascules
+Moore machine: 00 green, 01 yellow, 10 and 11 red. D1 = Q1 ⊕ Q0, D0 = Q0'	Machine de Moore : 00 vert, 01 jaune, 10 et 11 rouge. D1 = Q1 ⊕ Q0, D0 = Q0'
+Adder and subtractor	Additionneur et soustracteur
+M = 0 adds. M = 1 inverts B and carries in a 1: A + B' + 1 = A − B in two's complement	M = 0 additionne. M = 1 inverse B et ajoute une retenue de 1 : A + B' + 1 = A − B en complément à 2
+Two meshes, two sources	Deux mailles, deux sources
+Superposition: V1 gives 6 V and V2 gives 1.5 V to the middle resistor	Superposition : V1 apporte 6 V et V2 apporte 1.5 V à la résistance du milieu
+Thévenin with a load	Thévenin avec une charge
+R4 is the load: it sees 8 V behind 3 kΩ, so power peaks at 3 kΩ	R4 est la charge : elle voit 8 V derrière 3 kΩ, donc la puissance est maximale à 3 kΩ
+Wheatstone bridge	Pont de Wheatstone
+Set R4 to 2 kΩ and the voltmeter reads zero: the bridge is balanced	Mets R4 à 2 kΩ et le voltmètre indique zéro : le pont est équilibré
+Series RLC resonance	Résonance RLC série
+At 1.59 kHz the capacitor reaches 10 times the source voltage (Q = 10)	À 1.59 kHz, le condensateur atteint 10 fois la tension de la source (Q = 10)
+Power factor	Facteur de puissance
+A load with factor 0.6; close the switch and the capacitor raises it to 0.95	Une charge de facteur 0.6 ; ferme l'interrupteur et le condensateur le fait monter à 0.95
+Start/stop with self-holding	Marche/arrêt avec auto-maintien
+Press the green button: contact 13-14 keeps the coil on. The red one releases it	Appuie sur le bouton vert : le contact 13-14 maintient la bobine. Le rouge la relâche
+Delayed start	Démarrage temporisé
+The timer counts 1 s (yellow lamp), then pulls the contactor in (green lamp)	Le temporisateur compte 1 s (voyant jaune), puis enclenche le contacteur (voyant vert)
+Three-phase star load	Charge triphasée en étoile
+Three equal currents 120° apart: no neutral is needed	Trois courants égaux décalés de 120° : le neutre est inutile
+Qty	Qté
+Part	Composant
+Value	Valeur
+Maker	Fabricant
+References	Références
+Contact	Contact
+closed	fermé
+open	ouvert
+Voltage across	Tension
+Current	Courant
+operated (15 to 18)	actionné (15 vers 18)
+at rest (15 to 16)	au repos (15 vers 16)
+Coil	Bobine
+Time counted	Temps écoulé
+Contact current	I contact
+Coil voltage	V bobine
+pressed	appuyé
+NO	NO
+latched	verrouillé
+State	État
+energized	excité
+released	au repos
+Coil current	I bobine
+Pole 1-2 current	I pôle 1-2
+Pole 3-4 current	I pôle 3-4
+Pole 5-6 current	I pôle 5-6
+Contacts	Contacts
+gets	reçoit
+but is rated	mais prévu pour
+Line voltage (RMS)	V composée (RMS)
+Phase voltage (RMS)	V simple (RMS)
+Power now	Puissance actuelle
+star	étoile
+V from U to V	V entre U et V
+Delay	Délai
+Coil resistance	R de la bobine
+Pull-in voltage	Tension d'enclenchement
+Push button NO	Bouton-poussoir NO
+Held down	Appuyé
+Push button NC	Bouton-poussoir NC
+Emergency stop	Arrêt d'urgence
+Limit switch	Fin de course
+Cam	Came
+Contactor	Contacteur
+On-delay timer relay (TON)	Relais temporisé au travail (TON)
+Off-delay timer relay (TOF)	Relais temporisé au repos (TOF)
+Pilot lamp	Voyant
+Color	Couleur
+Rated voltage	Tension nominale
+Rated current	Courant nominal
+Three-phase source	Source triphasée
+Phase amplitude (peak)	Amplitude de phase (crête)
+Frequency	Fréquence
+Three-phase motor (R-L load)	Moteur triphasé (charge R-L)
+R per phase	R par phase
+L per phase	L par phase
+Latched	Verrouillé
+Released	Relâché
+Operated	Actionné
+Free	Libre
+Normally closed	Normalement fermé
+Normally open	Normalement ouvert
+has coefficients that cannot be read; write numbers split by spaces, like 1 3 2	a des coefficients illisibles ; écris des nombres séparés par des espaces, comme 1 3 2
+has a denominator equal to zero	a un dénominateur égal à zéro
+is above order 5, the maximum	dépasse l'ordre 5, qui est le maximum
+is improper: the numerator cannot have a higher degree than the denominator	est impropre : le degré du numérateur ne peut pas dépasser celui du dénominateur
+Input	Entrée
+Output	Sortie
+Error	Erreur
+DC gain	Gain statique
+Pole	Pôle
+Stability	Stabilité
+saturated high	saturé en haut
+saturated low	saturé en bas
+linear	linéaire
+Error (input)	Erreur (entrée)
+P term	Terme P
+I term	Terme I
+D term	Terme D
+Gain K	Gain K
+Summing point	Sommateur
+Left input	Entrée gauche
+Bottom input	Entrée du bas
+Top input	Entrée du haut
+Integrator K/s	Intégrateur K/s
+Initial value	Valeur initiale
+High limit	Limite haute
+Low limit	Limite basse
+First order K/(τs+1)	Premier ordre K/(τs+1)
+Time constant τ	Constante de temps τ
+Second order (ζ, ωn)	Second ordre (ζ, ωn)
+Damping ζ	Amortissement ζ
+Natural frequency ωn (rad/s)	Pulsation propre ωn (rad/s)
+Transfer function H(s)	Fonction de transfert H(s)
+Numerator (highest power first)	Numérateur (puissances décroissantes)
+Denominator (highest power first)	Dénominateur (puissances décroissantes)
+PID controller	Correcteur PID
+Proportional Kp	Proportionnel Kp
+Integral Ki (1/s)	Intégral Ki (1/s)
+Derivative Kd (s)	Dérivé Kd (s)
+Derivative filter N (rad/s)	Filtre dérivé N (rad/s)
+Saturation	Saturation
+Transport delay	Retard pur
+Delay T	Retard T
+Step	Échelon
+Final value	Valeur finale
+Starts at	Commence à
+off	off
+Limited	Avec limites
+Unlimited	Sans limites
+The .subckt has no .ends line	Le .subckt n'a pas de ligne .ends
+The .subckt needs a name and at least two nodes	Le .subckt a besoin d'un nom et d'au moins deux nœuds
+Unknown model type	Type de modèle inconnu
+Paste text that has a .model or a .subckt	Colle un texte contenant un .model ou un .subckt
+Output current	I sortie
+Voltage of a 1	Tension du 1
+Level	Niveau
+Voltage	Tension
+Current out	Courant fourni
+Period	Période
+Reads	Lit
+Count	Compte
+Clock	Horloge
+Reset	Reset
+Shows	Affiche
+Bits	Bits
+common cathode	cathode commune
+Segment	Segment
+Segment a current	I segment a
+Logic input	Entrée logique
+Label	Étiquette
+Hex input	Entrée hexadécimale
+Value (0–15)	Valeur (0–15)
+Logic probe	Sonde logique
+D flip-flop	Bascule D
+T flip-flop	Bascule T
+JK flip-flop	Bascule JK
+SR latch	Verrou SR
+4-bit counter	Compteur 4 bits
+74HC595 (shift register)	74HC595 (registre)
+Multiplexer 2:1	Multiplexeur 2:1
+4-bit adder	Additionneur 4 bits
+3-to-8 decoder	Décodeur 3 vers 8
+BCD to 7-segment	BCD vers 7 segments
+4-bit DAC	CNA 4 bits
+Reference V	V de référence
+Hex display	Afficheur hexadécimal
+7-segment display	Afficheur 7 segments
+V+ minus V−	V+ moins V−
+V+ input	Entrée V+
+V− input	Entrée V−
+is powered with	est alimenté en
+but its limit is	mais sa limite est de
+high	haute
+low	basse
+V output	V sortie
+V threshold	V seuil
+V trigger	V déclenchement
+Supply	Alimentation
+Supply current	I alimentation
+Threshold pin	Broche de seuil
+regulating	en régulation
+out of regulation	hors régulation
+V in	V entrée
+V out	V sortie
+I out	I sortie
+Heat	Chaleur
+is fed	reçoit
+delivers more current than it can	fournit plus de courant qu'il ne peut
+LED current	I de la LED
+Collector current	I collecteur
+V collector–emitter	V collecteur-émetteur
+Real part	Composant réel
+Supply +	Alimentation +
+Supply −	Alimentation −
+Open-loop gain	Gain en boucle ouverte
+Gain-bandwidth	Produit gain-bande
+Slew rate (V/µs)	Slew rate (V/µs)
+Output high	Sortie haute
+Output low	Sortie basse
+Gain	Gain
+555 timer	Temporisateur 555
+Voltage regulator	Régulateur de tension
+Output voltage	Tension de sortie
+Dropout	Tension de déchet
+LM317 adjustable regulator	Régulateur ajustable LM317
+Optocoupler	Optocoupleur
+Transfer ratio %	Taux de transfert %
+ULN2003 (7 Darlingtons)	ULN2003 (7 Darlington)
+L293D (dual H-bridge)	L293D (double pont en H)
+its input	son entrée
+its inputs	ses entrées
+runs at	fonctionne à
+and a	et une
+is made for	est prévue pour
+to	à
+more than its supply	plus que son alimentation
+stays at	reste à
+at	à
+needs more than	a besoin de plus de
+to read 1 and less than	pour lire 1 et de moins de
+to read 0	pour lire 0
+Swap it for an HCT or use a level shifter	Remplace-la par une HCT ou utilise un convertisseur de niveau
+Use a level shifter	Utilise un convertisseur de niveau
+Family	Famille
+the contents must be up to 16 words of	le contenu doit faire au plus 16 mots de
+hexadecimal digit(s); anything else counts as 0	chiffre(s) hexadécimal(aux) ; tout le reste vaut 0
+Selected	Sélection
+Output Y	Sortie Y
+Data / enable	Donnée / validation
+Selected output	Sortie choisie
+Result	Résultat
+Operation	Opération
+Carry C	Retenue C
+A ≥ B, no borrow	A ≥ B, sans retenue
+A < B, borrow	A < B, avec retenue
+Zero Z	Zéro Z
+Holds	Contient
+Input D	Entrée D
+Next clock edge	Prochain front
+in reset	en reset
+loads D	charge D
+keeps its value	garde sa valeur
+Next bit in	Prochain bit
+Direction	Sens
+up	montant
+down	descendant
+Enabled	Validé
+WRITE	ÉCRIT
+READ	LIT
+Address	Adresse
+Stored word	Mot mémorisé
+writes D at the address	écrit D à l'adresse
+changes nothing	ne change rien
+Data	Donnée
+Input A	Entrée A
+connected	connectée
+high impedance (Z)	haute impédance (Z)
+Bus voltage	Tension du bus
+Multiplexer 4:1	Multiplexeur 4:1
+Demux 1:4 / 2-to-4 decoder	Démux 1:4 / décodeur 2 vers 4
+4-bit comparator	Comparateur 4 bits
+4-bit register	Registre 4 bits
+Shift register	Registre à décalage
+Up/down counter	Compteur/décompteur
+16×4 RAM	RAM 16×4
+Initial contents (16 hex)	Contenu initial (16 hex)
+16×8 ROM	ROM 16×8
+Contents (16 hex bytes)	Contenu (16 octets hex)
+Tri-state buffer	Buffer 3 états
+ADD	SOMME
+SUB	DIFF
+AND	AND
+OR	OR
+XOR	XOR
+NOT A	NOT A
+PASS B	PASSE B
+Timer 3 in CTC (registers)	Timer 3 en CTC (registres)
+An LED on PB7 (pin 13) toggles every 100 ms without delay	Une LED sur PB7 (broche 13) bascule toutes les 100 ms sans delay
+Analog reading (XC8)	Lecture analogique (XC8)
+only AN0 is analog	seule AN0 est analogique
+right justified	justifié à droite
+channel 0, ADC on	canal 0, ADC allumé
+Button and LED (XC8)	Bouton et LED (XC8)
+every pin digital	toutes les broches numériques
+pull-ups of port B	résistances de tirage du port B
+comparators off: RA0 to RA3 digital	comparateurs éteints : RA0 à RA3 numériques
+XC8 C	C pour XC8
+RD0: output	RD0 : sortie
+right justified, Fosc/32	justifié à droite, Fosc/32
+TMR0 interrupt (XC8)	Interruption de TMR0 (XC8)
+RD0 toggles every 100 ms	RD0 bascule toutes les 100 ms
+GPIO with registers	GPIO avec registres
+LED on PC13, without HAL_GPIO	LED sur PC13, sans HAL_GPIO
+clock of port C	horloge du port C
+PC13 as output	PC13 en sortie
+Timer 1 in CTC (registers)	Timer 1 en CTC (registres)
+PB0 toggles every 100 ms without delay	PB0 bascule toutes les 100 ms sans delay
+PWM with registers	PWM avec registres
+Fades up an LED on PB3 (OC0)	Augmente la luminosité d'une LED sur PB3 (OC0)
+ADC with registers	ADC avec registres
+Shows the top 8 bits of PA0 on PORTC	Affiche sur PORTC les 8 bits de poids fort de PA0
+channel	canal
+External interrupt INT0 (registers)	Interruption externe INT0 (registres)
+A button between PD2 and ground toggles the LED on PB0	Un bouton entre PD2 et la masse fait basculer la LED de PB0
+pull-up	résistance de tirage
+falling edge	front descendant
+UART with registers	UART avec registres
+pin	sa broche
+carries	conduit
+but handles	mais ne supporte que
+above its supply of	plus que son alimentation de
+Blink	Clignotement
+Blink an LED	Faire clignoter une LED
+Button and LED	Bouton et LED
+The LED follows a button wired to GND	La LED suit un bouton relié à GND
+Fade (PWM)	Variation (PWM)
+Fade an LED in and out	Augmente et baisse la luminosité d'une LED
+Knob and servo	Bouton rotatif et servo
+A potentiometer moves the servo	Un potentiomètre commande le servo
+Servo sweep	Balayage de servo
+Distance alarm (HC-SR04)	Alarme de distance (HC-SR04)
+Light the LED when something is closer than 30 cm	Allume la LED si un objet est à moins de 30 cm
+Read a sensor	Lire un capteur
+Print the voltage on the serial port	Envoie la tension sur le port série
+Parallel LCD 16×2	LCD 16×2 parallèle
+I²C LCD 16×2	LCD 16×2 en I²C
+Temperature and humidity (DHT22)	Température et humidité (DHT22)
+NeoPixel strip	Ruban NeoPixel
+Button interrupt	Interruption par bouton
+Every press fires an interrupt	Chaque appui déclenche une interruption
+Plain C with registers	C pur avec registres
+Timer 1 interrupts every 100 ms and toggles PB5 (pin 13)	Le timer 1 interrompt toutes les 100 ms et fait basculer PB5 (broche 13)
+LED brightness on PD6 (pin 6) with timer 0	Luminosité d'une LED sur PD6 (broche 6) avec le timer 0
+A button from PD2 (pin 2) to GND toggles PB5	Un bouton entre PD2 (broche 2) et GND fait basculer PB5
+Timer 1 with interrupt	Timer 1 avec interruption
+Toggles PB0 every 50 ms	Fait basculer PB0 toutes les 50 ms
+RB0 toggles every 100 ms	RB0 bascule toutes les 100 ms
+internal clock, prescaler 1:16	horloge interne, prédiviseur 1:16
+Blink PC13 with registers; HAL only keeps time	Fait clignoter PC13 avec des registres ; HAL ne mesure que le temps
+port C clock	horloge du port C
+PC13: push-pull output, 2 MHz	PC13 : sortie push-pull, 2 MHz
+Hardware timer	Timer matériel
+A timer toggles the LED without delay (Arduino core 3.x)	Un timer fait basculer la LED sans delay (cœur Arduino 3.x)
+every 100 ms, repeating	toutes les 100 ms, en boucle
+Two FreeRTOS tasks	Deux tâches FreeRTOS
+Each task keeps its own pace	Chaque tâche garde son propre rythme
+Temperature (TMP36)	Température (TMP36)
+TMP36 on GPIO34; the LED lights above 30 °C	TMP36 sur GPIO34 ; la LED s'allume au-dessus de 30 °C
+ESP-IDF style	Style ESP-IDF
+STM32 HAL style	Style STM32 HAL
+Pico SDK	Pico SDK
+OLED display	Écran OLED
+Tilt (MPU6050)	Inclinaison (MPU6050)
+Move the acceleration of the sensor and watch the angle	Change l'accélération du capteur et observe l'angle
+MPU6050 not found	MPU6050 introuvable
+Angle	Angle
+Pressure and altitude (BMP280)	Pression et altitude (BMP280)
+Reads the sensor twice a second	Lit le capteur deux fois par seconde
+BMP280 not found	BMP280 introuvable
+Code	Code
+Power out	Puissance fournie
+Power	Puissance
+Keyboard key	Touche
+Sources	Sources
+Passive	Passifs
+Switches	Interrupteurs
+Semiconductors	Semi-conducteurs
+ICs	Circuits intégrés
+Digital	Numérique
+Control	Asservissement
+Micros	Micros
+Sensors	Capteurs
+Automation	Automatisme
+Outputs	Sorties
+through one LED: it takes 30 mA. Each one needs a resistor	dans une LED : elle supporte 30 mA. Il faut une résistance pour chacune
+Red	Rouge
+Green	Vert
+Blue	Bleu
+no power on +	pas d'alimentation sur +
+powered	alimenté
+Commanded	Consigne
+Signal	Signal
+Speed	Vitesse
+Torque	Couple
+Coil A current	I bobine A
+Coil B current	I bobine B
+Total current	I totale
+Input resistance	Résistance d'entrée
+Average	Moyenne
+Lamp	Lampe
+Resistance	Résistance
+Rated power	Puissance nominale
+RGB LED	LED RGB
+8-LED bar	Barre de 8 LED
+NeoPixel strip (WS2812)	Ruban NeoPixel (WS2812)
+Number of LEDs	Nombre de LED
+LCD 16×2 (parallel)	LCD 16×2 (parallèle)
+LCD 16×2 (I²C)	LCD 16×2 (I²C)
+I²C address	Adresse I²C
+OLED 128×64 (SSD1306)	OLED 128×64 (SSD1306)
+Servo motor	Servomoteur
+Speed (°/s)	Vitesse (°/s)
+Start angle (°)	Angle initial (°)
+DC motor	Moteur DC
+Winding resistance	R de l'induit
+Winding inductance	L de l'induit
+Motor constant (V·s/rad)	Constante (V·s/rad)
+Rotor inertia (kg·m²)	Inertie (kg·m²)
+Friction (N·m·s)	Frottement (N·m·s)
+Stepper motor (bipolar)	Moteur pas à pas (bipolaire)
+Coil inductance	L par bobine
+Steps per turn	Pas par tour
+28BYJ-48 (unipolar)	28BYJ-48 (unipolaire)
+Buzzer	Buzzer
+Sounds above	Sonne dès
+Speaker	Haut-parleur
+Impedance	Impédance
+Inductance	Inductance
+Voltmeter	Voltmètre
+Ammeter	Ampèremètre
+Wattmeter	Wattmètre
+Text note	Note de texte
+Text	Texte
+Charge	Charge
+Stored energy	Énergie
+sees	voit
+dissipates	dissipe
+but is rated for	mais ne supporte que
+is backwards: it sees reverse voltage	est à l'envers : il reçoit une tension inverse
+V end A	V extrémité A
+V wiper	V curseur
+V end B	V extrémité B
+I wiper	I curseur
+I end A	I extrémité A
+Resistance now	Résistance actuelle
+Primary voltage	V primaire
+Primary current	I primaire
+Secondary voltage	V secondaire
+Secondary current	I secondaire
+Primary	Primaire
+Secondary	Secondaire
+blown	grillé
+intact	intact
+Connected to	Relié à
+upper contact	contact du haut
+lower contact	contact du bas
+V common	V commun
+opens at	s'ouvre à
+closes at	se ferme à
+energized (COM to NO)	excité (COM vers NO)
+released (COM to NC)	au repos (COM vers NC)
+Resistor	Résistance
+Power rating	Puissance max
+Tolerance %	Tolérance %
+Capacitor	Condensateur
+Capacitance	Capacité
+ESR	ESR
+Voltage rating	Tension max
+Electrolytic cap	Condensateur chimique
+Inductor	Bobine
+Potentiometer	Potentiomètre
+Wiper	Curseur
+Thermistor (NTC)	Thermistance CTN
+R at 25 °C	R à 25 °C
+Beta (K)	Bêta (K)
+Temperature °C	Température °C
+Photoresistor	Photorésistance
+Dark resistance	R dans le noir
+Lit resistance	R éclairée
+Light	Lumière
+Transformer	Transformateur
+Turns ratio Np:Ns	Rapport Np:Ns
+Primary inductance	Inductance primaire
+Coupling	Couplage
+Crystal	Quartz
+Q factor	Facteur Q
+Fuse	Fusible
+Time at 2× (ms)	Temps à 2× (ms)
+Switch	Interrupteur
+Push button	Bouton-poussoir
+Changeover switch	Inverseur
+Position	Position
+Timed switch	Interrupteur temporisé
+Switch time	Instant
+Action	Action
+Relay	Relais
+Keypad 4×4	Clavier 4×4
+Key held	Touche appuyée
+Open	Ouvert
+Closed	Fermé
+Yes	Oui
+No	Non
+Upper contact	Contact du haut
+Lower contact	Contact du bas
+Closes	Se ferme
+Opens	S'ouvre
+conducting	passant
+reverse conducting	passant en inverse
+blocking	bloqué
+carries on average	conduit en moyenne
+sees a reverse voltage of	reçoit une tension inverse de
+holds off	supporte
+cut-off	bloqué
+saturation	saturé
+active	actif
+V base–emitter	V base-émetteur
+I base	I base
+I collector	I collecteur
+I emitter	I émetteur
+on (linear)	passant (ohmique)
+on (saturation)	passant (saturation)
+V gate–source	V grille-source
+V drain–source	V drain-source
+I drain	I drain
+its limit is	sa limite est de
+latched on	amorcé
+Gate current	I gâchette
+green	verte
+blue	bleue
+yellow	jaune
+white	blanche
+red	rouge
+limit	limite
+Use a larger series resistor.	Augmente la résistance en série.
+AC input	Entrée AC
+DC output	Sortie DC
+Gain β	Gain β
+Threshold	Tension de seuil
+Pinch-off voltage	Tension de pincement
+Idss	Idss
+Gate trigger current	Courant d'amorçage
+Holding current	Courant de maintien
+Diode	Diode
+Schottky diode	Diode Schottky
+Zener diode	Diode Zener
+Zener voltage	Tension Zener
+LED	LED
+Bridge rectifier	Pont redresseur
+SCR	Thyristor
+TRIAC	TRIAC
+Yellow	Jaune
+White	Blanc
+Detecting	Détecte
+yes	oui
+no	non
+Distance	Distance
+Echo length	Durée d'écho
+Trigger	Déclenchement
+Echo	Écho
+Temperature	Température
+Law	Loi
+Humidity	Humidité
+Acceleration	Accélération
+Rotation	Rotation
+Pressure	Pression
+Date	Date
+Ultrasonic HC-SR04	Ultrason HC-SR04
+Distance (cm)	Distance (cm)
+Temperature TMP36	Température TMP36
+Temperature (°C)	Température (°C)
+DHT22 (temp. and humidity)	DHT22 (temp. et humidité)
+Humidity (%)	Humidité (%)
+Acceleration X (g)	Accélération X (g)
+Acceleration Y (g)	Accélération Y (g)
+Acceleration Z (g)	Accélération Z (g)
+Rotation X (°/s)	Rotation X (°/s)
+Rotation Y (°/s)	Rotation Y (°/s)
+Rotation Z (°/s)	Rotation Z (°/s)
+Pressure (hPa)	Pression (hPa)
+Time at the start	Heure au départ
+Date (year-month-day)	Date (année-mois-jour)
+Joystick	Joystick
+Left to right	Gauche à droite
+Down to up	Bas en haut
+Button	Bouton
+MPU6050 (motion)	MPU6050 (mouvement)
+BMP280 (pressure, temp.)	BMP280 (pression, temp.)
+DS1307 (clock)	DS1307 (horloge)
+Moisture (%)	Humidité (%)
+Gas (%)	Gaz (%)
+Motion	Mouvement
+No motion	Aucun mouvement
+Obstacle	Obstacle
+Clear	Libre
+Touched	Touché
+Idle	Au repos
+missing	il manque
+it has too many brackets	elle a trop de parenthèses
+not a number:	ce n'est pas un nombre :
+unknown name	nom inconnu
+it is incomplete	elle est incomplète
+unexpected:	inattendu :
+Life at this current	Autonomie à ce courant
+days	jours
+is overloaded and its voltage sags:	est en surcharge et sa tension chute :
+the formula can't be read and counts as 0	la formule est illisible et vaut 0
+Control voltage	V de commande
+Cell type	Type de pile
+Internal resistance	Résistance interne
+Capacity (mAh)	Capacité (mAh)
+Amplitude	Amplitude
+DC offset	Décalage DC
+Phase (°)	Phase (°)
+Low level	Niveau bas
+High level	Niveau haut
+Duty cycle %	Rapport cyclique %
+Rise share %	Montée %
+Ground	Masse
+Supply rail	Rail d'alimentation
+Net label	Étiquette de nœud
+Name	Nom
+Test point	Point de test
+Voltage-controlled V	V commandée par V
+Gain (V/V)	Gain (V/V)
+Voltage-controlled I	I commandée par V
+Gain (A/V)	Gain (A/V)
+Custom	Autre
+There is no part	Il n'y a pas de composant
+ground	masse
+Choose a two-terminal part as the load, not a source or an ammeter.	Choisis comme charge un composant à deux bornes, ni source ni ampèremètre.
+Some results are missing, so the equivalent cannot be found.	Il manque des résultats pour calculer l'équivalent.
+The load is a short: give it some resistance.	La charge est un court-circuit : donne-lui une résistance.
+The circuit is not linear: this equivalent is the tangent at the present operating point of the load, and holds only near it.	Le circuit n'est pas linéaire : cet équivalent est la tangente au point de fonctionnement actuel de la charge, et n'est valable que près de lui.
+Rth is negative: the dependent sources deliver energy, so there is no maximum-power load.	Rth est négative : les sources commandées fournissent de l'énergie, il n'y a donc pas de charge de puissance maximale.
+Choose a two-terminal part.	Choisis un composant à deux bornes.
+There are no DC sources.	Il n'y a pas de source continue.
+Some results are missing, so the sources cannot be added.	Il manque des résultats pour additionner les sources.
+The sum differs from the full result: the circuit is not linear, so superposition does not apply.	La somme diffère du résultat complet : le circuit n'est pas linéaire, la superposition ne s'applique donc pas.
+Choose an AC or three-phase source.	Choisis une source AC ou triphasée.
+Node	Nœud
+The program is not running: see the message	Le programme ne tourne pas : regarde le message
+Wait for the calculation to finish	Attends la fin du calcul
+This is the first recorded line	C'est la première ligne enregistrée
+Mark a line by clicking its number	Marque une ligne en cliquant sur son numéro
+Nothing else runs within this time	Plus rien ne s'exécute dans cette durée
+This circuit has no source	Ce circuit n'a aucune source
+Type limits like 1k and 10k	Écris des limites comme 1k et 10k
+There are no values to change	Il n'y a pas de valeurs à changer
+Place 1 to 6 logic inputs and at least one logic probe	Place 1 à 6 entrées logiques et au moins une sonde logique
+Select a part to see its signals, and tick them in its panel to keep them here	Sélectionne un composant pour voir ses signaux, et coche-les dans son panneau pour les garder ici
+Tick two signals in the panel of their parts	Coche deux signaux dans le panneau de leurs composants
+Choose which value changes and its limits, then press Measure	Choisis la valeur qui change et ses limites, puis appuie sur Mesurer
+A source sweeps a range and the settled result is measured	Une source parcourt une plage et on mesure le résultat en régime établi
+Now	Actuel
+Min	Min
+Max	Max
+Peak-peak	Crête à crête
+Mean	Moyenne
+Duty	Rapport cycl.
+Rise	Montée
+Pick the input source and press Measure. The output is whatever is selected or ticked.	Choisis la source d'entrée et appuie sur Mesurer. La sortie est ce qui est sélectionné ou coché.
+Select the part where the output is	Sélectionne le composant où se trouve la sortie
+Each run changes resistors, capacitors and inductors within tolerance. Press Measure.	Chaque tirage change les résistances, condensateurs et bobines dans leur tolérance. Appuie sur Mesurer.
+Select the part to watch	Sélectionne le composant à observer
+maximum	maximum
+runs	tirages
+Needs logic inputs and logic probes on the sheet. Press Measure.	Il faut des entrées logiques et des sondes logiques sur la feuille. Appuie sur Mesurer.
+Gain margin	Marge de gain
+Phase margin	Marge de phase
+Peak gain	Gain maximal
+Oscilloscope	Oscilloscope
+Signals against time, with zoom and two cursors	Signaux en fonction du temps, avec zoom et deux curseurs
+Multimeter	Multimètre
+Minimum, maximum, mean, RMS, frequency, duty and rise time	Minimum, maximum, moyenne, RMS, fréquence, rapport cyclique et temps de montée
+Bode plotter	Bode
+Gain and phase against frequency	Gain et phase en fonction de la fréquence
+Spectrum	Spectre
+Fourier transform and distortion (THD)	Transformée de Fourier et distorsion (THD)
+Logic analyzer	Analyseur logique
+Digital signals, one per row	Signaux numériques, un par ligne
+XY mode	Mode XY
+One signal against another: curves and Lissajous	Un signal en fonction d'un autre : courbes et Lissajous
+Value sweep	Balayage d'une valeur
+Repeats the run with different values of one part	Répète la simulation avec différentes valeurs d'un composant
+Tolerances	Tolérances
+Monte Carlo: how much things move with real-world parts	Monte Carlo : combien tout varie avec des composants réels
+DC sweep	Balayage DC
+Transfer and transistor curves	Courbes de transfert et de transistor
+Truth table	Table de vérité
+Every combination, Karnaugh map and minimal form	Toutes les combinaisons, tableau de Karnaugh et forme minimale
+Circuit theory	Théorie des circuits
+Nodes, Thévenin, superposition, phasors and power	Nœuds, Thévenin, superposition, phaseurs et puissance
+Step response	Réponse indicielle
+Overshoot, rise, settling and error	Dépassement, montée, établissement et erreur
+Del	Suppr
+Backspace	Retour arr.
+Space	Espace
+Ins	Inser
+PageUp	Pg préc
+PageDown	Pg suiv
+Home	Début
+End	Fin
+Select a microcontroller	Sélectionne un microcontrôleur
+Undo	Annuler
+Redo	Rétablir
+Copy	Copier
+Cut	Couper
+Paste	Coller
+Duplicate	Dupliquer
+Select all	Tout sélectionner
+Delete	Supprimer
+Rotate	Pivoter
+Flip	Retourner
+Save in your projects	Enregistrer dans tes projets
+Wire	Fil
+Select an area	Sélectionner une zone
+Move the sheet	Déplacer la feuille
+Pause or run	Pause ou reprise
+Back to the start	Revenir au début
+Fit	Tout voir
+Zoom in	Zoom avant
+Zoom out	Zoom arrière
+Find a part	Chercher un composant
+Microcontrollers	Microcontrôleurs
+Instruments	Instruments
+Program of the selected chip	Programme de la puce sélectionnée
+Sheet options	Options de la feuille
+Real parts	Composants réels
+Examples	Exemples
+Keyboard shortcuts	Raccourcis clavier
+Start or leave step by step	Activer ou quitter le pas à pas
+Edit	Édition
+Tools	Outils
+Simulation and view	Simulation et affichage
+Windows	Fenêtres
+Program step by step	Programme pas à pas
+Place a part	Placer un composant
+Get to know the sheet	Découvre la feuille
+Current, voltage and how to change a value	Le courant, la tension et comment changer une valeur
+Click switch SW1 to open it.	Clique sur l'interrupteur SW1 pour l'ouvrir.
+Without a complete path there is no current: the dots stop and the LED goes out.	Sans chemin complet, il n'y a pas de courant : les points s'arrêtent et la LED s'éteint.
+Close it again.	Referme-le.
+The moving dots are the current. Each wire's colour is its voltage, and it changes across a part.	Les points qui bougent sont le courant. La couleur de chaque fil est sa tension, et elle change en traversant un composant.
+Click resistor R1. On a phone, then tap the gear.	Clique sur la résistance R1. Sur un téléphone, touche ensuite l'engrenage.
+Here is everything about that part: what it does, its readings right now and its value.	Voici tout sur ce composant : ce qu'il fait, ses mesures en ce moment et sa valeur.
+Change its resistance from 330 to 1k.	Passe sa résistance de 330 à 1k.
+With three times the resistance a third of the current flows, and the LED is dimmer. That is Ohm's law: I = V / R.	Avec une résistance trois fois plus grande, il passe trois fois moins de courant et la LED éclaire moins. C'est la loi d'Ohm : I = V / R.
+Open the instruments.	Ouvre les instruments.
+The oscilloscope draws signals against time. Nothing changes here, so the lines are flat.	L'oscilloscope dessine les signaux en fonction du temps. Ici rien ne change, donc les lignes sont plates.
+Build your first circuit	Monte ton premier circuit
+Light an LED starting from a blank sheet	Allume une LED en partant d'une feuille blanche
+Open the list of parts.	Ouvre la liste des composants.
+Put a DC source on the sheet. Drag it, or tap it and then tap the sheet.	Place une Source DC sur la feuille. Fais-la glisser, ou touche-la puis touche la feuille.
+The source pushes the current. It leaves through + and comes back through −.	La source pousse le courant. Il sort par le + et revient par le −.
+Now a Resistor (in Passive) and an LED (in Semiconductors).	Ajoute maintenant une Résistance (dans Passifs) et une LED (dans Semi-conducteurs).
+The LED does not limit its own current. Without the resistor it would burn out.	La LED ne limite pas son propre courant. Sans la résistance, elle grillerait.
+Now the Ground, which is in Sources.	Ajoute maintenant la Masse, qui est dans Sources.
+Ground is the 0 V point. Every voltage is measured against it.	La masse est le point à 0 V. Toutes les tensions se mesurent par rapport à elle.
+Join the dots by dragging from one to another: the source's + to the resistor, the resistor to the LED, and the LED's other side to − and to ground. If it stays dark, flip the LED.	Relie les points en faisant glisser de l'un à l'autre : le + de la source à la résistance, la résistance à la LED, et l'autre côté de la LED au − et à la masse. Si elle reste éteinte, retourne la LED.
+It lights up. Current leaves +, crosses the resistor and the LED, and returns to the source.	Elle s'allume. Le courant sort du +, traverse la résistance et la LED, puis revient à la source.
+Save it: open the menu, go to Projects and choose Save this circuit.	Enregistre-le : ouvre le menu, va dans Projets et choisis Enregistrer ce circuit.
+You can open it again from Projects whenever you want.	Tu peux le rouvrir depuis Projets quand tu veux.
+Split a voltage	Partage une tension
+The divider, and what loading does to it	Le diviseur, et ce qui lui arrive quand on le charge
+Select R2 and find its voltage. On a phone, then tap the gear.	Sélectionne R2 et cherche sa tension. Sur un téléphone, touche ensuite l'engrenage.
+R1 and R2 are in series and share the 12 V. R2 gets about 7.2 V.	R1 et R2 sont en série et se partagent les 12 V. R2 reçoit environ 7.2 V.
+Delete R3 and look at R2's voltage again.	Supprime R3 et regarde de nouveau la tension de R2.
+It rose to 8.25 V, just what the formula gives: 12 × 2.2 / (1 + 2.2). R3 was taking current from that point and pulling it down.	Elle est montée à 8.25 V, exactement ce que donne la formule : 12 × 2.2 / (1 + 2.2). R3 prenait du courant en ce point et faisait baisser la tension.
+Change R2 to 1k, the same as R1.	Mets R2 à 1k, comme R1.
+Two equal resistors leave exactly half: 6 V.	Deux résistances égales laissent exactement la moitié : 6 V.
+Use the oscilloscope	Utilise l'oscilloscope
+Watch a capacitor charge	Regarde un condensateur se charger
+Click capacitor C1.	Clique sur le condensateur C1.
+Its voltage rises fast at first and then ever more slowly. In a time τ = R · C = 1 ms it reaches 63 %.	Sa tension monte vite au début, puis de plus en plus lentement. En un temps τ = R · C = 1 ms, elle atteint 63 %.
+Change C1 to 4.7u. On a phone, tap the gear to see its value.	Mets C1 à 4.7u. Sur un téléphone, touche l'engrenage pour voir sa valeur.
+Now τ is 4.7 ms, almost as long as each half of the wave. It no longer has time to charge fully.	Maintenant τ vaut 4.7 ms, presque autant que chaque moitié de l'onde. Il n'a plus le temps de se charger complètement.
+Choose Multimeter in the list of instruments.	Choisis Multimètre dans la liste des instruments.
+It gives in numbers what the oscilloscope draws: minimum, maximum, mean and frequency.	Il donne en chiffres ce que l'oscilloscope dessine : minimum, maximum, moyenne et fréquence.
+Measure a filter	Mesure un filtre
+Which frequencies get through, with Bode	Quelles fréquences passent, avec Bode
+Open the instruments, choose Bode and press Measure.	Ouvre les instruments, choisis Bode et appuie sur Mesurer.
+Low frequencies get through whole (0 dB). From 1 kHz on the signal falls: 10 times the frequency, a tenth of the signal.	Les basses fréquences passent entières (0 dB). À partir de 1 kHz, le signal chute : fréquence 10 fois plus haute, signal 10 fois plus petit.
+Change C1 from 100n to 1u.	Passe C1 de 100n à 1u.
+With 10 times the capacitance the cut-off drops to 100 Hz: f = 1 / (2πRC). Press Measure again to check.	Avec une capacité 10 fois plus grande, la coupure descend à 100 Hz : f = 1 / (2πRC). Appuie de nouveau sur Mesurer pour vérifier.
+Add with gates	Additionne avec des portes
+Bits, carry and truth tables	Bits, retenue et tables de vérité
+Click input B to set it to 1, along with A.	Clique sur l'entrée B pour la mettre à 1, comme A.
+1 + 1 is 2, written 10 in binary. That is why the sum is 0 and the carry is 1.	1 + 1 font 2, qui s'écrit 10 en binaire. C'est pourquoi la somme vaut 0 et la retenue 1.
+Open the instruments, choose Truth table and press Measure.	Ouvre les instruments, choisis Table de vérité et appuie sur Mesurer.
+These are all the combinations at once. The sum column is an XOR and the carry column an AND.	Voici toutes les combinaisons d'un coup. La colonne de la somme est un XOR et celle de la retenue un AND.
+Your first program	Ton premier programme
+A microcontroller blinking an LED	Un microcontrôleur qui fait clignoter une LED
+Click chip U1 and choose Open the program. On a phone it is the </> button.	Clique sur la puce U1 et choisis Ouvrir le programme. Sur un téléphone, c'est le bouton </>.
+setup() runs once at power-on. loop() repeats forever: on, wait, off, wait.	setup() s'exécute une fois à la mise sous tension. loop() se répète sans fin : allume, attend, éteint, attend.
+Change both delay(500) to delay(100).	Remplace les deux delay(500) par delay(100).
+It blinks 5 times faster. The program compiles again by itself, and any mistake shows below the code.	Elle clignote 5 fois plus vite. Le programme se recompile tout seul, et toute erreur s'affiche sous le code.
+Choose Step by step, above the code.	Choisis Pas à pas, au-dessus du code.
+Go forward three lines or more with the arrows below.	Avance de trois lignes ou plus avec les flèches du bas.
+The marked line is the next one. Below you see what each variable is worth at that moment, and you can go back too.	La ligne marquée est la prochaine. En dessous, tu vois ce que vaut chaque variable à ce moment, et tu peux aussi revenir en arrière.
+Read a knob	Lis un bouton rotatif
+Analog input, console and a servo	Entrée analogique, console et servo
+Select potentiometer RV1 and move its position. On a phone, tap the gear.	Sélectionne le potentiomètre RV1 et change sa position. Sur un téléphone, touche l'engrenage.
+The servo follows the knob. analogRead turns 0 to 5 V into a number from 0 to 1023.	Le servo suit le bouton rotatif. analogRead convertit 0 à 5 V en un nombre de 0 à 1023.
+Open U1's program and choose Console.	Ouvre le programme de U1 et choisis Console.
+Serial.print writes here. It is the easiest way to know what is going on inside the program.	Serial.print écrit ici. C'est le moyen le plus simple de savoir ce qui se passe dans le programme.
+In map(), change 180 to 90.	Dans map(), remplace 180 par 90.
+Now a full turn of the knob moves the servo only 90°.	Maintenant, un tour complet du bouton rotatif ne fait tourner le servo que de 90°.
+First circuits	Premiers circuits
+AC, RC and filters	Alternatif, RC et filtres
+Diodes, transistors and 555	Diodes, transistors et 555
+Supplies, relays and motors	Alimentations, relais et moteurs
+Gates and memory	Portes et mémoire
+Inside a processor	À l'intérieur d'un processeur
+Sensors, displays and actuators	Capteurs, afficheurs et actionneurs
+Shared circuit	Circuit partagé
+My circuit	Mon circuit
+This browser blocks saving. Use Export so you don't lose your work.	Ce navigateur bloque l'enregistrement. Utilise Exporter pour ne pas perdre ton travail.
+Too large for your account: it stays in this browser. Download it.	Trop volumineux pour ton compte : il reste dans ce navigateur. Télécharge-le.
+Project saved	Projet enregistré
+Put a net label on each point that should become a pin	Mets une étiquette de nœud sur chaque point qui doit devenir une broche
+A block cannot contain a microcontroller or another block	Un bloc ne peut contenir ni microcontrôleur ni autre bloc
+Block	Bloc
+That file is empty or larger than 5 MB	Ce fichier est vide ou dépasse 5 Mo
+That file comes from a newer version. Reload the page.	Ce fichier vient d'une version plus récente. Recharge la page.
+That file is neither a circuit nor a SPICE model	Ce fichier n'est ni un circuit ni un modèle SPICE
+That file has no usable diodes or transistors	Ce fichier ne contient ni diode ni transistor utilisable
+parts added	composants ajoutés
+parts added for now only: the browser has no room	composants ajoutés pour cette fois seulement : le navigateur n'a plus de place
+Untitled	Sans nom
+Another part already has that name	Un autre composant porte déjà ce nom
+See it in Measure	Regarde-le dans Mesurer
+Start	Accueil
+Learn	Apprendre
+Projects	Projets
+Parts	Composants
+Instruments and analysis	Instruments et analyses
+Circuit review	Vérification du circuit
+Assistant	Assistant
+Export	Exporter
+Settings	Réglages
+Help	Aide
+This circuit has no AC source	Ce circuit n'a aucune source AC
+Settled voltage, current and power of every part, with the equations of every node. Press Measure.	Tension, courant et puissance de chaque composant en régime établi, avec les équations de chaque nœud. Appuie sur Mesurer.
+Select the part that is the load and press Measure: the rest becomes one source and one resistor.	Sélectionne le composant qui sert de charge et appuie sur Mesurer : le reste se réduit à une source et une résistance.
+Leaves one source on at a time and adds what each contributes to the part you choose.	Laisse une seule source active à la fois et additionne ce que chacune apporte au composant que tu choisis.
+Magnitude and angle of every voltage and current, impedances and power factor.	Module et argument de chaque tension et courant, impédances et facteur de puissance.
+not within this window	pas atteint dans cette fenêtre
+Overshoot	Dépassement
+Rise 10–90%	Montée 10–90%
+Settling 2%	Établissement 2%
+Final error	Erreur finale
+Reference	Référence
+Sum of products:	Somme de produits :
+Product of sums:	Produit de sommes :
+Power delivered	Puissance fournie
+absorbed	absorbée
+Load for maximum power	Charge pour la puissance maximale
+Maximum power	Puissance maximale
+With the present load	Avec la charge actuelle
+Equivalent seen by	Équivalent vu par
+Sum	Somme
+All together	Toutes ensemble
+Source on	Source active
+lagging (inductive)	en retard (inductif)
+leading (capacitive)	en avance (capacitif)
+power factor	facteur de puissance
+per phase	par phase
+To raise it to 0.95 add in parallel	Pour le relever à 0.95, ajoute en parallèle
+Magnitudes are peak values.	Les modules sont des valeurs crête.
+Nodes and power	Nœuds et puissance
+Thévenin and Norton	Thévenin et Norton
+Superposition	Superposition
+Phasors	Phaseurs
+networking and Bluetooth do not exist in the simulator	le réseau et le Bluetooth n'existent pas dans le simulateur
+FreeRTOS queues, semaphores and notifications are not supported yet; use a volatile variable	les files, sémaphores et notifications de FreeRTOS ne sont pas encore pris en charge ; utilise une variable volatile
+of the STM32 HAL only pins (HAL_GPIO_…) and HAL_Delay are simulated; use analogRead(), analogWrite() and Serial	du HAL STM32, seuls les broches (HAL_GPIO_…) et HAL_Delay sont simulés ; utilise analogRead(), analogWrite() et Serial
+FreeRTOS tasks are only simulated on the ESP32, and not every function	les tâches FreeRTOS ne sont simulées que sur l'ESP32, et pas toutes leurs fonctions
+that hardware timer is not simulated here; AVR, PIC and ESP32 have theirs	ce timer matériel n'est pas simulé ici ; les AVR, PIC et ESP32 ont les leurs
+Remove from	Dans
+on line	à la ligne
+the extra	supprime le
+there is no loop() function; Arduino will not build without it, even an empty one	il n'y a pas de fonction loop() ; Arduino ne compile pas sans elle, même vide
+global variables take	les variables globales occupent
+and this chip only has	et cette puce n'a que
+The variables do not fit in the chip's memory	Les variables ne tiennent pas dans la mémoire de la puce
+goto: there is no label	goto : il n'existe pas d'étiquette
+the label is inside another block; jumps only reach the same block or an outer one	l'étiquette est dans un autre bloc ; on ne peut sauter que dans le même bloc ou dans un bloc extérieur
+can end without a return; its result would be anything	peut se terminer sans return ; son résultat serait n'importe quoi
+the simulator does not know that library; nothing that comes from it will exist	le simulateur ne connaît pas cette bibliothèque ; rien de ce qui en vient n'existera
+the end of the program	la fin du programme
+Missing	Il manque
+before	avant
+A name goes here, not	Il faut un nom ici, pas
+Extra	Signe en trop
+is never closed: missing	ne se ferme jamais : il manque
+Does it go before	Faut-il la mettre avant
+line	ligne
+Unknown type	Type inconnu
+There is no class	Il n'existe pas de classe
+A class can only have one base here	Ici, une classe ne peut avoir qu'une seule classe de base
+is not supported inside a class	n'est pas pris en charge dans une classe
+Missing } in	Il manque } dans
+here	ici
+A field or method goes here, not	Il faut un champ ou une méthode ici, pas
+Custom operators are not supported; use a method	Les opérateurs personnalisés ne sont pas pris en charge ; utilise une méthode
+Static methods are not supported; use a function	Les méthodes static ne sont pas prises en charge ; utilise une fonction
+Static fields are not supported; use a global variable	Les champs static ne sont pas pris en charge ; utilise une variable globale
+The field name is missing before	Il manque le nom du champ avant
+a struct cannot hold itself; use a pointer (*)	une struct ne peut pas se contenir elle-même ; utilise un pointeur (*)
+That many bits do not fit in the type	Ce nombre de bits ne tient pas dans le type
+Missing { after	Il manque { après
+has no field	n'a pas de champ
+the value is missing	il manque la valeur
+has no constructor; give it values between { }	n'a pas de constructeur ; donne-lui des valeurs entre { }
+The array size must be constant: a number, a #define or a const with a fixed value	La taille du tableau doit être constante : un nombre, un #define ou une const de valeur fixe
+That array size is not valid	Cette taille de tableau n'est pas valide
+This needs a constant number	Il faut ici un nombre constant
+templates are not supported; write the function once for each type	les modèles (template) ne sont pas pris en charge ; écris la fonction une fois pour chaque type
+namespace is not supported; remove it	namespace n'est pas pris en charge ; enlève-le
+there is an extra }	il y a une } en trop
+that interrupt is not simulated	cette interruption n'est pas simulée
+this chip has no such interrupt vector	cette puce n'a pas ce vecteur d'interruption
+ISR() is only for AVR	ISR() n'existe que sur AVR
+__CONFIG() belongs to the old compiler; XC8 takes #pragma config FOSC = XT, WDTE = OFF	__CONFIG() vient de l'ancien compilateur ; avec XC8, on écrit #pragma config FOSC = XT, WDTE = OFF
+The statement	L'instruction
+is outside a function. Is there an extra } before it?	est en dehors d'une fonction. Y a-t-il une } en trop avant ?
+A name is missing before	Il manque un nom avant
+Missing ; after	Il manque ; après
+is not declared in the class	n'est pas déclarée dans la classe
+Missing ( after	Il manque ( après
+was already defined on line	a déjà été définie à la ligne
+this one is used	c'est celle-ci qui est utilisée
+The variable name is missing before	Il manque le nom de la variable avant
+is already declared here	est déjà déclarée ici
+a function cannot be inside another one; check that the one above closes its }	une fonction ne peut pas être dans une autre ; vérifie que celle du dessus ferme bien sa }
+auto needs an initial value	auto a besoin d'une valeur initiale
+A variable cannot be void	Une variable ne peut pas être void
+There is no struct	Il n'existe pas de struct
+Missing }	Il manque }
+Give a size or values to the array	Donne une taille ou des valeurs au tableau
+was already declared; this one is used	a déjà été déclarée ; c'est celle-ci qui est utilisée
+The reference has a different type	La référence n'est pas du même type
+Declare it like this:	Déclare-le ainsi :
+object	objet
+function	fonction
+needs the values of its constructor	a besoin des valeurs de son constructeur
+The text does not fit in the array	Le texte ne tient pas dans le tableau
+the text fills the array and leaves no room for its final zero; make it	le texte remplit le tableau et ne laisse pas de place pour son zéro final ; donne-lui la taille
+Array values go between { }	Les valeurs du tableau se mettent entre { }
+More values than the array holds:	Il y a plus de valeurs que la taille du tableau :
+Cannot convert	Impossible de convertir
+There is no field	Il n'existe pas de champ
+More values than fields	Il y a plus de valeurs que de champs
+This needs	Il faut ici
+This { is never closed	Cette { ne se ferme jamais
+The program is nested too deeply	Le programme a trop de niveaux imbriqués
+a single = stores the value; use == to compare	un seul = range la valeur ; pour comparer, utilise ==
+there is a ; right after the	il y a un ; juste après le
+what follows does not depend on it	la suite n'en dépend pas
+This cannot be used as a condition	Ceci ne peut pas servir de condition
+Missing while after do { }	Il manque while après do { }
+for (x : list) needs an array	for (x : liste) a besoin d'un tableau
+switch needs a whole number	switch a besoin d'un nombre entier
+A void function returns no value	Une fonction void ne renvoie pas de valeur
+assembly does not run here; only NOP	l'assembleur ne s'exécute pas ici ; seulement NOP
+is not supported	n'est pas pris en charge
+There is an else without its if	Il y a un else sans son if
+it is two words: else if	cela s'écrit en deux mots : else if
+delete needs a pointer	delete a besoin d'un pointeur
+that label already exists	cette étiquette existe déjà
+The reference needs a variable of the same type	La référence a besoin d'une variable du même type
+The function takes	La fonction prend
+values and the pointer expects	valeurs et le pointeur en attend
+That function returns no value	Cette fonction ne renvoie aucune valeur
+A bit field has no address	Un champ de bits n'a pas d'adresse
+This needs a variable	Il faut ici une variable
+It is a constant, so it cannot be assigned	C'est une constante, on ne peut donc pas lui affecter de valeur
+A value cannot be assigned to this	On ne peut pas affecter de valeur à ceci
+The expression is too long	L'expression est trop longue
+A whole array cannot be assigned	On ne peut pas affecter un tableau entier
+A String only supports +=	Une String n'accepte que +=
+That operation does not work on pointers	Cette opération ne marche pas avec des pointeurs
+Cannot combine	Impossible de combiner
+with	avec
+That operation is only for whole numbers	Cette opération est réservée aux nombres entiers
+That operation does not work on String	Cette opération ne marche pas avec une String
+That operation is only for whole numbers (use fmod for decimals)	Cette opération est réservée aux nombres entiers (utilise fmod pour les décimaux)
+This is not a number	Ce n'est pas un nombre
+~ is only for whole numbers	~ est réservé aux nombres entiers
+* needs a pointer	* a besoin d'un pointeur
+A register has no address here	Ici, un registre n'a pas d'adresse
+Malformed cast	Conversion de type mal écrite
+The size must be a whole number	La taille doit être un nombre entier
+has no constructor	n'a pas de constructeur
+needs these values:	a besoin de ces valeurs :
+Keypad: rows and columns go in byte arrays	Keypad : les lignes et les colonnes se mettent dans des tableaux de byte
+The program ends in the middle of a statement	Le programme se termine au milieu d'une instruction
+Lambda functions [](){ } are not supported; write the function apart and use its name	Les fonctions lambda [](){ } ne sont pas prises en charge ; écris la fonction à part et utilise son nom
+Unexpected	Élément inattendu
+needs	attend
+values and got	valeurs et en a reçu
+only takes numbers	n'accepte que des nombres
+There is no function	Il n'existe pas de fonction
+is stored, but its peripheral is not simulated	est enregistré, mais son périphérique n'est pas simulé
+of the STM32 registers only GPIOA, GPIOB, GPIOC, RCC and FLASH are simulated	parmi les registres du STM32, seuls GPIOA, GPIOB, GPIOC, RCC et FLASH sont simulés
+is a function and needs its parentheses	est une fonction et il lui faut ses parenthèses
+The type	Le type
+is where a value goes	se trouve là où il faut une valeur
+is not declared	n'est pas déclaré
+none of its versions takes	aucune de ses versions n'accepte
+and got	et en a reçu
+the text asks for	le texte demande
+values with % and got	valeurs avec % et en a reçu
+is for whole numbers; a decimal one takes %f	est pour les nombres entiers ; un décimal s'écrit avec %f
+is for decimal numbers; a whole one takes %d	est pour les nombres décimaux ; un entier s'écrit avec %d
+%s is for text; a number takes %d or %f	%s est pour le texte ; un nombre s'écrit avec %d ou %f
+%s takes a char*: use .c_str() on the String	%s prend un char* : utilise .c_str() sur la String
+a 32-bit number (long) takes	un nombre de 32 bits (long) s'écrit avec
+on AVR printf does not write decimals and puts a ?; use dtostrf() or Serial.print(x, 2)	sur AVR, printf n'écrit pas les décimales et met un ? ; utilise dtostrf() ou Serial.print(x, 2)
+Did you mean	Voulais-tu dire
+The index must be a whole number	L'indice doit être un nombre entier
+is not an array	n'est pas un tableau
+has no register	n'a pas de registre
+is not a pointer	n'est pas un pointeur
+is private in	est privé dans
+put it after public:	mets-le après public:
+has no method	n'a pas de méthode
+That register has no bit	Ce registre n'a pas de bit
+has no	n'a pas
+needs parentheses	a besoin de parenthèses
+That cannot be printed	Cela ne peut pas s'afficher
+A String cannot be stored with put(); use a char array	Une String ne peut pas être enregistrée avec put() ; utilise un tableau de char
+++ and -- are for numbers	++ et -- sont pour les nombres
+That function needs	Cette fonction attend
+belongs to desktop C++; use Serial.print() and Serial.read() here	vient du C++ pour ordinateur ; ici, utilise Serial.print() et Serial.read()
+a chip has no keyboard; read what arrives with Serial.parseInt() or Serial.readStringUntil()	une puce n'a pas de clavier ; lis ce qui arrive avec Serial.parseInt() ou Serial.readStringUntil()
+there are no files here	il n'y a pas de fichiers ici
+belongs to the CCS compiler; XC8 takes PORTBbits.RB0 = 1 and __delay_ms()	vient du compilateur CCS ; avec XC8, on utilise PORTBbits.RB0 = 1 et __delay_ms()
+the C++ standard library is not here	la bibliothèque standard de C++ n'est pas disponible ici
+has no power: it gets	n'est pas alimenté : il reçoit
+and needs at least	et il lui faut au moins
+is stopped: its reset pin is held low	est arrêté : sa broche de reset est maintenue à l'état bas
+its program drives a display or strip that is not wired to those pins:	son programme commande un écran ou un ruban qui n'est pas relié à ces broches :
+has an error on line	a une erreur à la ligne
+has an error in its program	a une erreur dans son programme
+Program and circuit did not settle after 8 passes; the end of the run may be off.	Le programme et le circuit ne se sont pas accordés après 8 passes ; la fin de la simulation peut être imprécise.
+Malformed number near	Nombre mal écrit près de
+Malformed number:	Nombre mal écrit :
+A string is never closed	Il manque un guillemet fermant
+Single quotes hold one character	Les guillemets simples contiennent un seul caractère
+. Use straight quotes, like " or '	. Utilise des guillemets droits, comme " ou '
+. Names only take plain letters, digits and _	. Les noms ne prennent que des lettres sans accent, des chiffres et _
+I don't understand the character	Je ne comprends pas le caractère
+#define needs a name	#define a besoin d'un nom
+Missing ) in #define	Il manque ) dans le #define
+belongs to the CCS compiler and this one takes XC8 C: #pragma config, TRISB, PORTBbits.RB0 and __delay_ms()	vient du compilateur CCS et ici on utilise le C de XC8 : #pragma config, TRISB, PORTBbits.RB0 et __delay_ms()
+Missing #endif	Il manque un #endif
+Missing ) in macro	Il manque ) dans la macro
+Endless macro:	La macro se répète sans fin :
+# goes before a macro argument	# se met avant un argument de la macro
+the MPU6050 starts asleep and answers 0: write 0 to its register 0x6B to wake it	le MPU6050 démarre en veille et répond 0 : écris 0 dans son registre 0x6B pour le réveiller
+starts as an analog pin, so it always reads 0. Make it digital with	démarre en broche analogique, donc on y lit toujours 0. Rends-la numérique avec
+capture and compare are not simulated; PWM is	la capture et la comparaison ne sont pas simulées ; le PWM l'est
+has no clock, so its registers do not respond. Turn it on with	n'a pas d'horloge, donc ses registres ne répondent pas. Active-la avec
+That task does not exist	Cette tâche n'existe pas
+xTaskCreate needs the name of a function	xTaskCreate a besoin du nom d'une fonction
+is declared but has no body	est déclarée mais n'a pas de corps
+Too many tasks: the simulator takes 16	Trop de tâches : le simulateur en accepte 16
+The task's variables do not fit in its stack	Les variables de la tâche ne tiennent pas dans sa pile
+is still 1 when the interrupt ends, so it repeats forever. Serve it or set it to 0	est encore à 1 à la fin de l'interruption, donc elle se répète sans fin. Traite-la ou mets ce bit à 0
+The timer is set to count outside pulses, which is not simulated: choose the internal clock	Le timer est réglé pour compter des impulsions externes, ce qui n'est pas simulé : choisis l'horloge interne
+An interrupt is on but there is no	Une interruption est activée mais il manque
+the real chip would restart	la vraie puce redémarrerait
+In the simulator the ADC only triggers itself in free-running mode (ADTS = 0)	Dans le simulateur, l'ADC ne se déclenche seul qu'en mode libre (ADTS = 0)
+TXREG does not send: TXEN and SPEN are off	TXREG n'envoie rien : TXEN et SPEN sont désactivés
+UDR0 does not send: TXEN0 is off in UCSR0B	UDR0 n'envoie rien : TXEN0 est désactivé dans UCSR0B
+A character was lost: wait for the transmitter to be free (UDRE0 or TXIF) before writing the next	Un caractère a été perdu : attends que l'émetteur soit libre (UDRE0 ou TXIF) avant d'écrire le suivant
+timerBegin needs a frequency from 1 Hz to 80 MHz	timerBegin a besoin d'une fréquence de 1 Hz à 80 MHz
+This chip only has	Cette puce n'a que
+timers	timers
+That timer does not exist: call timerBegin() first	Ce timer n'existe pas : appelle d'abord timerBegin()
+timerAttachInterrupt needs the name of a function	timerAttachInterrupt a besoin du nom d'une fonction
+The program needs setup() and loop(), or a main() function	Le programme a besoin de setup() et loop(), ou d'une fonction main()
+This chip has no pin	Cette puce n'a pas de broche
+changes too many times for this time window. Put a delay() in the loop or shorten the window.	change trop de fois pour cette fenêtre de temps. Mets un delay() dans la boucle ou raccourcis la fenêtre.
+changes every	change toutes les
+Is a delay() missing in the loop? It is drawn slower, with the same share of time high	Manque-t-il un delay() dans la boucle ? Le signal est dessiné plus lent, avec la même part de temps à l'état haut
+pinMode(pin, OUTPUT) is missing, so digitalWrite does not drive it	il manque pinMode(pin, OUTPUT), donc digitalWrite ne la commande pas
+Serial.begin(9600) is missing in setup(); a real chip sends nothing without it	il manque Serial.begin(9600) dans setup() ; sans cela, une vraie puce n'envoie rien
+can only be an input on this chip	ne peut être qu'une entrée sur cette puce
+A null pointer was used	Un pointeur nul a été utilisé
+Wrote outside memory: check an array index	Écriture en dehors de la mémoire : vérifie un indice de tableau
+Read outside memory: check an array index	Lecture en dehors de la mémoire : vérifie un indice de tableau
+That text is too long	Ce texte est trop long
+free() got something that did not come from malloc(), or that was already freed	free() a reçu quelque chose qui ne vient pas de malloc(), ou qui était déjà libéré
+A text is missing its final zero	Il manque à un texte son zéro final
+The index is before the start of the array	L'indice est avant le début du tableau
+That pointer does not point to a GPIO port	Ce pointeur ne pointe pas vers un port GPIO
+Too many nested calls: does a function call itself forever? Its base case has to stop it	Trop d'appels imbriqués : une fonction s'appelle-t-elle elle-même sans fin ? Son cas de base doit l'arrêter
+index	l'indice
+is outside the array, which goes from 0 to	est en dehors du tableau, qui va de 0 à
+Division by zero	Division par zéro
+The pointer does not point to a function	Le pointeur ne pointe pas vers une fonction
+was used before it was created	a été utilisé avant d'être créé
+A String grew too large	Une String est devenue trop grande
+analogRead needs an analog pin:	analogRead a besoin d'une broche analogique :
+does nothing on this chip; write	ne fait rien sur cette puce ; écris
+attachInterrupt needs the name of a function	attachInterrupt a besoin du nom d'une fonction
+On this chip only these pins have interrupts:	Sur cette puce, seules ces broches ont des interruptions :
+dacWrite only works on GPIO 25 and 26	dacWrite ne marche que sur les GPIO 25 et 26
+the DAC output is simulated as a PWM with that average	la sortie du DAC est simulée comme un PWM de même moyenne
+Call ledcAttach(pin, frequency, bits) first	Appelle d'abord ledcAttach(pin, fréquence, bits)
+LiquidCrystal needs 6 pins: (rs, en, d4, d5, d6, d7)	LiquidCrystal a besoin de 6 broches : (rs, en, d4, d5, d6, d7)
+Stepper needs 4 pins: Stepper(steps, p1, p2, p3, p4)	Stepper a besoin de 4 broches : Stepper(pas, p1, p2, p3, p4)
+AccelStepper takes DRIVER, FULL2WIRE, FULL4WIRE or HALF4WIRE	AccelStepper accepte DRIVER, FULL2WIRE, FULL4WIRE ou HALF4WIRE
+AccelStepper needs its pins	AccelStepper a besoin de ses broches
+That pin can only be an input	Cette broche ne peut être qu'une entrée
+Circuit sheet	Feuille du circuit
+Graphite	Graphite
+Purple board	Carte violette
+Engineering pad	Cahier
+High contrast	Contraste élevé
+Line	Ligne
+Program	Programme
+Pins	Broches
+Dock to the right	Ancrer à droite
+Float the window	Détacher la fenêtre
+Normal size	Taille normale
+Enlarge	Agrandir
+Close	Fermer
+Console	Console
+Step by step	Pas à pas
+Starter programs	Programmes d'exemple
+Go to the line	Aller à la ligne
+No errors	Aucune erreur
+Find and replace (Ctrl F)	Chercher et remplacer (Ctrl F)
+Smaller letters (Ctrl −)	Texte plus petit (Ctrl −)
+Larger letters (Ctrl +)	Texte plus grand (Ctrl +)
+changes	modifications
+Find	Chercher
+Match case	Respecter la casse
+Previous (Shift Enter)	Précédent (Shift Enter)
+Next (Enter)	Suivant (Enter)
+Replace with	Remplacer par
+Replace	Remplacer
+All	Tous
+Program in C	Programme en C
+Send to the program	Envoyer au programme
+Send	Envoyer
+What the program sends with Serial.println shows up here	Ce que le programme envoie avec Serial.println s'affiche ici
+unused	inutilisée
+input	entrée
+output low	sortie basse
+output high	sortie haute
+Connect the chip and run the simulation	Branche la puce et lance la simulation
+Link copied	Lien copié
+Open the program	Ouvrir le programme
+Measure	Mesurer
+Route again	Retracer
+Select the whole node	Sélectionner tout le nœud
+Copy a link	Copier un lien
+By voltage	Selon la tension
+Colour	Couleur
+Instrument	Instrument
+Chart. Drag to zoom; right click sets a cursor	Graphique. Glisse pour zoomer ; un clic droit pose un curseur
+Karnaugh map	Tableau de Karnaugh
+Phasor diagram	Diagramme de Fresnel
+from	de
+X axis	Axe X
+steps	pas
+Too short to hear: use a window of at least 100 ms	Trop court pour être entendu : utilise une fenêtre d'au moins 100 ms
+Clear signals	Retirer les signaux
+Show all	Tout voir
+Hear the first signal	Écouter le premier signal
+Save the data (CSV)	Enregistrer les données (CSV)
+Expression	Expression
+Draw	Dessiner
+Details	Détails
+stopped by an error	arrêté par une erreur
+running	en marche
+This part no longer exists	Ce composant n'existe plus
+What it does	À quoi il sert
+Move it while it runs	Modifie-le pendant la simulation
+Right now	En ce moment
+Show on the instruments	Afficher sur les instruments
+Values	Valeurs
+type a number like 4.7k, 100n or 12	écris un nombre comme 4.7k, 100n ou 12
+That part number is not in the database	Cette référence n'est pas dans la base
+Ideal. Choose…	Idéal. Choisir…
+Back to the ideal model	Revenir au modèle idéal
+Press a key…	Appuie sur une touche…
+None	Aucune
+Voltage to ground	Tension / masse
+Joins	Relie
+Cable	Fil
+Arrange	Réorganiser
+Drag a segment to move it. Double click takes the whole node.	Fais glisser un segment pour le déplacer. Un double-clic prend tout le nœud.
+parts	composants
+Turn into a block	Transformer en bloc
+The net labels in the selection become its pins. The block goes to the Mine tab.	Les étiquettes de nœud de la sélection deviennent ses broches. Le bloc va dans l'onglet Les miens.
+Create block	Créer un bloc
+Current flow	Flux du courant
+Colour by voltage	Couleur selon la tension
+Voltage and current on every part	Tension et courant sur chaque composant
+Names only, no values	Noms seuls, sans valeurs
+Type a time like 20m or 1.5	Écris une durée comme 20m ou 1.5
+Sheet	Feuille
+Simulation	Simulation
+Simulated time	Temps simulé
+Start already settled	Démarrer en régime établi
+What to show	Affichage
+Cables	Fils
+Tidy every cable	Ranger tous les fils
+Review	Vérification
+No problems in this circuit	Aucun problème dans ce circuit
+is used by the browser or the sheet. Try another	sert déjà au navigateur ou à la feuille. Essaie une autre touche
+was taken from	ne sert plus à
+or	ou
+Remove	Retirer
+cancel and go back to selecting	annuler et revenir à la sélection
+move the selection	déplacer la sélection
+with the mouse, move the sheet	avec la souris, déplacer la feuille
+Fixed	Fixes
+Restore the original keys	Rétablir les touches d'origine
+A key tied to a switch or button of your circuit wins over these shortcuts.	Une touche attribuée à un interrupteur ou à un bouton de ton circuit l'emporte sur ces raccourcis.
+Fold	Replier
+Unfold	Déplier
+Guide	Guide
+What happens in this circuit?	Que se passe-t-il dans ce circuit ?
+Try	Essaie
+of	sur
+Finish	Terminer
+Next	Suivant
+Skip this step	Passer cette étape
+You finished this lesson. The circuit is yours: change it and see what happens.	Tu as fini cette leçon. Le circuit est à toi : modifie-le et regarde ce qui se passe.
+Stay here	Rester ici
+Up next	Ensuite
+Lessons	Leçons
+Basic ideas	Idées de base
+When you select a part, its panel also explains what it does. Every example comes with an explanation and something to try.	Quand tu sélectionnes un composant, son panneau explique aussi à quoi il sert. Chaque exemple a son explication et quelque chose à essayer.
+Short lessons on the sheet that check every step, and the ideas behind them	De courtes leçons sur la feuille qui vérifient chaque étape, et les idées qu'il y a derrière
+They run as soon as they open, explain what happens, and you can change them	Ils démarrent dès l'ouverture, expliquent ce qui se passe et tu peux les modifier
+Click a part and then the sheet	Clique sur un composant, puis sur la feuille
+Parts with a part number, a SPICE model and limits	Composants avec référence, modèle SPICE et limites
+The bare chip, no board: you give it power, ground and a program	La puce seule, sans carte : à toi de lui donner alimentation, masse et programme
+They measure the selected part or the signals you tick	Ils mesurent le composant sélectionné ou les signaux que tu coches
+Click a key and press the new one. They are kept in this browser	Clique sur une touche et appuie sur la nouvelle. Elles sont gardées dans ce navigateur
+Wiring, the limits of each part and program errors	Câblage, limites de chaque composant et erreurs du programme
+Claude sees your circuit, its readings and its program	Claude voit ton circuit, ses mesures et son programme
+There are problems	Il y a des problèmes
+Menu	Menu
+Go to the sheet (Esc)	Aller à la feuille (Esc)
+Back	Retour
+Circuit name	Nom du circuit
+Continue editing	Continuer l'édition
+New circuit	Nouveau circuit
+Open a file	Ouvrir un fichier
+First time here?	Première visite ?
+Keep learning	Continue à apprendre
+See lessons	Voir les leçons
+Begin	Commencer
+Start from one of these	Pars de l'un de ceux-ci
+part	composant
+Open it	Ouvrir
+Yes, delete	Oui, supprimer
+Saved in your account, so they show up on your other devices.	Enregistrés dans ton compte, ils apparaissent aussi sur tes autres appareils.
+Here they are saved in this browser only. Download the important ones.	Ici, ils sont enregistrés dans ce navigateur seulement. Télécharge ceux qui comptent.
+Save this circuit	Enregistrer ce circuit
+Download .csim	Télécharger .csim
+Nothing saved yet.	Rien d'enregistré pour l'instant.
+No example with those words in this topic.	Aucun exemple avec ces mots dans ce thème.
+Find an example	Chercher un exemple
+ngspice message	Message de ngspice
+All good	Tout va bien
+The assistant only works when you open the simulator inside Claude while signed in.	L'assistant ne fonctionne que si tu ouvres le simulateur dans Claude en étant connecté.
+Why doesn't it work as I expect?	Pourquoi ça ne marche pas comme prévu ?
+Explain this circuit step by step	Explique-moi ce circuit pas à pas
+What would you improve?	Qu'est-ce que tu améliorerais ?
+Your question	Ta question
+Type your question	Écris ta question
+Thinking…	Réflexion…
+Ask	Demander
+The sheet is empty	La feuille est vide
+Copied	Copié
+Circuit (.csim)	Circuit (.csim)
+To open it here again, on any device	Pour le rouvrir ici, sur n'importe quel appareil
+Whoever opens it sees your circuit and can edit their own copy	La personne qui l'ouvre voit ton circuit et peut modifier sa propre copie
+Link of the circuit	Lien du circuit
+It is long: some chats cut it. If that happens, send the .csim file.	Il est long : certaines messageries le coupent. Dans ce cas, envoie le fichier .csim.
+Save in Projects	Enregistrer dans Projets
+It stays in your account and on your other devices	Il reste dans ton compte et sur tes autres appareils
+It stays in this browser	Il reste dans ce navigateur
+PNG image	Image PNG
+For a report or a deck, in the present theme	Pour un rapport ou une présentation, avec le thème actuel
+SVG drawing	Dessin SVG
+White background, sharp at any size	Fond blanc, net à toutes les tailles
+SPICE netlist	Netlist SPICE
+For LTspice, ngspice or KiCad	Pour LTspice, ngspice ou KiCad
+Bill of materials	Nomenclature
+CSV table with quantities and values	Tableau CSV avec quantités et valeurs
+Copy as text	Copier en texte
+The whole circuit on the clipboard	Tout le circuit dans le presse-papiers
+Theme	Thème
+Language	Langue
+Animation speed	Vitesse de l'animation
+When pinching the screen	En pinçant l'écran
+Zoom the whole page	Zoomer toute la page
+Zoom only the circuit	Zoomer seulement le circuit
+What the sheet shows	Ce que montre la feuille
+Drag from Parts	Glisser depuis Composants
+places a part	place un composant
+Drag from a node	Glisser depuis un point
+draws a cable that goes around parts	trace un fil qui contourne les composants
+Click a cable	Cliquer sur un fil
+selects all of it; Delete removes it	le sélectionne en entier ; Suppr l'efface
+Click a node again	Recliquer sur un nœud
+goes to the next cable that meets there	passe au fil suivant qui arrive là
+Drag a segment	Glisser un segment
+moves it and keeps right angles	le déplace en gardant les angles droits
+Drop a part on a cable	Déposer un composant sur un fil
+puts it in series	l'insère en série
+Drag on empty space	Glisser dans le vide
+selects an area; to the left it takes whatever it touches	sélectionne une zone ; vers la gauche, elle prend tout ce qu'elle touche
+Wheel	Molette
+zooms the circuit	zoome le circuit
+Space and drag	Espace et glisser
+moves the sheet	déplace la feuille
+Right click	Clic droit
+opens the menu of what is there	ouvre le menu de ce qui se trouve là
+Tap a part, then the sheet	Toucher un composant, puis la feuille
+places it	le place
+Hold a part and drag	Maintenir un composant et glisser
+takes it to the sheet	l'amène sur la feuille
+draws a cable	trace un fil
+One finger on empty space	Un doigt dans le vide
+Pinch	Pincer
+zooms the whole page, or only the circuit if you choose so in Settings	zoome toute la page, ou seulement le circuit si tu le choisis dans Réglages
++ and −	+ et −
+zoom the circuit	zooment le circuit
+Tap a switch	Toucher un interrupteur
+flips it	le bascule
+k thousand, M million, m milli, u micro, n nano, p pico	k mille, M million, m milli, u micro, n nano, p pico
+in a value: the next standard value (E12)	dans une valeur : la valeur normalisée suivante (E12)
+Programs are interpreted; the chip's machine code is not run. WiFi, Bluetooth and networking are not simulated. ICs use behavioural models with typical data. There is no PCB design.	Les programmes sont interprétés ; le code machine de la puce n'est pas exécuté. Le WiFi, le Bluetooth et le réseau ne sont pas simulés. Les circuits intégrés utilisent des modèles comportementaux avec des données typiques. Il n'y a pas de conception de PCB.
+See the lessons	Voir les leçons
+Take the tour	Faire la visite
+On a phone	Sur un téléphone
+When writing a value	Pour écrire une valeur
+Limits	Limites
+Made with	Fait avec
+Rust, Leptos and ngspice (EEcircuit). JetBrains Mono typeface. GPL-3.0 licence.	Rust, Leptos et ngspice (EEcircuit). Police JetBrains Mono. Licence GPL-3.0.
+Source code on GitHub	Code source sur GitHub
+and	et
+licences	licences
+Made by you	Créés par toi
+Nothing by that name. If it is a part number, look in Real parts.	Rien à ce nom. Si c'est une référence, cherche dans Composants réels.
+Go to Real parts	Aller à Composants réels
+Mine	Les miens
+all	toutes
+Comparison	Comparaison
+Chip	Puce
+Per pin	Par broche
+parts; type part of the number to narrow it down	composants ; écris une partie de la référence pour affiner
+Not here? Paste its SPICE model or load a library in the tabs above.	Il n'est pas là ? Colle son modèle SPICE ou charge une bibliothèque dans les onglets ci-dessus.
+Choosing a part for	Choix d'un composant pour
+Cancel	Annuler
+Paste a model	Coller un modèle
+My library	Ma bibliothèque
+Part number: 2N2222, IRF540…	Référence : 2N2222, IRF540…
+Part number	Référence
+Every maker	Tous les fabricants
+up to	jusqu'à
+input up to	entrée jusqu'à
+Op-amps	Amplis op
+Regulators	Régulateurs
+Paste the maker's .model or .subckt, or open its file.	Colle le .model ou le .subckt du fabricant, ou ouvre son fichier.
+SPICE model	Modèle SPICE
+Create part	Créer le composant
+Open file	Ouvrir un fichier
+If you have LTspice installed, load its files standard.dio, standard.bjt, standard.mos and standard.jft (lib/cmp folder). Any .lib with several .model lines works too.	Si LTspice est installé, charge ses fichiers standard.dio, standard.bjt, standard.mos et standard.jft (dossier lib/cmp). N'importe quel .lib avec plusieurs lignes .model convient aussi.
+Those models belong to whoever publishes them: they stay in this browser and never go into your files or your account.	Ces modèles appartiennent à ceux qui les publient : ils restent dans ce navigateur et ne vont jamais dans tes fichiers ni dans ton compte.
+ parts loaded	 composants chargés
+Load a file	Charger un fichier
+Yes, remove all	Oui, tout retirer
+Remove all	Tout retirer
+Diodes	Diodes
+Schottky	Schottky
+Zener	Zener
+LEDs	LED
+BJT	BJT
+MOSFET	MOSFET
+JFET	JFET
+Pause	Pause
+Run	Lancer
+Moment of the simulation	Instant de la simulation
+Some things need a look	Des points sont à vérifier
+Export and download	Exporter et télécharger
+Ask the assistant	Demander à l'assistant
+Real parts from manufacturers	Composants réels de fabricants
+engine unavailable	moteur indisponible
+solving…	calcul en cours…
+no result	aucun résultat
+Tap the sheet	Touche la feuille
+Readings and values	Mesures et valeurs
+Panels	Panneaux
+Area	Zone
+ngspice could not start in this browser. You can draw but not simulate.	ngspice n'a pas pu démarrer dans ce navigateur. Tu peux dessiner, mais pas simuler.
+Open Parts, tap one and then tap the sheet	Ouvre Composants, touches-en un puis touche la feuille
+Open Parts and drag one onto the sheet to begin	Ouvre Composants et fais-en glisser un sur la feuille pour commencer
+Starting ngspice…	Démarrage de ngspice…
+Start here	Commencer ici
+Stops the program at this moment and walks through it line by line, forwards or backwards. The circuit stays at the moment of each line.	Arrête le programme à cet instant et le parcourt ligne par ligne, en avant ou en arrière. Le circuit reste à l'instant de chaque ligne.
+There are no variables yet	Il n'y a pas encore de variables
+Tour	Visite
+Skip	Passer
+Go to the first lesson	Aller à la première leçon
+This circuit is already running	Ce circuit fonctionne déjà
+Click the switch SW1 and watch the current stop and the LED go out. The moving dots are the current.	Clique sur l'interrupteur SW1 et regarde le courant s'arrêter et la LED s'éteindre. Les points qui bougent sont le courant.
+Add parts	Ajoute des composants
+Open Parts and drag one onto the sheet. Click it to change its value.	Ouvre Composants et fais-en glisser un sur la feuille. Clique dessus pour changer sa valeur.
+Join them with wires	Relie-les avec des fils
+Drag from the dot of a pin to another one. The wire goes around the parts by itself, and everything is solved again.	Fais glisser du point d'une broche jusqu'à une autre. Le fil contourne tout seul les composants, et tout est recalculé.
+Select a part and open Instruments: oscilloscope, multimeter, Bode and nine more.	Sélectionne un composant et ouvre Instruments : oscilloscope, multimètre, Bode et neuf autres.
+The rest is in the menu	Le reste est dans le menu
+Explained examples, microcontrollers with their programs and your projects. Learn has short lessons that check every step.	Des exemples expliqués, des microcontrôleurs avec leurs programmes et tes projets. Apprendre contient de courtes leçons qui vérifient chaque étape.
+Width of the window	Largeur de la fenêtre
+Drag to change the width; double click to restore it	Glisse pour changer la largeur ; double-clique pour la rétablir
+Height of this part	Hauteur de cette partie
+LED and switch	LED et interrupteur
+Click the switch to open it	Clique sur l'interrupteur pour l'ouvrir
+Voltage divider with load	Diviseur de tension chargé
+Watch the current split at the node	Regarde le courant se partager au nœud
+RC charge and discharge	Charge et décharge RC
+Select the capacitor to see its curve	Sélectionne le condensateur pour voir sa courbe
+Half-wave rectifier	Redresseur simple alternance
+A diode and a smoothing capacitor	Une diode et un condensateur de lissage
+Transistor switch	Transistor en interrupteur
+A small base current drives the LED	Un petit courant de base commande la LED
+Inverting amplifier	Amplificateur inverseur
+Gain of −4.7 with an op-amp	Gain de −4.7 avec un ampli op
+555 blinker	Clignotant à 555
+Astable timer flashing an LED	Temporisateur astable qui fait clignoter une LED
+Regulated 5 V supply	Alimentation régulée de 5 V
+Bridge rectifier, filter and regulator	Pont redresseur, filtre et régulateur
+Relay driving a lamp	Relais commandant une lampe
+A 5 V coil switches a 12 V load	Une bobine de 5 V commute une charge de 12 V
+Half adder	Demi-additionneur
+Click inputs A and B to toggle them	Clique sur les entrées A et B pour les basculer
+Pulse S to set, R to reset	Mets S à 1 un instant pour activer, R pour effacer
+2-bit counter	Compteur 2 bits
+Two D flip-flops dividing the clock	Deux bascules D qui divisent l'horloge
+Counter with display	Compteur avec afficheur
+Counts 0 to F on a hex display	Compte de 0 à F sur un afficheur hexadécimal
+ATmega328P: blink	ATmega328P : clignotement
+The bare chip on 5 V flashes an LED on pin 13	La puce seule en 5 V fait clignoter une LED sur la broche 13
+ATmega328P: knob and servo	ATmega328P : bouton rotatif et servo
+Move the potentiometer slider, the servo follows	Déplace le curseur du potentiomètre, le servo suit
+ATmega328P: distance alarm	ATmega328P : alarme de distance
+Slide the distance under 30 cm and the LED lights	Fais descendre la distance sous 30 cm et la LED s'allume
+ATmega328P: fade with PWM	ATmega328P : variation avec PWM
+analogWrite dims an LED; put pin 9 on the scope	analogWrite fait varier une LED ; observe la broche 9 à l'oscilloscope
+ATtiny85: plain C	ATtiny85 : C pur
+No Arduino functions: DDRB, PORTB and main()	Sans fonctions Arduino : DDRB, PORTB et main()
+ESP32: temperature	ESP32 : température
+A TMP36 on GPIO34; the LED lights above 30 °C	Un TMP36 sur GPIO34 ; la LED s'allume au-dessus de 30 °C
+STM32F103: blink	STM32F103 : clignotement
+The 48-pin chip on 3.3 V toggles PC13	La puce à 48 broches en 3.3 V fait basculer PC13
+Keeps a fixed voltage between its terminals, however much current is drawn. Use it to feed the circuit; the long line is +.	Maintient une tension fixe entre ses bornes, quel que soit le courant demandé. Utilise-la pour alimenter le circuit ; le trait long est le +.
+Like the DC source but with internal resistance: draw a lot of current and its voltage drops, as in a real cell.	Comme la source DC, mais avec une résistance interne : si tu lui demandes beaucoup de courant, sa tension baisse, comme dans une vraie pile.
+Gives a voltage relative to ground with a single terminal. Handy to feed several chips without wires all over the sheet.	Donne une tension par rapport à la masse avec une seule borne. Pratique pour alimenter plusieurs puces sans couvrir la feuille de fils.
+Pushes a fixed current and sets whatever voltage that takes. It needs a closed path: left open, its voltage shoots up.	Pousse un courant fixe et prend la tension qu'il faut pour cela. Il lui faut un chemin fermé : si tu la laisses ouverte, sa tension s'envole.
+A voltage that swings as a sine. Its amplitude is the peak, not the RMS value: 170 V peak is about 120 V RMS.	Une tension qui varie en sinusoïde. Son amplitude est la valeur de crête, pas la valeur efficace (RMS) : 170 V de crête font environ 120 V efficaces.
+Jumps between two voltages. The duty cycle is the share of time it stays high; that is how PWM works.	Saute entre deux tensions. Le rapport cyclique est la part du temps passée à l'état haut ; c'est ainsi que marche le PWM.
+Rises and falls in straight lines. Good to see how a circuit answers to every voltage, one after another.	Monte et descend en ligne droite. Utile pour voir comment un circuit répond à toutes les tensions, l'une après l'autre.
+Its voltage comes from a formula you write, using time or other voltages of the circuit.	Sa tension vient d'une formule que tu écris, avec le temps ou d'autres tensions du circuit.
+The 0 V point. Every voltage is measured against it, so each circuit needs at least one ground.	Le point à 0 V. Toutes les tensions se mesurent par rapport à lui, donc chaque circuit a besoin d'au moins une masse.
+Two labels with the same name are connected even with no wire between them. They keep the drawing clean.	Deux étiquettes de même nom sont reliées, même sans fil entre elles. Elles gardent le schéma propre.
+Marks a node so the instruments can measure it. It draws no current and does not change the circuit.	Marque un nœud pour que les instruments puissent le mesurer. Elle ne consomme pas de courant et ne change pas le circuit.
+Its output is a voltage equal to the input times a gain. It models an ideal amplifier.	Sa sortie est une tension égale à l'entrée multipliée par un gain. C'est le modèle d'un amplificateur idéal.
+Its output is a current proportional to the input voltage. That is how a transistor is modelled for small signals.	Sa sortie est un courant proportionnel à la tension d'entrée. C'est ainsi qu'on modélise un transistor en petits signaux.
+Limits current. It follows V = R · I: at the same voltage, twice the resistance lets half the current through. It turns energy into heat, so check its power in watts.	Limite le courant. Elle suit V = R · I : à tension égale, une résistance deux fois plus grande laisse passer moitié moins de courant. Elle transforme l'énergie en chaleur, alors vérifie sa puissance en watts.
+Stores charge. Its voltage cannot jump: it charges little by little through a resistor, in a time τ = R · C. In DC, once charged, it lets no current through.	Stocke de la charge. Sa tension ne peut pas changer d'un coup : il se charge peu à peu à travers une résistance, en un temps τ = R · C. En continu, une fois chargé, il ne laisse passer aucun courant.
+A large capacitor with polarity: + goes to the higher voltage. Reversed, it is damaged. Used to filter supplies.	Un condensateur de grande capacité avec une polarité : le + va à la tension la plus haute. À l'envers, il s'abîme. Il sert à filtrer les alimentations.
+Stores energy in a magnetic field. Its current cannot jump: cut it and it makes a voltage spike. That is why motors and relays get a diode.	Stocke de l'énergie dans un champ magnétique. Son courant ne peut pas changer d'un coup : si tu le coupes, elle produit un pic de tension. C'est pourquoi on met une diode aux moteurs et aux relais.
+A resistor with a knob. Between its ends the value is fixed; the middle terminal splits the voltage by position. Used as an adjustable divider.	Une résistance avec un bouton rotatif. Entre ses extrémités, la valeur est fixe ; la borne du milieu partage la tension selon la position. Il sert de diviseur réglable.
+Its resistance falls as temperature rises. Put it in a voltage divider to read it with a microcontroller.	Sa résistance baisse quand la température monte. Mets-la dans un diviseur de tension pour la lire avec un microcontrôleur.
+Its resistance falls with more light. Put it in a voltage divider to tell day from night.	Sa résistance baisse quand il y a plus de lumière. Mets-la dans un diviseur de tension pour distinguer le jour de la nuit.
+Changes the level of an AC voltage by its turns ratio and isolates both sides. It does not work with DC.	Change le niveau d'une tension alternative selon son rapport de transformation et isole les deux côtés. Il ne marche pas en continu.
+Vibrates at a very exact frequency. It sets the pace of clocks and microcontrollers.	Vibre à une fréquence très exacte. Il donne le rythme aux horloges et aux microcontrôleurs.
+Opens when the current goes over its rating, to protect the rest. It goes in series, right at the supply.	S'ouvre quand le courant dépasse son calibre, pour protéger le reste. Il se place en série, juste à l'entrée de l'alimentation.
+Opens or closes the path of the current. Click it while the circuit runs.	Ouvre ou ferme le chemin du courant. Clique dessus pendant que le circuit tourne.
+Conducts only while pressed. With a microcontroller add a pull-up or pull-down resistor, so the pin is never left floating.	Conduit seulement tant qu'on appuie. Avec un microcontrôleur, ajoute une résistance de pull-up ou de pull-down pour que la broche ne reste jamais flottante.
+Sends a common terminal to one of two paths. Use it to choose between two sources or two loads.	Envoie une borne commune vers l'un de deux chemins. Sert à choisir entre deux sources ou deux charges.
+16 keys in 4 rows and 4 columns. The chip drives one row at a time and reads which column answers, so 8 pins are enough.	16 touches sur 4 lignes et 4 colonnes. La puce active une ligne à la fois et lit quelle colonne répond, donc 8 broches suffisent.
+A switch that flips by itself at the moment you set. Use it to see what happens when something is connected or cut.	Un interrupteur qui bascule tout seul à l'instant que tu fixes. Sert à voir ce qui se passe quand on branche ou coupe quelque chose.
+A coil moves a contact: a small current controls a large load, and both circuits stay isolated. Put a diode across the coil.	Une bobine déplace un contact : un petit courant commande une grosse charge, et les deux circuits restent isolés. Mets une diode en parallèle avec la bobine.
+Lets current through in one direction only, the way the triangle points. While conducting it keeps about 0.7 V.	Laisse passer le courant dans un seul sens, celui du triangle. Quand elle conduit, elle garde environ 0.7 V.
+A diode that drops only about 0.3 V and switches very fast. Used in switching supplies and with PWM motors.	Une diode dont la chute n'est que d'environ 0.3 V et qui commute très vite. Utilisée dans les alimentations à découpage et avec les moteurs en PWM.
+Connected in reverse, it holds a fixed voltage across itself. It needs a series resistor to limit its current.	Branchée en inverse, elle maintient une tension fixe à ses bornes. Il lui faut une résistance en série pour limiter son courant.
+A diode that gives light. It drops 2 to 3 V depending on colour and does not limit its own current: always add a resistor. For 10 mA, R = (Vsupply − Vled) / 0.01.	Une diode qui éclaire. Sa chute est de 2 à 3 V selon la couleur et elle ne limite pas son propre courant : ajoute toujours une résistance. Pour 10 mA, R = (Valim − Vled) / 0.01.
+Four diodes that turn AC into pulses of a single direction, using both halves of the wave. You lose the drop of two diodes.	Quatre diodes qui transforment l'alternatif en impulsions d'un seul sens, en utilisant les deux moitiés de l'onde. On perd la chute de deux diodes.
+A small base current lets a large one flow from collector to emitter. As a switch it sits between the load and ground, and the base always needs a resistor.	Un petit courant de base en laisse passer un grand du collecteur vers l'émetteur. En interrupteur, il se place entre la charge et la masse, et la base a toujours besoin d'une résistance.
+The mirror of the NPN: it conducts when the base is below the emitter. As a switch it sits between the supply and the load.	Le miroir du NPN : il conduit quand la base est en dessous de l'émetteur. En interrupteur, il se place entre l'alimentation et la charge.
+A voltage-controlled switch: it conducts when the gate is above the source by more than its threshold. The gate takes almost no current. It sits between the load and ground.	Un interrupteur commandé en tension : il conduit quand la grille dépasse la source de plus que son seuil. La grille ne prend presque pas de courant. Il se place entre la charge et la masse.
+Conducts when the gate is below the source. Used to cut the supply on the positive side.	Conduit quand la grille est en dessous de la source. Sert à couper l'alimentation du côté positif.
+A transistor that conducts with no gate voltage and closes as the gate is reverse biased. Its input takes almost no current, so it suits weak signals.	Un transistor qui conduit sans tension de grille et se ferme à mesure qu'on polarise la grille en inverse. Son entrée ne prend presque pas de courant, il convient donc aux signaux faibles.
+A diode with a trigger: a gate pulse turns it on, and it stays on until the current falls almost to zero.	Une diode à déclenchement : une impulsion sur la gâchette l'allume, et elle reste allumée jusqu'à ce que le courant tombe presque à zéro.
+Like two SCRs in opposite directions: once triggered it conducts both ways. It is the heart of a light dimmer.	Comme deux SCR en sens opposés : une fois déclenché, il conduit dans les deux sens. C'est le cœur d'un variateur de lumière.
+Multiplies the difference between its two inputs enormously. With feedback to the − input it moves its output until both are equal. It cannot go beyond its supply.	Multiplie énormément la différence entre ses deux entrées. Avec une contre-réaction vers l'entrée −, il ajuste sa sortie jusqu'à ce qu'elles soient égales. Il ne peut pas dépasser son alimentation.
+Compares two voltages and says which is higher: the output goes to one end or the other.	Compare deux tensions et dit laquelle est la plus haute : la sortie va à une extrémité ou à l'autre.
+A timer. It flips its output when a capacitor's voltage crosses 1/3 and 2/3 of the supply. Two resistors and a capacitor make it an oscillator.	Un temporisateur. Il fait basculer sa sortie quand la tension d'un condensateur franchit 1/3 et 2/3 de l'alimentation. Avec deux résistances et un condensateur, il devient un oscillateur.
+Delivers a fixed voltage even if the input varies. The input must be about 2 V higher, and the excess becomes heat.	Fournit une tension fixe même si l'entrée varie. L'entrée doit être plus haute d'environ 2 V, et l'excédent devient de la chaleur.
+A regulator that keeps 1.25 V between its output and its adjust pin. Two resistors set the voltage: 1.25 · (1 + R2/R1).	Un régulateur qui garde 1.25 V entre sa sortie et sa broche de réglage. Deux résistances fixent la tension : 1.25 · (1 + R2/R1).
+An LED turns on a phototransistor inside the chip. The signal travels as light, so the two sides never touch electrically.	Une LED active un phototransistor à l'intérieur de la puce. Le signal passe sous forme de lumière, donc les deux côtés ne se touchent jamais électriquement.
+Seven switches to ground for loads a chip cannot drive alone: relays, stepper motors, LED strips. It already has protection diodes.	Sept interrupteurs vers la masse pour des charges qu'une puce ne peut pas commander seule : relais, moteurs pas à pas, rubans de LED. Il a déjà des diodes de protection.
+Two H-bridges: turns a motor both ways from a chip's signals. EN enables it, or sets the speed with PWM.	Deux ponts en H : fait tourner un moteur dans les deux sens avec les signaux d'une puce. EN l'active, ou règle la vitesse avec du PWM.
+A 0 or a 1 you change with a click. Use it as an input to try your gates.	Un 0 ou un 1 que tu changes d'un clic. Utilise-la comme entrée pour essayer tes portes.
+Alternates between 0 and 1 at a steady pace. It sets the step of flip-flops, counters and registers.	Alterne entre 0 et 1 à un rythme fixe. Elle donne la cadence aux bascules, compteurs et registres.
+Gives a number from 0 to F on four wires, from the least to the most significant bit.	Donne un nombre de 0 à F sur quatre fils, du bit de poids faible au bit de poids fort.
+Repeats its input. Used to give more current or to separate two parts of the circuit.	Répète son entrée. Sert à fournir plus de courant ou à séparer deux parties du circuit.
+Inverts: 0 gives 1, and 1 gives 0.	Inverse : 0 donne 1, et 1 donne 0.
+Gives 1 only when every input is 1. It is the logical “and”, a multiplication of bits.	Donne 1 seulement quand toutes les entrées sont à 1. C'est le « et » logique, une multiplication de bits.
+Gives 1 when at least one input is 1. It is the logical “or”.	Donne 1 quand au moins une entrée est à 1. C'est le « ou » logique.
+An inverted AND: gives 0 only when every input is 1. Any logic circuit can be built from NANDs alone.	Un AND inversé : donne 0 seulement quand toutes les entrées sont à 1. On peut construire n'importe quel circuit logique rien qu'avec des NAND.
+An inverted OR: gives 1 only when every input is 0. It is also enough by itself to build any logic.	Un OR inversé : donne 1 seulement quand toutes les entrées sont à 0. Elle suffit aussi à elle seule pour construire n'importe quelle logique.
+Gives 1 when the inputs differ. It adds two bits without the carry.	Donne 1 quand les entrées sont différentes. Elle additionne deux bits sans la retenue.
+Gives 1 when the inputs match. Used to compare bits.	Donne 1 quand les entrées sont égales. Sert à comparer des bits.
+An inverter with two thresholds: one going up and another going down. It cleans slow or noisy signals.	Un inverseur à deux seuils : un pour la montée et un autre pour la descente. Il nettoie les signaux lents ou bruités.
+Stores one bit. On the rising edge of the clock it copies D to Q, and holds it until the next edge.	Mémorise un bit. Au front montant de l'horloge, elle copie D sur Q et le garde jusqu'au front suivant.
+Stores one bit. On each edge: J sets it, K clears it, and with both at 1 it toggles.	Mémorise un bit. À chaque front : J le met à 1, K le met à 0, et avec les deux à 1 elle bascule.
+With T at 1 it toggles on every edge, so it divides the clock frequency by two.	Avec T à 1, elle bascule à chaque front, donc elle divise la fréquence de l'horloge par deux.
+A one-bit memory with no clock: S sets it and R clears it. Do not activate both at once.	Une mémoire d'un bit sans horloge : S la met à 1 et R la met à 0. N'active pas les deux à la fois.
+Adds one on every clock edge and shows the count on 4 bits, from 0 to 15. The up/down one can also subtract.	Ajoute un à chaque front d'horloge et donne le compte sur 4 bits, de 0 à 15. Le compteur/décompteur peut aussi soustraire.
+Four flip-flops on the same clock: it stores a 4-bit number.	Quatre bascules sur la même horloge : il mémorise un nombre de 4 bits.
+On each edge it moves the bits one place and takes in a new one. It turns serial data into parallel: 3 pins control 8 outputs.	À chaque front, il décale les bits d'une place et en fait entrer un nouveau. Il convertit des données série en parallèle : 3 broches commandent 8 sorties.
+Chooses which input reaches the output, according to the select bits. It is a selector controlled by numbers.	Choisit quelle entrée arrive à la sortie, selon les bits de sélection. C'est un sélecteur commandé par des nombres.
+Takes a number and activates only the matching output. Used to select a chip or a memory position.	Reçoit un nombre et active seulement la sortie correspondante. Sert à sélectionner une puce ou une case mémoire.
+Adds two 4-bit numbers and a carry in. The carry out tells you when the result did not fit.	Additionne deux nombres de 4 bits et une retenue d'entrée. La retenue de sortie te dit quand le résultat ne tient pas.
+Tells whether A is greater than, equal to or less than B.	Indique si A est supérieur, égal ou inférieur à B.
+Turns a digit from 0 to 9 into the seven segments that must light up to show it.	Convertit un chiffre de 0 à 9 en les sept segments à allumer pour l'afficher.
+With its enable off, the output is disconnected. That lets several circuits share one wire, one at a time.	Quand son entrée de validation est inactive, la sortie est déconnectée. Ainsi, plusieurs circuits partagent un même fil, un à la fois.
+Turns a 4-bit number into a voltage. Each step is 1/16 of the reference voltage.	Convertit un nombre de 4 bits en une tension. Chaque pas vaut 1/16 de la tension de référence.
+The calculator of a processor: adds, subtracts and does logic with two numbers. OP picks the operation.	La calculatrice d'un processeur : additionne, soustrait et fait des opérations logiques avec deux nombres. OP choisit l'opération.
+Stores 16 numbers of 4 bits. The address picks one; with WE at 1 it writes on the clock edge. It forgets when powered off.	Mémorise 16 nombres de 4 bits. L'adresse en choisit un ; avec WE à 1, elle écrit au front d'horloge. Elle oublie tout quand on coupe l'alimentation.
+16 numbers of 8 bits that you write and that never change while running. Holds a program or a table.	16 nombres de 8 bits que tu écris et qui ne changent jamais pendant l'exécution. Contient un programme ou une table.
+Shows whether a wire is at 0 or 1. It does not affect the circuit.	Montre si un fil est à 0 ou à 1. Elle n'influence pas le circuit.
+Shows the number on four wires as a digit from 0 to F.	Affiche le nombre présent sur quatre fils sous forme d'un chiffre de 0 à F.
+Seven LEDs shaped like an 8. Each segment needs its own resistor, or a decoder to drive them.	Sept LED disposées en forme de 8. Chaque segment a besoin de sa propre résistance, ou d'un décodeur pour les commander.
+Adds or subtracts signals. Subtracting the output from the reference gives the error of a control loop.	Additionne ou soustrait des signaux. En soustrayant la sortie de la consigne, on obtient l'erreur d'une boucle d'asservissement.
+Multiplies the signal by a number K.	Multiplie le signal par un nombre K.
+Accumulates its input over time: with a constant input, the output ramps up.	Accumule son entrée au fil du temps : avec une entrée constante, la sortie monte en rampe.
+A system that responds gradually: it reaches 63.2 % in a time τ and is almost there after 5τ. An RC filter or a motor behaves this way.	Un système qui répond peu à peu : il atteint 63.2 % en un temps τ et il est presque au bout après 5τ. Un filtre RC ou un moteur se comportent ainsi.
+A system that can oscillate. ωn says how fast and ζ how damped: below 1 it overshoots, at 1 or more it does not.	Un système qui peut osciller. ωn dit à quelle vitesse et ζ à quel point il est amorti : en dessous de 1 il dépasse, à 1 ou plus il ne dépasse pas.
+Write the coefficients of your H(s), highest power first, and see its response in time or in Bode.	Écris les coefficients de ton H(s), de la plus haute puissance à la plus basse, et regarde sa réponse dans le temps ou dans Bode.
+Corrects the error in three ways: Kp by how much is missing, Ki by what has built up and Kd by how fast it changes. Ki removes the final error; too much makes it oscillate.	Corrige l'erreur de trois façons : Kp selon ce qui manque, Ki selon ce qui s'est accumulé et Kd selon la vitesse à laquelle elle change. Ki supprime l'erreur finale ; trop de Ki fait osciller.
+Clips the signal at a maximum and a minimum, like an actuator that can give no more.	Coupe le signal à un maximum et à un minimum, comme un actionneur qui ne peut pas donner plus.
+Delivers the same signal, only later. Delays make control loops unstable.	Fournit le même signal, mais plus tard. Les retards rendent instables les boucles d'asservissement.
+Jumps from one value to another at the moment you choose. It is the classic test of how a system responds.	Saute d'une valeur à une autre à l'instant que tu choisis. C'est le test classique pour voir comment répond un système.
+The chip of the Arduino Uno, without the board. It needs 5 V on VCC, ground on GND and your program. Each pin gives 40 mA at most.	La puce de l'Arduino Uno, sans la carte. Il lui faut 5 V sur VCC, la masse sur GND et ton programme. Chaque broche donne 40 mA au maximum.
+The chip of the Arduino Mega: 86 input and output pins, 16 analog inputs and 6 timers. For projects with many connections.	La puce de l'Arduino Mega : 86 broches d'entrée et de sortie, 16 entrées analogiques et 6 timers. Pour les projets avec beaucoup de connexions.
+Classic 40-pin AVR chips. They are mostly programmed with registers, whose names differ a little from the ATmega328P's.	Des puces AVR classiques à 40 broches. On les programme surtout avec des registres, dont les noms diffèrent un peu de ceux de l'ATmega328P.
+An 8-pin chip for small projects: 5 usable pins, 3 of them analog.	Une puce à 8 broches pour les petits projets : 5 broches utilisables, dont 3 analogiques.
+A 40-pin PIC common in courses. Programmed in C with XC8: TRIS picks input or output and PORT reads or writes.	Un PIC à 40 broches courant dans les cours. Il se programme en C avec XC8 : TRIS choisit entrée ou sortie et PORT lit ou écrit.
+Like the 877A, with 14 analog inputs. Its pins start as analog: write ANSEL = 0 and ANSELH = 0 to use them as digital.	Comme le 877A, avec 14 entrées analogiques. Ses broches démarrent en analogique : écris ANSEL = 0 et ANSELH = 0 pour les utiliser en numérique.
+An 18-pin PIC with no analog converter. Write CMCON = 7 to use RA0 to RA3 as digital.	Un PIC à 18 broches sans convertisseur analogique. Écris CMCON = 7 pour utiliser RA0 à RA3 en numérique.
+A 40-pin PIC with more memory. Write to LAT and read from PORT. ADCON1 = 0x0F makes every pin digital.	Un PIC à 40 broches avec plus de mémoire. Écris dans LAT et lis dans PORT. ADCON1 = 0x0F rend toutes les broches numériques.
+A 240 MHz chip with WiFi in real life; WiFi is not simulated here. It works at 3.3 V: 5 V on a pin damages it.	Une puce à 240 MHz, avec WiFi dans la réalité ; ici le WiFi n'est pas simulé. Elle fonctionne en 3.3 V : 5 V sur une broche l'abîme.
+A newer ESP32 with more pins and 20 analog inputs. It works at 3.3 V.	Un ESP32 plus récent avec plus de broches et 20 entrées analogiques. Il fonctionne en 3.3 V.
+A small, cheap, single-core ESP32. It works at 3.3 V.	Un petit ESP32 bon marché à un seul cœur. Il fonctionne en 3.3 V.
+The ESP32's predecessor: fewer pins and a single analog input. It works at 3.3 V.	Le prédécesseur de l'ESP32 : moins de broches et une seule entrée analogique. Il fonctionne en 3.3 V.
+The ARM chip of the Blue Pill board. Before using a port you must turn on its clock in RCC. It works at 3.3 V.	La puce ARM de la carte Blue Pill. Avant d'utiliser un port, tu dois activer son horloge dans RCC. Elle fonctionne en 3.3 V.
+The ARM chip of the Black Pill board, faster than the F103. Its pins are set up with MODER. It works at 3.3 V.	La puce ARM de la carte Black Pill, plus rapide que le F103. Ses broches se configurent avec MODER. Elle fonctionne en 3.3 V.
+The chip of the Raspberry Pi Pico: two cores and 30 pins. It works at 3.3 V.	La puce de la Raspberry Pi Pico : deux cœurs et 30 broches. Elle fonctionne en 3.3 V.
+Measures acceleration and rotation on three axes, over I²C. Still and flat it reads 1 g on Z, which is gravity. It starts asleep: wake it first.	Mesure l'accélération et la rotation sur trois axes, par I²C. Immobile et à plat, il indique 1 g sur Z, c'est la gravité. Il démarre en veille : il faut d'abord le réveiller.
+Measures pressure and temperature over I²C. Altitude is worked out from the pressure.	Mesure la pression et la température par I²C. L'altitude se calcule à partir de la pression.
+A clock that keeps time and date even when the chip is off. Read over I²C; it stores its numbers in BCD.	Une horloge qui garde l'heure et la date même quand la puce est éteinte. Elle se lit par I²C et enregistre ses nombres en BCD.
+Gives a voltage that follows temperature: 750 mV at 25 °C and 10 mV more per degree.	Donne une tension qui suit la température : 750 mV à 25 °C et 10 mV de plus par degré.
+Sends temperature and humidity over one wire. Read it with its library, no more than once every 2 seconds.	Envoie la température et l'humidité par un seul fil. Il se lit avec sa bibliothèque, au plus une fois toutes les 2 secondes.
+Gives a voltage that follows soil moisture. Read it with an analog input.	Donne une tension qui suit l'humidité du sol. Il se lit avec une entrée analogique.
+Gives more voltage the more gas it detects. A real one must warm up before it measures well.	Donne d'autant plus de tension qu'il détecte de gaz. Un vrai capteur doit chauffer avant de bien mesurer.
+Measures distance with ultrasound: pulse TRIG, and ECHO stays high for as long as the echo took. Centimetres = microseconds / 58.	Mesure la distance par ultrasons : envoie une impulsion sur TRIG, et ECHO reste à l'état haut le temps qu'a mis l'écho. Centimètres = microsecondes / 58.
+Goes high when it detects something warm moving, such as a person.	Passe à l'état haut quand il détecte quelque chose de chaud qui bouge, comme une personne.
+Detects something in front of it by the reflection of infrared light.	Détecte quelque chose devant lui grâce à la réflexion de la lumière infrarouge.
+A button that works at the touch of a finger. It gives a clean digital signal.	Un bouton qui marche au contact d'un doigt. Il donne un signal numérique propre.
+Two potentiometers, one per axis, and a button. At the centre each axis gives half the voltage.	Deux potentiomètres, un par axe, et un bouton. Au centre, chaque axe donne la moitié de la tension.
+Normally open push button: it conducts only while pressed. In control panels it is the start button.	Bouton-poussoir normalement ouvert : il conduit seulement tant qu'on appuie. Dans les armoires de commande, c'est le bouton de marche.
+Normally closed push button: it conducts until pressed. In control panels it is the stop button.	Bouton-poussoir normalement fermé : il conduit jusqu'à ce qu'on appuie. Dans les armoires de commande, c'est le bouton d'arrêt.
+Pressing it cuts the circuit and it stays that way until released on purpose. It goes in series with all the control wiring.	Quand on appuie, il coupe le circuit et reste ainsi jusqu'à ce qu'on le relâche exprès. Il se place en série avec tout le circuit de commande.
+A switch pressed by a machine when it reaches a given position.	Un interrupteur actionné par une machine quand elle atteint une position donnée.
+Closes its contact some time after being energised. Used to start things one after another.	Ferme son contact un certain temps après la mise sous tension. Sert à démarrer des choses l'une après l'autre.
+Closes when energised and waits some time to open once power is removed.	Se ferme à la mise sous tension et attend un certain temps avant de s'ouvrir quand on la coupe.
+A panel light showing that something is on. It runs at the control voltage.	Un voyant d'armoire qui montre que quelque chose est en marche. Il fonctionne à la tension de commande.
+A large relay for motors: three power contacts and an auxiliary one, used to latch itself on.	Un gros relais pour moteurs : trois contacts de puissance et un auxiliaire, qui sert à l'auto-maintien.
+Three equal voltages 120° apart. It is how industry is fed.	Trois tensions égales décalées de 120°. C'est ainsi que l'industrie est alimentée.
+A three-phase load with a resistance and a coil per phase, as the mains sees it. Its rotation is not simulated.	Une charge triphasée avec une résistance et une bobine par phase, comme la voit le réseau. Sa rotation n'est pas simulée.
+Three LEDs in one: red, green and blue. Mixing their brightness gives any colour. Each needs its own resistor.	Trois LED en une : rouge, verte et bleue. En mélangeant leur luminosité, on obtient n'importe quelle couleur. Chacune a besoin de sa propre résistance.
+An incandescent bulb: it glows with the power it receives. Works on DC and AC.	Une ampoule à incandescence : elle brille selon la puissance qu'elle reçoit. Marche en continu et en alternatif.
+Eight LEDs in a row to show a level. Each needs its own resistor.	Huit LED alignées pour montrer un niveau. Chacune a besoin de sa propre résistance.
+Colour LEDs that take orders over a single wire. Each keeps its own data and passes the rest along.	Des LED de couleur qui reçoivent leurs ordres par un seul fil. Chacune garde ses données et transmet le reste à la suivante.
+A display of 16 characters by 2 lines, connected with 6 wires. Contrast is set on V0.	Un écran de 16 caractères sur 2 lignes, relié par 6 fils. Le contraste se règle sur V0.
+The same 16×2 display with an I²C adapter: it only needs SDA and SCL. Its address is usually 0x27.	Le même écran 16×2 avec un adaptateur I²C : il n'a besoin que de SDA et SCL. Son adresse est en général 0x27.
+A 128×64 dot display over I²C. You draw in memory and then send it all with display().	Un écran de 128×64 points par I²C. Tu dessines en mémoire, puis tu envoies le tout avec display().
+A motor that goes to an angle and stays there. The angle comes from the width of a pulse, about 1 to 2 ms, repeated every 20 ms.	Un moteur qui va à un angle et y reste. L'angle dépend de la largeur d'une impulsion, d'environ 1 à 2 ms, répétée toutes les 20 ms.
+Turns according to its voltage. It draws far more current when starting: a chip's pin cannot move it, so use a transistor and a diode.	Tourne selon sa tension. Il demande bien plus de courant au démarrage : une broche de puce ne peut pas l'entraîner, alors utilise un transistor et une diode.
+Moves in exact steps as its two coils are energised in order. It needs an H-bridge per coil.	Avance par pas exacts quand ses deux bobines sont alimentées dans l'ordre. Il lui faut un pont en H par bobine.
+A small geared stepper. Driven by a ULN2003, activating four phases in order.	Un petit moteur pas à pas avec réducteur. Commandé par un ULN2003, qui active quatre phases dans l'ordre.
+Sounds when given voltage. With a microcontroller you can play notes with tone().	Sonne quand il reçoit une tension. Avec un microcontrôleur, tu peux jouer des notes avec tone().
+Turns the signal into sound. It has only a few ohms, so it draws a lot of current. Listen to it with the oscilloscope's speaker button.	Transforme le signal en son. Il n'a que quelques ohms, donc il demande beaucoup de courant. Écoute-le avec le bouton haut-parleur de l'oscilloscope.
+Measures the voltage between two points. Connect it in parallel, without opening the circuit.	Mesure la tension entre deux points. Il se branche en parallèle, sans ouvrir le circuit.
+Measures the current through it. Connect it in series: open the circuit and put it in between. In parallel it is a short circuit.	Mesure le courant qui le traverse. Il se branche en série : ouvre le circuit et place-le au milieu. En parallèle, c'est un court-circuit.
+Measures power: it combines the load's voltage with the current through it.	Mesure la puissance : il combine la tension de la charge avec le courant qui la traverse.
+Text to explain your circuit. It connects to nothing.	Du texte pour expliquer ton circuit. Il ne se connecte à rien.
+The source pushes current through the switch, the resistor and the LED, and back through ground. The LED keeps about 2 V and the resistor the rest: (9 − 2) / 330 gives about 21 mA.	La source pousse le courant à travers l'interrupteur, la résistance et la LED, et il revient par la masse. La LED garde environ 2 V et la résistance le reste : (9 − 2) / 330 donne environ 21 mA.
+Change R1 to 1k and watch the current and the brightness fall.	Mets R1 à 1k et regarde le courant et la luminosité baisser.
+R1 and R2 share the 12 V. Alone they would give 8.25 V in the middle, but R3 takes current from that point and pulls it down to 7.2 V. That is called loading the divider.	R1 et R2 se partagent les 12 V. Seules, elles donneraient 8.25 V au milieu, mais R3 prend du courant en ce point et le fait descendre à 7.2 V. Cela s'appelle charger le diviseur.
+Raise R3 to 1M: it draws almost nothing and the voltage goes back to 8.25 V.	Passe R3 à 1M : elle ne prend presque rien et la tension revient à 8.25 V.
+Two sources feed the same resistor, R3. With superposition you work out what each gives on its own and add them: 6 V from V1 plus 1.5 V from V2.	Deux sources alimentent la même résistance, R3. Avec la superposition, tu calcules ce que chacune apporte seule et tu additionnes : 6 V de V1 plus 1.5 V de V2.
+Set V2 to 0 and check that only the 6 V remain.	Mets V2 à 0 et vérifie qu'il ne reste que les 6 V.
+Seen from R4, everything else behaves as a single 8 V source with 3 kΩ in series. That is the Thévenin equivalent.	Vu depuis R4, tout le reste se comporte comme une seule source de 8 V avec 3 kΩ en série. C'est l'équivalent de Thévenin.
+Try R4 at 1k, 3k and 10k and note its power: it peaks at 3k, the same as the internal resistance.	Essaie R4 à 1k, 3k et 10k et note sa puissance : elle est maximale à 3k, comme la résistance interne.
+Two dividers side by side, with the voltmeter reading the difference. When both branches split alike it reads zero. This is how resistances are measured very precisely.	Deux diviseurs côte à côte, et le voltmètre lit la différence. Quand les deux branches partagent de la même façon, il indique zéro. C'est ainsi qu'on mesure des résistances avec une grande précision.
+Set R4 to 2k and the bridge is balanced.	Mets R4 à 2k et le pont est équilibré.
+The square wave charges and discharges the capacitor through R1. In a time τ = R · C = 1 ms it reaches 63 %, and after 5 ms it is almost done.	Le signal carré charge et décharge le condensateur à travers R1. En un temps τ = R · C = 1 ms, il atteint 63 %, et après 5 ms il a presque fini.
+Change C1 to 4.7u: it needs longer than each half cycle and no longer charges fully.	Mets C1 à 4.7u : il lui faut plus de temps qu'une demi-période et il ne se charge plus complètement.
+At low frequency the capacitor barely conducts and the signal passes whole. At high frequency it sends it to ground. The cut-off, 1 / (2πRC), is at 1 kHz, where 70.7 % gets through.	À basse fréquence, le condensateur ne conduit presque pas et le signal passe entier. À haute fréquence, il l'envoie à la masse. La coupure, 1 / (2πRC), est à 1 kHz, où il passe 70.7 %.
+Open Bode in Instruments and change C1 to move the cut-off.	Ouvre Bode dans Instruments et change C1 pour déplacer la coupure.
+At 1.59 kHz the coil and the capacitor cancel out and only R1 is left. Current peaks and the capacitor builds up 10 times the source voltage.	À 1.59 kHz, la bobine et le condensateur s'annulent et il ne reste que R1. Le courant est maximal et le condensateur accumule 10 fois la tension de la source.
+Change V1's frequency to 1k and watch it collapse.	Mets la fréquence de V1 à 1k et regarde tout s'effondrer.
+The coil makes the current lag the voltage, and the source delivers more current than the load uses. The capacitor supplies just the part the coil asks for.	La bobine met le courant en retard sur la tension, et la source fournit plus de courant que la charge n'en utilise. Le condensateur fournit juste la part que demande la bobine.
+Close SW1: the power factor rises from 0.6 to 0.95 and the source delivers less current for the same work.	Ferme SW1 : le facteur de puissance monte de 0.6 à 0.95 et la source fournit moins de courant pour le même travail.
+The diode only lets the positive half of the wave through. C1 charges at each peak and feeds R1 until the next one, which leaves a ripple.	La diode ne laisse passer que la moitié positive de l'onde. C1 se charge à chaque crête et alimente R1 jusqu'à la suivante, ce qui laisse une ondulation.
+Raise C1 to 470u and the ripple almost disappears.	Passe C1 à 470u et l'ondulation disparaît presque.
+Closing SW1 sends less than 1 mA into the base, and that lets about 20 mA through the LED. It is saturated: it works as a closed switch.	Fermer SW1 envoie moins de 1 mA dans la base, et cela laisse passer environ 20 mA dans la LED. Le transistor est saturé : il fonctionne comme un interrupteur fermé.
+Raise R2 to 1M: the base no longer gets enough and the LED turns dim.	Passe R2 à 1M : la base ne reçoit plus assez et la LED devient faible.
+The op-amp moves its output until its − input sits at 0 V. For that, the current of R1 has to go through R2, and out comes an inverted signal 4.7 times larger.	L'ampli op ajuste sa sortie jusqu'à ce que son entrée − soit à 0 V. Pour cela, le courant de R1 doit passer par R2, et il sort un signal inversé 4.7 fois plus grand.
+Change R2 to 10k: the gain is −R2/R1, so it is now −10.	Mets R2 à 10k : le gain est −R2/R1, il vaut donc maintenant −10.
+R1 and R2 leave the transistor half conducting. The 10 mV input moves the base slightly, and that change comes out amplified and inverted across R3.	R1 et R2 laissent le transistor à moitié conducteur. Les 10 mV d'entrée font un peu bouger la base, et cette variation sort amplifiée et inversée sur R3.
+Remove C1 and the gain collapses, because R4 starts to hold the transistor back.	Enlève C1 et le gain s'effondre, car R4 commence à freiner le transistor.
+C1 charges through R1 and R2 up to 2/3 of the supply, then discharges through R2 down to 1/3. The 555 flips its output at each crossing, and the LED blinks.	C1 se charge à travers R1 et R2 jusqu'à 2/3 de l'alimentation, puis se décharge à travers R2 jusqu'à 1/3. Le 555 fait basculer sa sortie à chaque passage, et la LED clignote.
+Change C1 to 10u and it blinks 10 times slower.	Mets C1 à 10u et elle clignote 10 fois plus lentement.
+A classic power supply: the bridge straightens the AC, C1 fills the gaps between peaks and the regulator removes the excess to leave a steady 5 V.	Une alimentation classique : le pont redresse l'alternatif, C1 comble les creux entre les crêtes et le régulateur enlève l'excédent pour laisser 5 V bien stables.
+Lower C1 to 47u: the ripple grows and, if the input dips too far, the regulator can no longer hold 5 V.	Baisse C1 à 47u : l'ondulation augmente et, si l'entrée descend trop, le régulateur ne peut plus tenir les 5 V.
+With 5 V and 50 mA in the coil, a contact that handles 12 V closes. The two circuits never touch. D1 absorbs the spike the coil releases when it turns off.	Avec 5 V et 50 mA dans la bobine, un contact qui supporte 12 V se ferme. Les deux circuits ne se touchent jamais. D1 absorbe le pic que la bobine libère quand elle s'éteint.
+Open and close SW1. Then delete D1 and look at the coil voltage as it opens.	Ouvre et ferme SW1. Puis supprime D1 et regarde la tension de la bobine à l'ouverture.
+The MOSFET switches the motor 500 times a second. The motor cannot follow each pulse, so it feels the average: that is PWM.	Le MOSFET allume et éteint le moteur 500 fois par seconde. Le moteur ne peut pas suivre chaque impulsion, il ressent donc la moyenne : c'est le PWM.
+Lower V1's duty cycle and the motor slows down. D1 gives the current a path while the transistor is off.	Baisse le rapport cyclique de V1 et le moteur ralentit. D1 donne un chemin au courant quand le transistor est bloqué.
+It adds two bits. XOR gives the sum and AND the carry, because 1 + 1 = 10 in binary.	Il additionne deux bits. XOR donne la somme et AND la retenue, car 1 + 1 = 10 en binaire.
+Set A and B to 1: the sum is 0 and the carry is 1.	Mets A et B à 1 : la somme vaut 0 et la retenue 1.
+Each gate feeds the other, and that is why the circuit remembers. S sets the output to 1, and it stays there even after S is released.	Chaque porte alimente l'autre, et c'est pour cela que le circuit se souvient. S met la sortie à 1, et elle y reste même quand tu relâches S.
+Set S to 1, put it back to 0 and see that the output does not change. R clears it.	Mets S à 1, remets-la à 0 et vois que la sortie ne change pas. R l'efface.
+Each flip-flop changes once for every two edges of its clock, so it halves the frequency. Together they count 00, 01, 10, 11.	Chaque bascule change une fois tous les deux fronts de son horloge, donc elle divise la fréquence par deux. Ensemble, elles comptent 00, 01, 10, 11.
+Add a third one, fed by the second, to count up to 7.	Ajoutes-en une troisième, commandée par la deuxième, pour compter jusqu'à 7.
+The counter adds one on every clock edge and the display shows its four bits as a hexadecimal digit.	Le compteur ajoute un à chaque front d'horloge et l'afficheur montre ses quatre bits sous forme d'un chiffre hexadécimal.
+Lower the clock frequency to follow the count at ease.	Baisse la fréquence de l'horloge pour suivre le compte tranquillement.
+The output is 1 when A and B are 1, or when C is 0. Each gate does one part of the expression.	La sortie vaut 1 quand A et B valent 1, ou quand C vaut 0. Chaque porte fait une partie de l'expression.
+Open Truth table in Instruments to see all 8 combinations, or Karnaugh to simplify it.	Ouvre Table de vérité dans Instruments pour voir les 8 combinaisons, ou Karnaugh pour la simplifier.
+Two flip-flops hold which light is on. The gates work out the next one from the current one: that is a state machine.	Deux bascules mémorisent quel feu est allumé. Les portes calculent le suivant à partir de l'actuel : c'est une machine à états.
+Change the clock frequency to make each light last longer.	Change la fréquence de l'horloge pour que chaque feu dure plus longtemps.
+Subtracting is adding the two's complement: invert every bit and add 1. The XORs invert B when M is 1, and M also goes in as the carry.	Soustraire, c'est additionner le complément à 2 : inverser tous les bits et ajouter 1. Les XOR inversent B quand M vaut 1, et M entre aussi comme retenue.
+Set A = 7, B = 5 and M to 1: you get 2.	Mets A = 7, B = 5 et M à 1 : tu obtiens 2.
+The ALU does every operation of a processor on the same inputs. The three OP bits choose which one comes out.	L'ALU fait toutes les opérations d'un processeur sur les mêmes entrées. Les trois bits OP choisissent laquelle sort.
+Walk OP from 000 to 111 and compare the result with your own sums.	Fais passer OP de 000 à 111 et compare le résultat avec tes propres calculs.
+Four registers hold one number each. The demultiplexer picks which one is written and the multiplexers which one is read.	Quatre registres contiennent un nombre chacun. Le démultiplexeur choisit lequel est écrit et les multiplexeurs lequel est lu.
+Write a different number into each register, then walk R1 R0 to read them back.	Écris un nombre différent dans chaque registre, puis parcours R1 R0 pour les relire.
+Address A picks one of 16 cells. With WE at 1, data D is stored there on each clock edge; with WE at 0 it is only read.	L'adresse A choisit une case parmi 16. Avec WE à 1, la donnée D y est rangée à chaque front d'horloge ; avec WE à 0, on ne fait que lire.
+Store three numbers at different addresses, turn WE off and find them again.	Range trois nombres à des adresses différentes, mets WE à 0 et retrouve-les.
+A first-order system approaches its goal ever more slowly. After τ seconds it is at 63.2 %, and after 4τ at 98 %.	Un système du premier ordre s'approche de son but de plus en plus lentement. Après τ secondes, il est à 63.2 %, et après 4τ à 98 %.
+Change τ in B1 and see that the shape is the same, only slower or faster.	Change τ dans B1 et vois que la forme est la même, seulement plus lente ou plus rapide.
+With little damping the system overshoots and oscillates before settling, like a spring.	Avec peu d'amortissement, le système dépasse et oscille avant de se stabiliser, comme un ressort.
+Raise ζ to 0.7: it barely overshoots and settles fast. At 1 or more it no longer oscillates.	Passe ζ à 0.7 : il dépasse à peine et se stabilise vite. À 1 ou plus, il n'oscille plus.
+The controller compares the output with the reference and corrects the error. The proportional part pushes, the integral removes what is missing and the derivative brakes.	Le correcteur compare la sortie avec la consigne et corrige l'erreur. L'action proportionnelle pousse, l'intégrale supprime ce qui manque et la dérivée freine.
+Set Ki to 0: the output falls short. Then raise Kp and it gets closer, but oscillates more.	Mets Ki à 0 : la sortie n'arrive pas jusqu'au bout. Augmente ensuite Kp : elle s'approche, mais oscille davantage.
+A motor as blocks: the electrical part makes current, current gives torque and torque speeds up the mass. The back-EMF is subtracted from the voltage.	Un moteur en blocs : la partie électrique produit un courant, le courant donne un couple et le couple accélère la masse. La force contre-électromotrice se soustrait à la tension.
+Remove the integral part (Ki = 0) and see how much speed is missing.	Enlève l'action intégrale (Ki = 0) et regarde combien de vitesse il manque.
+The real circuit is on top and its transfer function below. Both curves match: H(s) = 1 / (RCs + 1) describes the filter exactly.	Le circuit réel est en haut et sa fonction de transfert en bas. Les deux courbes coïncident : H(s) = 1 / (RCs + 1) décrit exactement le filtre.
+Change C1 to 2u and then fix B1's coefficients so they match again.	Mets C1 à 2u, puis corrige les coefficients de B1 pour qu'elles coïncident de nouveau.
+A square wave is a sum of sines: 100, 300, 500 Hz and so on. The system resonates at 100 Hz, lets that one through and wipes out nearly all the others.	Un signal carré est une somme de sinusoïdes : 100, 300, 500 Hz et ainsi de suite. Le système résonne à 100 Hz, laisse passer celle-là et efface presque toutes les autres.
+Look at the input and the output in Spectrum.	Regarde l'entrée et la sortie dans Spectre.
+Pressing S2 energises coil KM1, and its auxiliary contact sits in parallel with the button: release it and current still flows that way. S1 cuts it.	Appuyer sur S2 alimente la bobine KM1, et son contact auxiliaire est en parallèle avec le bouton : relâche-le et le courant passe encore par là. S1 le coupe.
+Press S2, release it and then press S1.	Appuie sur S2, relâche-le, puis appuie sur S1.
+Closing SQ1 starts timer KT1. One second later its contact closes and the contactor pulls in.	Fermer SQ1 lance le temporisateur KT1. Une seconde plus tard, son contact se ferme et le contacteur s'enclenche.
+Press the emergency stop: everything goes off and has to start over.	Appuie sur l'arrêt d'urgence : tout s'éteint et il faut recommencer.
+The three currents are 120° apart and add up to zero at every moment. That is why the neutral carries nothing with a balanced load.	Les trois courants sont décalés de 120° et leur somme est nulle à chaque instant. C'est pourquoi le neutre ne transporte rien avec une charge équilibrée.
+Look at the three phases on the oscilloscope and add their values at one moment.	Regarde les trois phases à l'oscilloscope et additionne leurs valeurs à un même instant.
+setup() runs once and makes pin 13 an output. loop() repeats: turn on, wait, turn off, wait.	setup() s'exécute une fois et met la broche 13 en sortie. loop() se répète : allume, attend, éteint, attend.
+Change the numbers in delay() to make it blink faster.	Change les nombres dans delay() pour qu'elle clignote plus vite.
+analogWrite switches the pin hundreds of times a second. Your eye sees the average: at 64 out of 255, a quarter of the brightness.	analogWrite allume et éteint la broche des centaines de fois par seconde. Ton œil voit la moyenne : à 64 sur 255, un quart de la luminosité.
+Open the oscilloscope on the LED and watch the pulse get wider.	Ouvre l'oscilloscope sur la LED et regarde l'impulsion s'élargir.
+The potentiometer gives 0 to 5 V, analogRead turns that into a number from 0 to 1023 and map() makes it degrees for the servo.	Le potentiomètre donne 0 à 5 V, analogRead en fait un nombre de 0 à 1023 et map() le convertit en degrés pour le servo.
+Move RV1 while it runs.	Bouge RV1 pendant que ça tourne.
+The same blink, talking straight to the chip: DDRB makes the pin an output and PORTB sets it to 1 or 0.	Le même clignotement, en parlant directement à la puce : DDRB met la broche en sortie et PORTB la met à 1 ou à 0.
+Use step by step (F9) to see each line.	Utilise Pas à pas (F9) pour voir chaque ligne.
+A 3.3 V ARM chip blinking the LED on PC13. The program looks like Arduino's, but the chip is different.	Une puce ARM en 3.3 V qui fait clignoter la LED sur PC13. Le programme ressemble à celui d'Arduino, mais la puce est différente.
+Open Pins in the program window to see what each one can do.	Ouvre Broches dans la fenêtre du programme pour voir ce que chacune peut faire.
+On a PIC, TRISB decides whether each pin of PORTB is an input (1) or an output (0). __delay_ms needs the clock speed, hence _XTAL_FREQ.	Sur un PIC, TRISB décide si chaque broche de PORTB est une entrée (1) ou une sortie (0). __delay_ms a besoin de la vitesse de l'horloge, d'où _XTAL_FREQ.
+Turn on another bit of PORTB and give it an LED.	Allume un autre bit de PORTB et branche-lui une LED.
+The library drives one row at a time and checks the columns; the crossing tells which key it is.	La bibliothèque active une ligne à la fois et vérifie les colonnes ; le croisement dit de quelle touche il s'agit.
+Open the console and press keys on the sheet.	Ouvre la console et appuie sur des touches de la feuille.
+The chip pulses the sensor and times the echo. The speed of sound turns that into centimetres, halved because it goes there and back.	La puce envoie une impulsion au capteur et chronomètre l'écho. La vitesse du son convertit cela en centimètres, divisés par deux car le son fait l'aller et le retour.
+Move US1's distance below 30 cm and the LED turns on.	Fais descendre la distance de US1 sous 30 cm et la LED s'allume.
+The TMP36 gives 10 mV per degree plus 500 mV. The ESP32 reads that voltage, works out the temperature and lights the LED above 30 °C.	Le TMP36 donne 10 mV par degré plus 500 mV. L'ESP32 lit cette tension, calcule la température et allume la LED au-dessus de 30 °C.
+Raise TS1's temperature.	Augmente la température de TS1.
+The chip sends each character as two halves of 4 bits, and a pulse on E tells the display when to read them.	La puce envoie chaque caractère en deux moitiés de 4 bits, et une impulsion sur E dit à l'écran quand les lire.
+Change the text of lcd.print in the program.	Change le texte de lcd.print dans le programme.
+The clock and the display share two wires. Each has its own address, 0x68 and 0x27, and only answers when called by it.	L'horloge et l'écran partagent deux fils. Chacun a sa propre adresse, 0x68 et 0x27, et ne répond que quand on l'appelle par elle.
+Change SN1's time in its panel.	Change l'heure de SN1 dans son panneau.
+At rest the sensor only feels gravity. From how much falls on X and how much on Z, atan2 works out the tilt.	Au repos, le capteur ne sent que la gravité. D'après la part qui tombe sur X et celle qui tombe sur Z, atan2 calcule l'inclinaison.
+Move SN1's X acceleration and watch the angle in the console.	Change l'accélération X de SN1 et regarde l'angle dans la console.
+The program clears the memory, draws the ball at its new place and sends it all to the display. Repeated quickly, it looks like motion.	Le programme efface la mémoire, dessine la balle à sa nouvelle place et envoie le tout à l'écran. Répété rapidement, cela ressemble à un mouvement.
+Change how far the ball moves on each lap.	Change la distance que parcourt la balle à chaque tour.
+A single wire carries the colour of every LED. Each keeps the first 24 bits it receives and passes the rest on.	Un seul fil transporte la couleur de toutes les LED. Chacune garde les 24 premiers bits qu'elle reçoit et transmet le reste.
+Lower the brightness with setBrightness.	Baisse la luminosité avec setBrightness.
+The H-bridge connects the motor one way or the other depending on which input is at 1. With both alike, it brakes.	Le pont en H branche le moteur dans un sens ou dans l'autre selon l'entrée qui est à 1. Si les deux sont égales, il freine.
+Use analogWrite on EN to control the speed.	Utilise analogWrite sur EN pour régler la vitesse.
+The ULN2003 energises the four coils in order, and the rotor moves one step each time. Reversing the order reverses the turn.	L'ULN2003 alimente les quatre bobines dans l'ordre, et le rotor avance d'un pas à chaque fois. Inverser l'ordre inverse la rotation.
+Change the wait between steps to go faster.	Change l'attente entre les pas pour aller plus vite.
+Voltage, current and resistance	Tension, courant et résistance
+Think of water in a pipe. Voltage is the pressure that pushes, current is how much water flows and resistance is how narrow the pipe is.	Pense à de l'eau dans un tuyau. La tension est la pression qui pousse, le courant est la quantité d'eau qui passe et la résistance dit à quel point le tuyau est étroit.
+Voltage is measured between two points, in volts. Current goes through a part, in amperes. On the sheet, a wire's colour is its voltage and the moving dots are the current.	La tension se mesure entre deux points, en volts. Le courant traverse un composant, en ampères. Sur la feuille, la couleur d'un fil est sa tension et les points qui bougent sont le courant.
+Ohm's law: V = R · I	Loi d'Ohm : V = R · I
+Two values give you the third. A 330 Ω resistor with 7 V across it lets I = 7 / 330 = 21 mA through.	Deux valeurs te donnent la troisième. Une résistance de 330 Ω avec 7 V à ses bornes laisse passer I = 7 / 330 = 21 mA.
+Mind the prefixes: 1 kΩ is 1000 Ω and 1 mA is 0.001 A. In values you can write 4.7k, 100n or 10m.	Attention aux préfixes : 1 kΩ vaut 1000 Ω et 1 mA vaut 0.001 A. Dans les valeurs, tu peux écrire 4.7k, 100n ou 10m.
+Ground and nodes	Masse et nœuds
+A node is everything joined by wire: its voltage is the same everywhere. Ground is the node we call 0 V, and the rest are measured against it.	Un nœud, c'est tout ce qui est relié par des fils : sa tension est la même partout. La masse est le nœud qu'on appelle 0 V, et les autres se mesurent par rapport à elle.
+What enters a node equals what leaves it (Kirchhoff's current law). Around a closed loop, voltages add up to zero (voltage law).	Ce qui entre dans un nœud est égal à ce qui en sort (loi des nœuds de Kirchhoff). Le long d'une boucle fermée, la somme des tensions est nulle (loi des mailles).
+Series and parallel	Série et parallèle
+In series the same current goes through all of them, and resistances add: 1k + 2k = 3k.	En série, le même courant les traverse toutes, et les résistances s'additionnent : 1k + 2k = 3k.
+In parallel they share the same voltage, and the total is less than the smallest: two of 1k give 500 Ω.	En parallèle, elles partagent la même tension, et le total est plus petit que la plus petite : deux de 1k donnent 500 Ω.
+Power and heat: P = V · I	Puissance et chaleur : P = V · I
+Power is energy per second, in watts. In a resistor it becomes heat: P = I² · R.	La puissance est l'énergie par seconde, en watts. Dans une résistance, elle devient de la chaleur : P = I² · R.
+A common resistor stands 1/4 W. Give it more and it burns; the simulator warns you.	Une résistance courante supporte 1/4 W. Au-delà, elle brûle ; le simulateur te prévient.
+Capacitors and time: τ = R · C	Les condensateurs et le temps : τ = R · C
+A capacitor charges fast at first and then ever more slowly. At τ it has 63 %, at 3τ 95 %, and at 5τ it counts as charged.	Un condensateur se charge vite au début, puis de plus en plus lentement. À τ il est à 63 %, à 3τ à 95 %, et à 5τ on le considère comme chargé.
+With 1 kΩ and 1 µF, τ is 1 ms. Used for delays, filtering noise and smoothing supplies.	Avec 1 kΩ et 1 µF, τ vaut 1 ms. Sert à créer des retards, à filtrer le bruit et à lisser les alimentations.
+Alternating current	Courant alternatif
+Voltage changes direction many times a second; how many is the frequency, in hertz. Homes in Mexico get about 127 V at 60 Hz.	La tension change de sens de nombreuses fois par seconde ; ce nombre est la fréquence, en hertz. Au Mexique, les maisons reçoivent environ 127 V à 60 Hz.
+Those 127 V are the RMS value: the DC that would heat the same. The peak is 1.414 times higher, about 180 V.	Ces 127 V sont la valeur efficace (RMS) : la tension continue qui chaufferait autant. La crête est 1.414 fois plus haute, environ 180 V.
+Filters and Bode	Filtres et Bode
+A filter lets some frequencies through and holds others back. The cut-off is where 70.7 % of the signal gets out, which is −3 dB.	Un filtre laisse passer certaines fréquences et en retient d'autres. La coupure est là où il sort 70.7 % du signal, soit −3 dB.
+A Bode plot shows how much passes at each frequency. −20 dB means one tenth.	Un diagramme de Bode montre combien il passe à chaque fréquence. −20 dB signifie un dixième.
+Digital: zeros and ones	Numérique : des zéros et des uns
+A digital wire has only two states: near 0 V is 0 and near the supply is 1. Gates combine those bits.	Un fil numérique n'a que deux états : près de 0 V c'est 0 et près de l'alimentation c'est 1. Les portes combinent ces bits.
+With 4 bits you count from 0 to 15, written 0 to F in hexadecimal. An unconnected pin is not 0: it floats.	Avec 4 bits, tu comptes de 0 à 15, écrit de 0 à F en hexadécimal. Une broche non connectée n'est pas à 0 : elle est flottante.
+Pull-up and pull-down	Pull-up et pull-down
+A released button connects to nothing, and the pin would read noise. A resistor of about 10 kΩ to the supply (pull-up) or to ground (pull-down) gives it a fixed value meanwhile.	Un bouton relâché n'est relié à rien, et la broche lirait du bruit. Une résistance d'environ 10 kΩ vers l'alimentation (pull-up) ou vers la masse (pull-down) lui donne une valeur fixe en attendant.
+Most chips have an internal pull-up: pinMode(2, INPUT_PULLUP). With it the button goes to ground, and pressed reads as 0.	La plupart des puces ont un pull-up interne : pinMode(2, INPUT_PULLUP). Avec lui, le bouton va à la masse, et on lit 0 quand il est appuyé.
+3.3 V and 5 V together	3.3 V et 5 V ensemble
+An ESP32 or an STM32 works at 3.3 V, and an ATmega or a 74HC gate usually at 5 V. A 74HC at 5 V needs 3.5 V or more to be sure of a 1, so 3.3 V falls short: sometimes it works and sometimes it does not.	Un ESP32 ou un STM32 fonctionne en 3.3 V, et un ATmega ou une porte 74HC en général en 5 V. Une 74HC en 5 V a besoin de 3.5 V ou plus pour être sûre d'un 1, donc 3.3 V ne suffit pas : parfois ça marche et parfois non.
+A 74HCT reads anything above 2 V as a 1, so it works as a bridge. The other way round, 5 V on a 3.3 V pin damages it: bring the signal down with a divider or a level shifter.	Une 74HCT lit comme un 1 tout ce qui dépasse 2 V, elle sert donc de pont. Dans l'autre sens, 5 V sur une broche en 3.3 V l'abîme : abaisse le signal avec un diviseur ou un convertisseur de niveau.
+PWM: brightness and speed	PWM : luminosité et vitesse
+A digital pin only gives 0 or 5 V, but switching it very fast the average can be anything. High 25 % of the time, the average is 1.25 V.	Une broche numérique ne donne que 0 ou 5 V, mais en la commutant très vite, la moyenne peut prendre n'importe quelle valeur. À l'état haut 25 % du temps, la moyenne est de 1.25 V.
+That is how an LED's brightness or a motor's speed is controlled.	C'est ainsi qu'on règle la luminosité d'une LED ou la vitesse d'un moteur.
+Reading a voltage: the ADC	Lire une tension : l'ADC
+The analog-to-digital converter turns a voltage into a number. With 10 bits, 0 V is 0 and 5 V is 1023, so each step is about 4.9 mV.	Le convertisseur analogique-numérique transforme une tension en nombre. Avec 10 bits, 0 V donne 0 et 5 V donne 1023, donc chaque pas vaut environ 4.9 mV.
+To go back to volts: reading × 5 / 1023.	Pour revenir aux volts : lecture × 5 / 1023.
+I²C: many chips on two wires	I²C : beaucoup de puces sur deux fils
+SDA carries the data and SCL the pace. Each device has an address, and only answers when the chip calls it by it.	SDA transporte les données et SCL le rythme. Chaque appareil a une adresse, et ne répond que quand la puce l'appelle par elle.
+Both wires need pull-up resistors. If a sensor does not show up, check its address and that SDA and SCL are not swapped.	Les deux fils ont besoin de résistances de pull-up. Si un capteur n'apparaît pas, vérifie son adresse et que SDA et SCL ne sont pas inversés.
+My circuit does not work	Mon circuit ne marche pas
+Check in this order: there is a ground, the current has a complete path out and back, diodes point the right way and each chip has power.	Vérifie dans cet ordre : il y a une masse, le courant a un chemin complet aller et retour, les diodes sont dans le bon sens et chaque puce est alimentée.
+Then open Circuit review in the menu: it lists loose wires, parts beyond their limits and program errors.	Ouvre ensuite Vérification du circuit dans le menu : on y trouve les fils non reliés, les composants au-delà de leurs limites et les erreurs du programme.
+Op-amp	Ampli-op
+Comparator	Comparateur
+Supplies	Alimentation
+Signals	Signaux
+Controlled	Commandées
+Basic	De base
+Variable	Variables
+Other	Autres
+By hand	Manuels
+Automatic	Automatiques
+Transistors	Transistors
+Analog	Analogiques
+Inputs	Entrées
+Gates	Portes
+Memory	Mémoire
+Blocks	Blocs
+Computer	Ordinateur
+Displays	Afficheurs
+AVR	AVR
+PIC	PIC
+ESP	ESP
+ARM	ARM
+On I²C	En I²C
+Environment	Environnement
+Presence	Présence
+Controls	Commandes
+Lights	Lumière
+Sound	Son
+Meters	Mesureurs
+Notes	Notes
+NPN transistor	Transistor NPN
+PNP transistor	Transistor PNP
+N-MOSFET	MOSFET canal N
+P-MOSFET	MOSFET canal P
+N-JFET	JFET canal N
+P-JFET	JFET canal P
+Soil moisture	Humidité du sol
+Gas MQ-2	Gaz MQ-2
+Motion sensor (PIR)	Mouvement (PIR)
+IR obstacle	Obstacle IR
+Touch button	Bouton tactile
+DC source	Source DC
+Battery	Pile
+AC source	Source AC
+Square wave	Signal carré
+Triangle wave	Signal triangulaire
+Formula source	Source par formule
+Current source	Source de courant
+Paste here	Coller ici
+Another part…	Autre composant…
+Previous line	Ligne précédente
+Next line	Ligne suivante
+Into the function	Entrer dans la fonction
+Out of the function	Sortir de la fonction
+To the next mark	Jusqu'à la marque suivante

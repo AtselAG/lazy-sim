@@ -218,7 +218,7 @@ fn Start(cx: Cx) -> impl IntoView {
                         <span>{format!("{}: {}", t(l.name.0, l.name.1), t(l.what.0, l.what.1).to_lowercase())}</span>
                     </div>
                     <button class="btn" on:click=move |_| cx.act(|a| a.screen = Screen::Menu(Section::Learn))>{t("Ver lecciones", "See lessons")}</button>
-                    <button class="btn main" on:click=move |_| cx.act(|a| a.start_lesson(i))>{t("Empezar", "Start")}</button>
+                    <button class="btn main" on:click=move |_| cx.act(|a| a.start_lesson(i))>{t("Empezar", "Begin")}</button>
                 </div>
             }
         })}
@@ -276,7 +276,7 @@ fn Projects(cx: Cx) -> impl IntoView {
                 <b>{name}</b>
                 <p>{format!("{n} {}", if n == 1 { t("componente", "part") } else { t("componentes", "parts") })}</p>
                 <div class="chips">
-                    <button class="btn" on:click=move |_| open()>{t("Abrir", "Open")}</button>
+                    <button class="btn" on:click=move |_| open()>{t("Abrir", "Open it")}</button>
                     <button class="btn danger" on:click=erase>
                         {move || if asked() { t("Sí, borrar", "Yes, delete") } else { t("Borrar", "Delete") }}
                     </button>
@@ -378,11 +378,8 @@ fn Review(cx: Cx) -> impl IntoView {
 
 /// What the assistant gets: the netlist, the readings, the programs, the review and the question.
 fn prompt(a: &App, ask: &str) -> String {
-    let role = if is_es() {
-        "Eres un profesor de electrónica paciente y directo. Responde en español, en texto simple sin markdown, breve y concreto, usando los nombres de los componentes. Basa todo en los datos de abajo; si algo no se puede saber con ellos, dilo."
-    } else {
-        "You are a patient, direct electronics tutor. Answer in English, in plain text without markdown, short and concrete, using the part names. Base everything on the data below; if something cannot be known from it, say so."
-    };
+    let name = LANGS[lang() as usize].2;
+    let role = format!("You are a patient, direct electronics tutor. Answer in {name}, in plain text without markdown, short and concrete, using the part names. Base everything on the data below; if something cannot be known from it, say so.");
     let net: String = export::netlist(&a.doc).chars().take(9000).collect();
     let mut s = format!("{role}\n\nNETLIST (ngspice):\n{net}\n\nREADINGS NOW:\n");
     for p in &a.doc.comps {
@@ -534,9 +531,9 @@ fn Settings(cx: Cx) -> impl IntoView {
         }
     });
     let look = look.collect_view();
-    let lang = move |es: bool, n: &'static str| {
+    let one = move |(l, code, name): (Lang, &'static str, &'static str)| {
         view! {
-            <button class="chip" class:on=move || cx.es.get() == es on:click=move |_| cx.set_lang(es)>{n}</button>
+            <button class="chip" lang=code class:on=move || cx.lang.get() == l on:click=move |_| cx.set_lang(l)>{name}</button>
         }
     };
     let speed = move |k: f64| {
@@ -556,7 +553,7 @@ fn Settings(cx: Cx) -> impl IntoView {
         <h3>{t("Tema", "Theme")}</h3>
         <div class="looks">{look}</div>
         <h3>{t("Idioma", "Language")}</h3>
-        <div class="chips">{lang(true, "Español")}{lang(false, "English")}</div>
+        <div class="chips">{LANGS.map(one).collect_view()}</div>
         <h3>{t("Velocidad de la animación", "Animation speed")}</h3>
         <div class="chips">{[0.1, 0.25, 0.5, 1.0, 2.0, 4.0].map(speed).collect_view()}</div>
         <h3>{t("Al pellizcar la pantalla", "When pinching the screen")}</h3>
@@ -571,103 +568,92 @@ fn Settings(cx: Cx) -> impl IntoView {
 
 #[component]
 fn Help(cx: Cx) -> impl IntoView {
-    let es = is_es();
     let sheet = [
-        ("Arrastrar desde Componentes", "coloca una pieza", "Drag from Parts", "places a part"),
+        (t("Arrastrar desde Componentes", "Drag from Parts"), t("coloca una pieza", "places a part")),
         (
-            "Arrastrar desde un punto",
-            "traza un cable que rodea las piezas",
-            "Drag from a node",
-            "draws a cable that goes around parts",
+            t("Arrastrar desde un punto", "Drag from a node"),
+            t("traza un cable que rodea las piezas", "draws a cable that goes around parts"),
         ),
         (
-            "Clic en un cable",
-            "lo selecciona completo; Supr lo borra",
-            "Click a cable",
-            "selects all of it; Delete removes it",
+            t("Clic en un cable", "Click a cable"),
+            t("lo selecciona completo; Supr lo borra", "selects all of it; Delete removes it"),
         ),
         (
-            "Clic otra vez en un nodo",
-            "pasa al siguiente cable que llega ahí",
-            "Click a node again",
-            "goes to the next cable that meets there",
+            t("Clic otra vez en un nodo", "Click a node again"),
+            t("pasa al siguiente cable que llega ahí", "goes to the next cable that meets there"),
         ),
         (
-            "Arrastrar un tramo",
-            "lo mueve y mantiene los ángulos rectos",
-            "Drag a segment",
-            "moves it and keeps right angles",
+            t("Arrastrar un tramo", "Drag a segment"),
+            t("lo mueve y mantiene los ángulos rectos", "moves it and keeps right angles"),
         ),
         (
-            "Soltar una pieza sobre un cable",
-            "la mete en serie",
-            "Drop a part on a cable",
-            "puts it in series",
+            t("Soltar una pieza sobre un cable", "Drop a part on a cable"),
+            t("la mete en serie", "puts it in series"),
         ),
         (
-            "Arrastrar en vacío",
-            "selecciona por área; hacia la izquierda toma lo que toque",
-            "Drag on empty space",
-            "selects an area; to the left it takes whatever it touches",
+            t("Arrastrar en vacío", "Drag on empty space"),
+            t(
+                "selecciona por área; hacia la izquierda toma lo que toque",
+                "selects an area; to the left it takes whatever it touches",
+            ),
         ),
-        ("Rueda", "acerca y aleja el circuito", "Wheel", "zooms the circuit"),
-        ("Espacio y arrastrar", "mueve la hoja", "Space and drag", "moves the sheet"),
-        ("Clic derecho", "abre el menú de lo que esté ahí", "Right click", "opens the menu of what is there"),
+        (t("Rueda", "Wheel"), t("acerca y aleja el circuito", "zooms the circuit")),
+        (t("Espacio y arrastrar", "Space and drag"), t("mueve la hoja", "moves the sheet")),
+        (
+            t("Clic derecho", "Right click"),
+            t("abre el menú de lo que esté ahí", "opens the menu of what is there"),
+        ),
     ];
     let touch = [
-        ("Tocar una pieza y luego la hoja", "la coloca", "Tap a part, then the sheet", "places it"),
+        (t("Tocar una pieza y luego la hoja", "Tap a part, then the sheet"), t("la coloca", "places it")),
         (
-            "Dejar el dedo en una pieza y arrastrar",
-            "la lleva a la hoja",
-            "Hold a part and drag",
-            "takes it to the sheet",
+            t("Dejar el dedo en una pieza y arrastrar", "Hold a part and drag"),
+            t("la lleva a la hoja", "takes it to the sheet"),
         ),
-        ("Arrastrar desde un punto", "traza un cable", "Drag from a node", "draws a cable"),
-        ("Un dedo en vacío", "mueve la hoja", "One finger on empty space", "moves the sheet"),
+        (t("Arrastrar desde un punto", "Drag from a node"), t("traza un cable", "draws a cable")),
+        (t("Un dedo en vacío", "One finger on empty space"), t("mueve la hoja", "moves the sheet")),
         (
-            "Pellizcar",
-            "acerca toda la página, o solo el circuito si lo eliges en Ajustes",
-            "Pinch",
-            "zooms the whole page, or only the circuit if you choose so in Settings",
+            t("Pellizcar", "Pinch"),
+            t(
+                "acerca toda la página, o solo el circuito si lo eliges en Ajustes",
+                "zooms the whole page, or only the circuit if you choose so in Settings",
+            ),
         ),
-        ("+ y −", "acercan y alejan el circuito", "+ and −", "zoom the circuit"),
-        ("Tocar un interruptor", "lo cambia", "Tap a switch", "flips it"),
+        (t("+ y −", "+ and −"), t("acercan y alejan el circuito", "zoom the circuit")),
+        (t("Tocar un interruptor", "Tap a switch"), t("lo cambia", "flips it")),
     ];
     let keys = [
         (
             "4.7k, 100n, 2.2M",
-            "k mil, M millón, m mili, u micro, n nano, p pico",
-            "k thousand, M million, m milli, u micro, n nano, p pico",
+            t(
+                "k mil, M millón, m mili, u micro, n nano, p pico",
+                "k thousand, M million, m milli, u micro, n nano, p pico",
+            ),
         ),
         (
             "↑ ↓",
-            "en un valor: el siguiente valor comercial (E12)",
-            "in a value: the next standard value (E12)",
+            t("en un valor: el siguiente valor comercial (E12)", "in a value: the next standard value (E12)"),
         ),
     ];
-    let limits = if es {
-        "Los programas se interpretan; no se ejecuta el código máquina del chip. No se simulan WiFi, Bluetooth ni la red. Los integrados usan modelos de comportamiento con datos típicos. No hay diseño de PCB."
-    } else {
-        "Programs are interpreted; the chip's machine code is not run. WiFi, Bluetooth and networking are not simulated. ICs use behavioural models with typical data. There is no PCB design."
-    };
+    let limits = t("Los programas se interpretan; no se ejecuta el código máquina del chip. No se simulan WiFi, Bluetooth ni la red. Los integrados usan modelos de comportamiento con datos típicos. No hay diseño de PCB.", "Programs are interpreted; the chip's machine code is not run. WiFi, Bluetooth and networking are not simulated. ICs use behavioural models with typical data. There is no PCB design.");
     view! {
         <div class="chips">
             <button class="btn main" on:click=move |_| cx.act(|a| a.screen = Screen::Menu(Section::Learn))>{t("Ver las lecciones", "See the lessons")}</button>
             <button class="btn" on:click=move |_| cx.act(|a| { a.screen = Screen::Edit; a.tour = Some(0) })>{t("Ver el recorrido", "Take the tour")}</button>
         </div>
         <h3>{t("Hoja", "Sheet")}</h3>
-        {super::inspector::table(sheet.iter().map(|r| if es { (r.0.into(), r.1.into()) } else { (r.2.into(), r.3.into()) }).collect())}
+        {super::inspector::table(sheet.map(|r| (r.0.into(), r.1.into())).to_vec())}
         <h3>{t("En el celular", "On a phone")}</h3>
-        {super::inspector::table(touch.iter().map(|r| if es { (r.0.into(), r.1.into()) } else { (r.2.into(), r.3.into()) }).collect())}
+        {super::inspector::table(touch.map(|r| (r.0.into(), r.1.into())).to_vec())}
         <h3>{t("Al escribir un valor", "When writing a value")}</h3>
-        {super::inspector::table(keys.iter().map(|r| (r.0.into(), if es { r.1 } else { r.2 }.into())).collect())}
+        {super::inspector::table(keys.map(|r| (r.0.into(), r.1.into())).to_vec())}
         <h3>{t("Hasta dónde llega", "Limits")}</h3>
         <p>{limits}</p>
         <h3>{t("Hecho con", "Made with")}</h3>
         <p>{t("Rust, Leptos y ngspice (EEcircuit). Letra JetBrains Mono. Licencia GPL-3.0.", "Rust, Leptos and ngspice (EEcircuit). JetBrains Mono typeface. GPL-3.0 licence.")}</p>
         <p>
             <a href="https://github.com/AtselAG/lazy-sim" target="_blank" rel="noopener">{t("Código fuente en GitHub", "Source code on GitHub")}</a>
-            {t(" y ", " and ")}
+            {format!(" {} ", t("y", "and"))}
             <a href="./licenses.txt" target="_blank" rel="noopener">{t("licencias", "licences")}</a>
         </p>
     }

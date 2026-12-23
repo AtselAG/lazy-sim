@@ -7,6 +7,7 @@ use crate::{
     browser::{self, Browser},
     theme::{self, Theme},
 };
+use cs_core::util::{lang, set_lang, Lang};
 use cs_editor::App;
 use leptos::prelude::*;
 use std::{cell::Cell, collections::HashMap, rc::Rc};
@@ -38,14 +39,22 @@ pub struct Cx {
     /// Grows on every screen refresh while the simulation plays, so the chart moves with the sheet.
     pub beat: RwSignal<u64>,
     pub theme: RwSignal<Theme>,
-    /// Spanish or English. The whole interface is rebuilt when it changes.
-    pub es: RwSignal<bool>,
+    /// The whole interface is rebuilt when it changes.
+    pub lang: RwSignal<Lang>,
+}
+
+/// Tell the browser which language the page is in: for screen readers, hyphens and its own translator.
+fn name_page(l: Lang) {
+    if let Some(e) = document().document_element() {
+        let _ = e.set_attribute("lang", l.code());
+    }
 }
 
 impl Cx {
     pub fn new() -> Cx {
         let app = App::new(Rc::new(Browser), browser::touch(), &browser::hash());
-        let (th, es) = (theme::find(&app.prefs.theme), app.prefs.es);
+        let (th, lang) = (theme::find(&app.prefs.theme), lang());
+        name_page(lang);
         Cx {
             app: StoredValue::new_local(app),
             extra: StoredValue::new_local(Extra::default()),
@@ -54,7 +63,7 @@ impl Cx {
             tick: RwSignal::new(0),
             beat: RwSignal::new(0),
             theme: RwSignal::new(th),
-            es: RwSignal::new(es),
+            lang: RwSignal::new(lang),
         }
     }
     /// Read without following changes.
@@ -118,15 +127,16 @@ impl Cx {
             a.save_prefs()
         })
     }
-    pub fn set_lang(&self, es: bool) {
-        cs_core::util::set_es(es);
+    pub fn set_lang(&self, l: Lang) {
+        set_lang(l);
         self.act(|a| {
-            a.prefs.es = es;
+            a.prefs.lang = l.code().into();
             a.save_prefs();
             // messages from the last run are in the other language
             let now = a.time;
             a.sim.edited(now)
         });
-        self.es.set(es)
+        name_page(l);
+        self.lang.set(l)
     }
 }

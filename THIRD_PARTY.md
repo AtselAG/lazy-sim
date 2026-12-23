@@ -1,28 +1,28 @@
-# Componentes de terceros
+# Third-party components
 
-El código propio de Lazy Sim es GPL-3.0-or-later. Esto es lo que usa de otros y conserva su licencia. «Verificado» dice de dónde salió el dato.
+Lazy Sim's own code is GPL-3.0-or-later. This is what it uses from others, which keeps its own license. "Verified" says where the information came from.
 
-| Componente | Uso | Licencia | Verificado |
+| Component | Use | License | Verified |
 | --- | --- | --- | --- |
-| [ngspice](https://ngspice.sourceforge.io/) | Motor de simulación, compilado a WebAssembly dentro de `eecircuit-engine` | BSD de 3 cláusulas en su mayoría; KLU y numparam, LGPL-2; otras partes varían | Fichas de copyright de Debian para ngspice 42 y 47. El paquete de npm no incluye ese texto |
-| [eecircuit-engine](https://github.com/eelab-dev/EEcircuit-engine) 1.9.0 | Empaqueta ngspice para JavaScript | MIT, © 2024 EElab.dev | `LICENSE` del paquete |
-| [Leptos](https://github.com/leptos-rs/leptos) 0.8.23 | Interfaz | MIT | `Cargo.toml` del crate |
-| [wasm-bindgen, js-sys, web-sys](https://github.com/wasm-bindgen/wasm-bindgen) | Puente entre Rust y JavaScript | MIT o Apache-2.0 | `Cargo.toml` del crate |
-| [serde, serde_json](https://github.com/serde-rs) | Formato de archivo | MIT o Apache-2.0 | `Cargo.toml` del crate |
-| [miniz_oxide](https://github.com/Frommi/miniz_oxide), [base64](https://github.com/marshallpierce/rust-base64) | Circuitos dentro de un link | MIT, Zlib o Apache-2.0 | `Cargo.toml` del crate |
-| [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) 2.242 | Fuente, en `crates/web/assets/` | SIL Open Font License 1.1 | Su repositorio |
-| [binaryen](https://github.com/WebAssembly/binaryen) | `wasm-opt`, solo al compilar | Apache-2.0 | `package.json` del paquete |
+| [ngspice](https://ngspice.sourceforge.io/) | Simulation engine, compiled to WebAssembly inside `eecircuit-engine` | Mostly 3-clause BSD; KLU and numparam, LGPL-2; other parts vary | Debian copyright files for ngspice 42 and 47. The npm package does not include that text |
+| [eecircuit-engine](https://github.com/eelab-dev/EEcircuit-engine) 1.9.0 | Packages ngspice for JavaScript | MIT, © 2024 EElab.dev | The package's `LICENSE` |
+| [Leptos](https://github.com/leptos-rs/leptos) 0.8.23 | Interface | MIT | The crate's `Cargo.toml` |
+| [wasm-bindgen, js-sys, web-sys](https://github.com/wasm-bindgen/wasm-bindgen) | Bridge between Rust and JavaScript | MIT or Apache-2.0 | The crate's `Cargo.toml` |
+| [serde, serde_json](https://github.com/serde-rs) | File format | MIT or Apache-2.0 | The crate's `Cargo.toml` |
+| [miniz_oxide](https://github.com/Frommi/miniz_oxide), [base64](https://github.com/marshallpierce/rust-base64) | Circuits inside a link | MIT, Zlib or Apache-2.0 | The crate's `Cargo.toml` |
+| [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) 2.242 | Font, in `crates/web/assets/` | SIL Open Font License 1.1 | Its repository |
+| [binaryen](https://github.com/WebAssembly/binaryen) | `wasm-opt`, only when building | Apache-2.0 | The package's `package.json` |
 
-`web/licenses.txt` tiene los textos completos de todo lo que viaja con la página, incluidas las dependencias indirectas de Rust. Hay que actualizarlo cuando cambien `Cargo.lock`, `eecircuit-engine` o la fuente.
+`web/licenses.txt` has the full texts for everything that ships with the page, including the indirect Rust dependencies. It has to be updated when `Cargo.lock`, `eecircuit-engine` or the font change.
 
-De 29 crates que declaran MIT pero no incluyen su archivo de licencia, entre ellos Leptos, se puso el texto estándar de la MIT con sus autores.
+For 29 crates that declare MIT but do not include their license file, Leptos among them, the standard MIT text was used with their authors.
 
-## Modelos de piezas
+## Part models
 
-`crates/core/data/real_parts.txt` es trabajo propio: lo calcula `tools/derive_models.py` con cifras de hojas de datos (`tools/data/`). No contiene modelos SPICE de fabricantes ni de otras librerías. Los nombres de piezas y fabricantes solo identifican la pieza; las marcas son de sus dueños.
+`crates/core/data/real_parts.txt` is original work: `tools/derive_models.py` calculates it from datasheet figures (`tools/data/`). It contains no SPICE models from manufacturers or from other libraries. The names of parts and manufacturers only identify the part; trademarks belong to their owners.
 
-La librería que cada persona carga conserva su propia licencia y no forma parte de este proyecto. Ver [docs/MODELOS.md](docs/MODELOS.md).
+The library that each person loads keeps its own license and is not part of this project. See [docs/MODELS.md](docs/MODELS.md).
 
-## Al publicar la página
+## When publishing the page
 
-La página es una copia de Lazy Sim y de ngspice. Quien la reciba tiene derecho a los avisos de `licenses.txt` y al código fuente correspondiente: la página enlaza a los dos desde Ayuda.
+The page is a copy of Lazy Sim and of ngspice. Whoever receives it has a right to the notices in `licenses.txt` and to the corresponding source code: the page links to both from Help.

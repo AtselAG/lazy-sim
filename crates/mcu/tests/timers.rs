@@ -280,7 +280,7 @@ fn heavy_programs_stay_fast() {
 }
 #[test]
 fn starter_programs_do_what_they_say() {
-    cs_core::util::set_es(true);
+    cs_core::util::set_lang(cs_core::util::Lang::Es);
     let code = |chip: &str, name: &str| {
         let c = parts::get(chip).unwrap().chip.clone().unwrap();
         (c.sketches)().into_iter().find(|s| s.0.contains(name)).unwrap_or_else(|| panic!("{chip} {name}")).1

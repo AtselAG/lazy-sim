@@ -207,7 +207,7 @@ pub fn defs() -> Vec<Def> {
                 "Tipo de celda",
                 "Cell type",
                 PK::Select(
-                    std::iter::once(("".to_string(), "Custom".to_string()))
+                    std::iter::once(("".to_string(), both(("Otra", "Custom"))))
                         .chain(crate::real::CELLS.iter().map(|c| (c.0.to_string(), c.0.to_string())))
                         .collect(),
                 ),

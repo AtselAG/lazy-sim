@@ -12,7 +12,7 @@ use cs_core::{
     compile::Kind as Run,
     control,
     doc::*,
-    parts::{self, Sig, L2},
+    parts::{self, levels::Levels, Sig, L2},
     res::{stats, Res, V},
     theory::Arrow,
     util::*,
@@ -422,8 +422,9 @@ impl App {
             Tag::Monte(_) => i.monte.push(r),
             Tag::Truth => {
                 if let Some((tt, rows)) = &mut i.truth {
-                    let high =
-                        |k: usize, p: &Part| r.at_time(&r.pin_v(p, 0), (k as f64 + 0.92) * tt.slot) > 2.5;
+                    let high = |k: usize, p: &Part| {
+                        Levels::of(p).high(r.at_time(&r.pin_v(p, 0), (k as f64 + 0.92) * tt.slot))
+                    };
                     *rows = (0..tt.rows).map(|k| tt.outs.iter().map(|p| high(k, p)).collect()).collect()
                 }
             }

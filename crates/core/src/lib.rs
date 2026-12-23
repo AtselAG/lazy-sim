@@ -11,6 +11,7 @@ pub mod examples_control;
 pub mod examples_logic;
 pub mod examples_theory;
 pub mod export;
+pub mod lang;
 pub mod parts;
 pub mod pen;
 pub mod real;

@@ -121,7 +121,7 @@ pub fn Card(cx: Cx) -> impl IntoView {
                                     <span></span>
                                     <button class="btn" on:click=move |_| cx.act(|a| a.guide = None)>{t("Seguir aquí", "Stay here")}</button>
                                     {more.map(|m| view! {
-                                        <button class="btn main" on:click=move |_| cx.act(|a| a.start_lesson(i + 1))>{format!("{}: {}", t("Sigue", "Next"), t(m.name.0, m.name.1))}</button>
+                                        <button class="btn main" on:click=move |_| cx.act(|a| a.start_lesson(i + 1))>{format!("{}: {}", t("Sigue", "Up next"), t(m.name.0, m.name.1))}</button>
                                     })}
                                 </footer>
                             }.into_any()

@@ -1,7 +1,7 @@
 //! Programs a student writes in class, and the slips they make. Each one failed before.
 use cs_core::{
     parts::{self, micros::edges, Drive},
-    util::set_es,
+    util::{set_lang, Lang},
 };
 use cs_mcu::{run, Input, Output};
 fn go(chip: &str, code: &str, end: f64) -> Output {
@@ -252,9 +252,9 @@ fn hints_for_common_slips() {
         let n = notes(chip, code);
         assert!(n.is_empty(), "{n:?}\n{code}")
     }
-    set_es(false);
+    set_lang(Lang::En);
     hints(UNO, "int x;\nvoid setup() {\n  if (x = 5) x++;\n}\nvoid loop() {}", 3, "compare");
-    set_es(true)
+    set_lang(Lang::Es)
 }
 #[test]
 fn errors_say_what_to_do() {

@@ -26,8 +26,8 @@ pub fn found(q: &str) -> Vec<String> {
     let q = fold(q.trim());
     let mut v: Vec<(bool, String)> = parts::with(|r| {
         let hit = |d: &Rc<parts::Def>| {
-            let (a, b) = (fold(&d.name.0), fold(&d.name.1));
-            let all = format!("{a} {b} {} {}", d.id, fold(d.tags));
+            let (a, b) = (fold(d.title()), fold(&d.name.1));
+            let all = format!("{a} {b} {} {} {}", d.id, fold(d.tags), fold(&d.name.0));
             let ok = q.split_whitespace().all(|w| all.contains(w));
             ok.then(|| (!(a.starts_with(&q) || b.starts_with(&q)), d.id.clone()))
         };

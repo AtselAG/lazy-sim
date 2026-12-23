@@ -71,6 +71,9 @@ impl Host for Browser {
     fn now_ms(&self) -> f64 {
         js_now()
     }
+    fn language(&self) -> String {
+        web_sys::window().and_then(|w| w.navigator().language()).unwrap_or_default()
+    }
     fn get(&self, key: &str) -> Option<String> {
         js_get(key)
     }

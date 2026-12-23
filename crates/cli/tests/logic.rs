@@ -10,10 +10,16 @@ use cs_core::{
 };
 use std::{cell::Cell, collections::HashMap};
 const SLOT: f64 = 1e-3;
+// supply and family of the part under test; its inputs come at the same voltage
+thread_local! { static AT: Cell<(&'static str, &'static str)> = const { Cell::new(("5", "ideal")) }; }
+fn vdd() -> f64 {
+    AT.with(|a| a.get().0.parse().unwrap())
+}
 /// Drive the named pins of one part with a row of levels per slot; the levels of `outs` near the end of each slot come back.
 fn run(ty: &str, kv: &[(&str, &str)], ins: &[&str], outs: &[&str], rows: &[Vec<u32>]) -> Vec<Vec<f64>> {
     let mut d = Doc::default();
-    examples::add(&mut d, examples::make(ty, 0, 0, 0, kv));
+    let (v, fam) = AT.with(|a| a.get());
+    examples::add(&mut d, examples::make(ty, 0, 0, 0, &[kv, &[("vdd", v), ("fam", fam)]].concat()));
     let u = d.comps[0].clone();
     let def = parts::get(ty).unwrap();
     let pin =
@@ -21,7 +27,7 @@ fn run(ty: &str, kv: &[(&str, &str)], ins: &[&str], outs: &[&str], rows: &[Vec<u
     let mut ev = Events::new();
     for (k, n) in ins.iter().enumerate() {
         let y = 100 + 4 * k as i32;
-        let i = examples::add(&mut d, examples::make("logicin", 0, y, 0, &[]));
+        let i = examples::add(&mut d, examples::make("logicin", 0, y, 0, &[("vdd", v)]));
         let q = def.pin(&u, pin(n));
         for (x, y) in [(2, y), q] {
             examples::add(&mut d, examples::make("label", x, y, 0, &[("name", &format!("n_{n}"))]));
@@ -45,12 +51,12 @@ fn run(ty: &str, kv: &[(&str, &str)], ins: &[&str], outs: &[&str], rows: &[Vec<u
         })
         .collect()
 }
-/// Outputs must be clean 0 or 5 V.
+/// Outputs must be clean: 0 V or the supply.
 fn logic(v: &[f64]) -> Vec<u32> {
     v.iter()
         .map(|x| {
-            assert!(*x < 0.2 || *x > 4.8, "{x} V is not a logic level");
-            (*x > 2.5) as u32
+            assert!(*x < 0.2 || (*x > 0.96 * vdd() && *x < 1.01 * vdd()), "{x} V is not a logic level");
+            (*x > 0.5 * vdd()) as u32
         })
         .collect()
 }
@@ -279,6 +285,54 @@ fn tristate_bus() {
         };
         assert!((v - want).abs() < 0.15, "row {k}: {v} V, expected {want}")
     }
+}
+const GATES: [(&str, fn(u32, u32) -> u32); 6] = [
+    ("and", |a, b| a & b),
+    ("or", |a, b| a | b),
+    ("nand", |a, b| 1 - (a & b)),
+    ("nor", |a, b| 1 - (a | b)),
+    ("xor", |a, b| a ^ b),
+    ("xnor", |a, b| 1 - (a ^ b)),
+];
+/// Every digital part does the same job at other supplies, and gives the voltage of its own.
+#[test]
+fn every_block_works_at_other_supplies() {
+    for at in [("3.3", "ideal"), ("3.3", "hc"), ("2", "hc"), ("5", "hct")] {
+        AT.with(|a| a.set(at));
+        let rows: Vec<Vec<u32>> = (0..4).map(|r| bits(r, 2)).collect();
+        for (ty, f) in GATES {
+            for (r, o) in rows.iter().zip(run(ty, &[], &["A", "B"], &["OUT"], &rows)) {
+                assert_eq!(logic(&o)[0], f(r[0], r[1]), "{ty} {r:?} {at:?}")
+            }
+        }
+        for (ty, want) in [("buf", [0, 1, 0]), ("not", [1, 0, 1]), ("schmitt", [0, 1, 0])] {
+            let o = run(ty, &[], &["IN"], &["OUT"], &[vec![0], vec![1], vec![0]]);
+            assert_eq!(o.iter().map(|o| logic(o)[0]).collect::<Vec<_>>(), want, "{ty} {at:?}")
+        }
+        for (ty, pins) in [("dff", vec!["D"]), ("tff", vec!["T"]), ("jkff", vec!["J", "K"])] {
+            let steps: Vec<Vec<u32>> = [1, 0, 1, 1].map(|x| vec![x; pins.len()]).to_vec();
+            let want = if ty == "dff" { [1, 0, 1, 1] } else { [1, 1, 0, 1] };
+            let o = clocked(ty, &[], &pins, &["Q", "Q̄"], &steps);
+            assert_eq!(o, want.map(|q| vec![q, 1 - q]), "{ty} {at:?}")
+        }
+        let count = clocked("counter4", &[], &["RST"], &Q, &vec![vec![0]; 18]);
+        assert_eq!(
+            count.iter().map(|o| num(o)).collect::<Vec<_>>(),
+            (1..19).map(|k| k & 15).collect::<Vec<_>>()
+        );
+        mux_and_demux();
+        register_loads_holds_and_resets();
+        register_ignores_the_input_while_the_clock_is_high();
+        shift_register();
+        up_down_counter();
+        ram_only_writes_on_the_edge();
+        rom_reads_its_text()
+    }
+    // the slow ones, once each
+    AT.with(|a| a.set(("3.3", "hc")));
+    comparator_every_pair();
+    alu_all_operations();
+    ram_writes_and_reads_back()
 }
 #[test]
 fn generated_circuits_match_their_expression() {

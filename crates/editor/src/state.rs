@@ -76,7 +76,11 @@ pub enum Screen {
 #[serde(default)]
 pub struct Prefs {
     pub theme: String,
-    pub es: bool,
+    /// Code of the language (see `LANGS`); empty until the first visit chooses one.
+    pub lang: String,
+    /// How versions before 5.4 kept the language: true for Spanish.
+    #[serde(skip_serializing)]
+    pub es: Option<bool>,
     pub flow: bool,
     pub volts: bool,
     pub values: bool,
@@ -131,7 +135,8 @@ impl Default for Prefs {
     fn default() -> Self {
         Prefs {
             theme: "graphite".into(),
-            es: true,
+            lang: String::new(),
+            es: None,
             flow: true,
             volts: true,
             values: false,
@@ -278,8 +283,14 @@ impl App {
     /// `shared` is the text after `#` in the address, when the page was opened from a link.
     pub fn new(host: Rc<dyn Host>, touch: bool, shared: &str) -> App {
         let read = |k: &str| host.get(k);
-        let prefs: Prefs = read(PREFS).and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default();
-        set_es(prefs.es);
+        let mut prefs: Prefs = read(PREFS).and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default();
+        if prefs.lang.is_empty() {
+            let l = prefs
+                .es
+                .map_or_else(|| Lang::from(&host.language()), |es| if es { Lang::Es } else { Lang::En });
+            prefs.lang = l.code().into()
+        }
+        set_lang(Lang::from(&prefs.lang));
         if let Some(s) = read(LIBRARY).filter(|s| !s.is_empty()) {
             cs_core::real::restore(&s)
         }
@@ -760,6 +771,7 @@ impl App {
         if let Some(d) = parts::get(ty) {
             p.rot = d.rot0
         }
+        parts::levels::brand_new(&mut p);
         p
     }
     pub fn place(&mut self, x: i32, y: i32) {

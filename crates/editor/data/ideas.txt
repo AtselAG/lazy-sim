@@ -48,6 +48,11 @@ Un botón suelto no conecta a nada, y el pin leería ruido. Una resistencia de u
 Casi todos los micros traen un pull-up interno: pinMode(2, INPUT_PULLUP). Con él, el botón va a tierra y presionado se lee 0.
 A released button connects to nothing, and the pin would read noise. A resistor of about 10 kΩ to the supply (pull-up) or to ground (pull-down) gives it a fixed value meanwhile.
 Most chips have an internal pull-up: pinMode(2, INPUT_PULLUP). With it the button goes to ground, and pressed reads as 0.
+@3.3 V y 5 V juntos | 3.3 V and 5 V together
+Un ESP32 o un STM32 trabaja a 3.3 V, y un ATmega o una compuerta 74HC casi siempre a 5 V. Una 74HC a 5 V pide 3.5 V o más para asegurar un 1, así que 3.3 V se queda corto: a veces funciona y a veces no.
+Una 74HCT lee como 1 todo lo que pase de 2 V, por eso sirve de puente. Al revés, 5 V en un pin de 3.3 V lo dañan: baja la señal con un divisor o un convertidor de nivel.
+An ESP32 or an STM32 works at 3.3 V, and an ATmega or a 74HC gate usually at 5 V. A 74HC at 5 V needs 3.5 V or more to be sure of a 1, so 3.3 V falls short: sometimes it works and sometimes it does not.
+A 74HCT reads anything above 2 V as a 1, so it works as a bridge. The other way round, 5 V on a 3.3 V pin damages it: bring the signal down with a divider or a level shifter.
 @PWM: brillo y velocidad | PWM: brightness and speed
 Un pin digital solo da 0 o 5 V, pero prendiéndolo y apagándolo muy rápido el promedio puede ser cualquiera. Con 25 % del tiempo arriba, el promedio es 1.25 V.
 Así se controla el brillo de un LED o la velocidad de un motor.

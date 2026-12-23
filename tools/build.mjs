@@ -49,7 +49,10 @@ if (!last.test(engine)) throw new Error('eecircuit-engine changed its export');
 fs.writeFileSync(`${out}/engine-worker.js`, `self.Engine = (() => {${engine.replaceAll('import.meta.url', 'self.location.href').replace(last, 'return $1;')}})();\n${fs.readFileSync('web/engine-worker.js', 'utf8')}`);
 
 const face = (weight, file) => `@font-face { font-family: "JetBrains Mono"; font-weight: ${weight}; font-display: swap; src: url(data:font/ttf;base64,${b64(file)}) format("truetype"); }\n`;
-const css = face('400 500', 'crates/web/assets/jbm-400.ttf') + face('600 700', 'crates/web/assets/jbm-600.ttf') + fs.readFileSync('web/style.css', 'utf8');
+// Russian letters come apart, so browsers only decode them when they show up. Chinese uses the system's font.
+const cyrillic = (weight, file) => face(weight, file).replace('font/ttf', 'font/woff2').replace('truetype', 'woff2').replace(' }\n', ' unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }\n');
+const css = face('400 500', 'crates/web/assets/jbm-400.ttf') + face('600 700', 'crates/web/assets/jbm-600.ttf')
+  + cyrillic('400 500', 'crates/web/assets/jbm-cyrillic-400.woff2') + cyrillic('600 700', 'crates/web/assets/jbm-cyrillic-600.woff2') + fs.readFileSync('web/style.css', 'utf8');
 fs.writeFileSync(`${out}/style.css`, css);
 fs.writeFileSync(`${out}/index.html`, fs.readFileSync('web/index.html', 'utf8').replace('<!--STYLE-->', '<link rel="stylesheet" href="./style.css">'));
 for (const f of ['host.js', 'loader.js']) fs.copyFileSync(`web/${f}`, `${out}/${f}`);
