@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // iPhones enlarge the page by themselves when a small text field gets the keyboard. This stops that and still lets people pinch.
+  if (/iP(hone|ad|od)/.test(navigator.userAgent)) document.querySelector('meta[name=viewport]').content += ', maximum-scale=1';
+</script>
+<title>Lazy Sim</title>
+<meta name="claude:search" content="Circuit simulator in the browser, in English, Spanish, German, French, Russian and Chinese: draw a schematic with drag and drop, run it with ngspice and see voltages, moving current and waveforms on the drawing. Has an oscilloscope, Bode plot, truth tables, circuit theory tools, digital logic, control blocks and bare microcontrollers programmed in C. Similar to Tinkercad Circuits, Proteus, Multisim, Falstad or Wokwi. Dark floating panels over a dotted sheet.">
+<link rel="stylesheet" href="./style.css">
+<style>
+  #boot { position: fixed; inset: 0; display: grid; place-items: center; background: #16181d; }
+  #boot svg { width: min(56vw, 300px); fill: none; stroke: #7fb4ff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  #boot path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s ease-out forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { #boot path { animation: none; stroke-dashoffset: 0; } }
+  #fatal { position: fixed; inset: auto 16px 16px; padding: 14px 16px; border-radius: 12px; background: #2b1418; color: #ffb3b3; border: 1px solid #ff8b8b; font: 13px/1.5 "JetBrains Mono", monospace; white-space: pre-wrap; z-index: 99; }
+</style>
+</head>
+<body>
+<div id="boot" aria-hidden="true"><svg viewBox="0 0 220 60"><path pathLength="1" d="M4 30h40l5-12 10 24 10-24 10 24 10-24 10 24 5-12h30M134 14v32M144 14v32M144 30h72"/></svg></div>
+<div id="fatal" role="alert" hidden></div>
+<script>
+  // plain script on purpose: it has to speak up when the modules never start
+  addEventListener('load', function () { setTimeout(function () {
+    var f = document.getElementById('fatal');
+    if (!document.getElementById('boot') || !f.hidden) return;
+    f.hidden = false;
+    f.textContent = 'Lazy Sim could not start here. If this is a preview, download the file and open it in your browser.';
+  }, 12000); });
+</script>
+<script type="module" src="./loader.js"></script>
+</body>
+</html>
