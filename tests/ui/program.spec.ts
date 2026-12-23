@@ -38,7 +38,7 @@ test('a new program changes what the chip does', async ({ app }) => {
   await app.open(chip(TALK));
   await app.running();
   await app.code('U1');
-  expect(await app.text()).toBe(TALK);
+  await expect.poll(() => app.text()).toBe(TALK);
   await app.press('Console', app.program);
   await expect(said(app, 'first')).toBeVisible();
   const next = TALK.replace('first', ALL);
@@ -75,7 +75,7 @@ test('typing in the middle keeps the cursor in its place', async ({ app, page })
   const lines = TALK.split('\n');
   // the new line starts where the one above did
   const want = [...lines.slice(0, 4), '  int x = 12; // °ñ中 ok', ...lines.slice(4)].join('\n');
-  expect(await app.text()).toBe(want);
+  await expect.poll(() => app.text()).toBe(want);
   await app.leave();
   await expect.poll(() => program(app)).toBe(want);
   // what was typed are letters, not the shortcuts of the sheet
@@ -110,7 +110,7 @@ test('find and replace', async ({ app, page }) => {
   await app.program.getByRole('textbox', { name: 'Replace with' }).fill('750');
   await app.press('All', app.program);
   await expect.poll(() => program(app)).toBe(COUNT.replace('500', '750'));
-  expect(await app.text()).toBe(COUNT.replace('500', '750'));
+  await expect.poll(() => app.text()).toBe(COUNT.replace('500', '750'));
   await page.keyboard.press('Escape');
 });
 
@@ -122,9 +122,10 @@ test('stop at a marked line and walk from there', async ({ app }) => {
   // from the start, so there is always a mark ahead
   await app.press('Back to the start');
   await app.press('Step by step', app.program);
-  const start = app.button('Start here', app.program);
-  if (await start.isVisible()) await app.press('Start here', app.program);
-  await app.press('To the next mark', app.program);
+  const [start, mark] = [app.button('Start here', app.program), app.button('To the next mark', app.program)];
+  await expect(start.or(mark)).toBeVisible();
+  if (await start.isVisible()) await app.hit(start);
+  await app.hit(mark);
   const n = async () => Number(/(?:^|\n)n\s+(\d+)/.exec(await app.program.innerText())?.[1]);
   // the marked line, which multiplies by ten, has not run yet
   await expect.poll(async () => (await n()) % 10).toBeGreaterThan(0);

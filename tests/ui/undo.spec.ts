@@ -48,7 +48,7 @@ test('the keyboard does it too, and the browser stays out of it', async ({ app, 
   await page.keyboard.press('Control+Shift+z');
   await app.saved((d) => expect(d.comps).toHaveLength(4));
   // Control and Shift on their own mean nothing to the page; the four letters are taken
-  expect((await kept()).filter(Boolean)).toHaveLength(4);
+  await expect.poll(async () => (await kept()).filter(Boolean).length).toBe(4);
 });
 
 test('undo a value typed in the details', async ({ app, page }) => {

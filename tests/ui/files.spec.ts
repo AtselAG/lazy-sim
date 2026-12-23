@@ -67,7 +67,7 @@ test('Ctrl S saves, also from the program, and the browser does not offer to sav
   const kept = await watch(page, 'keydown');
   await page.keyboard.press('Control+s');
   await expect(page.getByText('Project saved')).toBeVisible();
-  expect((await kept()).at(-1)).toBe(true);
+  await expect.poll(async () => (await kept()).at(-1)).toBe(true);
   await app.leave();
   if (app.phone) await app.press('Close', app.program);
   const menu = await app.menu('Projects');
