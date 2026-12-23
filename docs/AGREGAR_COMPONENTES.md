@@ -173,7 +173,7 @@ Un chip es una fila de datos en `core/src/parts/micros/more.rs`, dentro de `defs
 Si comparte núcleo con uno existente (`avr`, `pic`, `esp32`, `esp8266`, `stm32`, `rp2040`) no hace falta más. Para un núcleo nuevo:
 
 - Un archivo en `mcu/src/prelude/` con las funciones de su SDK, y su línea en `Comp::build` (`mcu/src/comp.rs`). Sin ella se usa `avr.h`.
-- Su macro en `core_macro` (`mcu/src/vm.rs`).
+- Su macro en `core_macro` (`mcu/src/vm/regs.rs`).
 - Si se programa por registros, `ports` en el chip y sus nombres en `mcu/src/vm/regs.rs`. Lo que hacen por su cuenta va en `mcu/src/vm/timers.rs`.
 
 ## Un atajo de teclado
@@ -191,7 +191,7 @@ De menos a más trabajo:
 **Clase.** Ejemplo con `NewPing`, para el HC-SR04. En `mcu/src/objs.rs`:
 
 ```rust
-pub const PING: Class = 14;                  // su posición en CLASSES
+pub const PING: Class = 17;                  // el siguiente libre: su posición en CLASSES
 ("NewPing", 2, 3, "(trig, echo, cm)")        // al final de CLASSES
 (PING, "ping", 0, 0, 'u'), (PING, "ping_cm", 0, 0, 'u'),   // en METHODS
 ```
