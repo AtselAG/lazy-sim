@@ -396,3 +396,90 @@ fn the_right_button_selects_what_it_points_at() {
     a.save_prefs();
     assert_eq!(App::new(h, false, "").tour, None, "the tour is only for the first time")
 }
+
+/// Every part, example and idea is explained in both languages, and the texts name things that exist.
+#[test]
+fn everything_is_explained() {
+    use cs_editor::learn::*;
+    for t in cs_core::parts::tabs() {
+        for id in t.groups.iter().flat_map(|g| &g.1) {
+            assert!(about(id).map_or(0, |s| s.len()) > 20, "no explanation for the part {id}")
+        }
+    }
+    for e in examples::all() {
+        assert!(story(&e.id).is_some(), "no explanation for the example {}", e.id);
+        assert!(TOPICS.iter().any(|x| x.0 == e.g), "{} has the unknown topic {}", e.id, e.g);
+    }
+    for (id, _) in TOPICS {
+        assert!(examples::all().iter().any(|e| e.g == id), "{id} is empty")
+    }
+    assert!(ideas().iter().all(|i| i.1.iter().all(|p| p.len() > 40)))
+}
+
+/// Lessons start with their first step undone, point at parts that exist, and tick when it is done.
+#[test]
+fn lessons_follow_what_the_person_does() {
+    use cs_editor::learn::*;
+    let mut a = app();
+    let at = |a: &App| match a.guide {
+        Some(Guide::Lesson(_, n, ok)) => (n, ok),
+        _ => panic!("no lesson"),
+    };
+    for (i, l) in LESSONS.iter().enumerate() {
+        a.start_lesson(i);
+        assert_eq!(a.doc.comps.is_empty(), l.from.is_empty(), "{}", l.id);
+        a.check_lesson();
+        assert_eq!(at(&a), (0, false), "{} starts already done", l.id);
+        for s in l.steps {
+            if let Point::Part(id) = s.point {
+                assert!(a.part(id).is_some(), "{}: there is no {id}", l.id)
+            }
+        }
+    }
+    a.start_lesson(0);
+    a.set_param("SW1", "closed", false.into(), true);
+    a.check_lesson();
+    assert_eq!(at(&a), (0, true));
+    a.next_step();
+    a.set_param("SW1", "closed", true.into(), true);
+    a.check_lesson();
+    a.next_step();
+    a.sel.insert("R1".into());
+    a.check_lesson();
+    a.next_step();
+    a.set_param("R1", "r", "1k".into(), true);
+    a.check_lesson();
+    a.next_step();
+    a.open.dock = true;
+    a.check_lesson();
+    assert_eq!(at(&a), (4, true));
+    a.next_step();
+    assert!(a.prefs.learned.contains("tour") && at(&a).0 == LESSONS[0].steps.len());
+    a.check_lesson();
+    a.next_step();
+
+    // the editing steps of the others
+    let id = |s: &str| LESSONS.iter().position(|l| l.id == s).unwrap();
+    a.start_lesson(id("blink"));
+    a.code_for = Some("U1".into());
+    a.check_lesson();
+    a.next_step();
+    let c = a.part("U1").unwrap().s("code").replace("500", "100");
+    a.set_param("U1", "code", c.into(), true);
+    a.check_lesson();
+    assert_eq!(at(&a), (1, true));
+    a.start_lesson(id("knob"));
+    a.set_param("RV1", "pos", 60.into(), true);
+    a.check_lesson();
+    assert_eq!(at(&a), (0, true));
+    a.next_step();
+    a.next_step();
+    let c = a.part("U1").unwrap().s("code").replace("180", "90");
+    a.set_param("U1", "code", c.into(), true);
+    a.check_lesson();
+    assert_eq!(at(&a), (2, true));
+    a.open_example("555");
+    assert_eq!(a.guide, Some(Guide::Example("555".into())));
+    a.new_doc();
+    assert!(a.guide.is_none())
+}

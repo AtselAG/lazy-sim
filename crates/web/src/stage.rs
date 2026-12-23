@@ -9,13 +9,21 @@ use leptos::{ev, html, prelude::*};
 use wasm_bindgen::JsCast;
 use web_sys::{CanvasRenderingContext2d as Ctx, HtmlCanvasElement, HtmlElement};
 
+/// Drawing dots per CSS pixel: those of the screen, and more while the page is zoomed with two fingers.
+fn sharpness() -> f64 {
+    let near = window().visual_viewport().map_or(1.0, |v| v.scale());
+    // whole steps, so a pinch doesn't resize the drawing on every frame
+    let near = (near - 0.15).ceil().clamp(1.0, 4.0);
+    let own = window().device_pixel_ratio().clamp(1.0, 3.0);
+    (own * near).min(own.max(5.0))
+}
 /// Get a canvas ready to draw in CSS pixels at the screen's sharpness. None while it has no size.
 pub fn ready(c: &HtmlCanvasElement) -> Option<(Ctx, (f32, f32))> {
     let (w, h) = (c.client_width(), c.client_height());
     if w < 2 || h < 2 {
         return None;
     }
-    let k = window().device_pixel_ratio().clamp(1.0, 3.0);
+    let k = sharpness();
     let (pw, ph) = ((w as f64 * k) as u32, (h as f64 * k) as u32);
     if c.width() != pw || c.height() != ph {
         c.set_width(pw);
@@ -28,11 +36,34 @@ pub fn ready(c: &HtmlCanvasElement) -> Option<(Ctx, (f32, f32))> {
 
 /// The edge of the sheet that panels cover, so a circuit is fitted where it can be seen.
 fn covered(a: &App) -> [f32; 4] {
+    let mut c = panels(a);
+    if beside(a) {
+        c[2] = a.size.0 * 0.42
+    } else if a.guide.is_some() {
+        c[1] += a.guide_h + 8.0
+    }
+    c
+}
+/// On a phone on its side the lesson goes next to the circuit, unless a panel is already there.
+pub fn beside(a: &App) -> bool {
+    a.guide.is_some() && a.flat && a.unfold && a.open == Open::default() && a.code_for.is_none()
+}
+/// The same without the lesson card, which goes in the room they leave.
+pub fn panels(a: &App) -> [f32; 4] {
     if a.narrow {
         let open = a.open.parts.is_some() || a.open.dock || a.open.info;
-        if a.size.1 < 500.0 {
-            // a phone on its side: panels go to the right half
-            return [6.0, 62.0, if open { a.size.0 * 0.5 } else { 6.0 }, 74.0];
+        if a.flat {
+            // the shares of the width are the ones in style.css
+            let right = if a.code_for.is_some() {
+                a.size.0 * 0.54 + 12.0
+            } else if open {
+                a.size.0 * 0.46 + 12.0
+            } else {
+                58.0
+            };
+            let picked = !a.open.info && a.code_for.is_none();
+            let picked = picked && (a.armed.is_some() || !a.sel.is_empty() || !a.wsel.is_empty());
+            return [66.0, 60.0, right, if picked { 60.0 } else { 8.0 }];
         }
         let sheet = if open { a.size.1 * 0.46 } else { 0.0 };
         return [6.0, 62.0, 6.0, 74.0 + sheet];
@@ -56,6 +87,7 @@ fn frame(cx: Cx, canvas: NodeRef<html::Canvas>, now: f64, last: f64) {
     let second = (now as u64) != (last as u64);
     cx.quiet_frame(|a| {
         a.time = now;
+        a.check_lesson();
         if let Some((name, text)) = browser::opened() {
             a.import(&name, &text)
         }
@@ -77,6 +109,14 @@ fn frame(cx: Cx, canvas: NodeRef<html::Canvas>, now: f64, last: f64) {
     if moving && cx.peek(|a| a.open.dock) {
         cx.beat.update(|t| *t += 1)
     }
+    if cx.peek(|a| a.guide.is_some()) {
+        let h = document()
+            .get_element_by_id("guide")
+            .map_or(0.0, |e| e.get_bounding_client_rect().height() as f32);
+        if cx.peek(|a| (a.guide_h - h).abs() > 1.0) {
+            cx.act(|a| a.guide_h = h)
+        }
+    }
     let Some(c) = canvas.get_untracked() else { return };
     let size = (c.client_width() as f32, c.client_height() as f32);
     if cx.peek(|a| a.size != size) {
@@ -84,7 +124,8 @@ fn frame(cx: Cx, canvas: NodeRef<html::Canvas>, now: f64, last: f64) {
             // a turned phone or a resized window shows the whole circuit again
             a.fit |= (a.size.0 - size.0).abs() + (a.size.1 - size.1).abs() > 120.0;
             a.size = size;
-            a.narrow = size.0 < 820.0 || size.1 < 500.0
+            a.narrow = size.0 < 820.0 || size.1 < 500.0;
+            a.flat = size.1 < 500.0 && size.0 >= 560.0
         })
     }
     let hides = cx.peek(|a| {
@@ -93,7 +134,7 @@ fn frame(cx: Cx, canvas: NodeRef<html::Canvas>, now: f64, last: f64) {
         // on a wide screen the side panel only makes the selected part move (see `reveal`)
         let grew = |k: usize| a.edge[k] < cover[k] - 60.0;
         let code = a.code_for.is_some() && a.prefs.code_win.docked();
-        let opened = grew(0) || grew(3) || ((a.narrow || code) && grew(2));
+        let opened = grew(0) || a.edge[1] < cover[1] - 6.0 || grew(3) || ((a.narrow || code) && grew(2));
         opened && a.press.is_none() && !a.carry && a.under(cover)
     });
     if hides {
@@ -113,7 +154,8 @@ fn frame(cx: Cx, canvas: NodeRef<html::Canvas>, now: f64, last: f64) {
             }
         })
     }
-    if cx.take_dirty() || (moving && cx.peek(|a| a.screen == Screen::Edit)) {
+    let coarse = c.width() != (size.0 as f64 * sharpness()) as u32;
+    if cx.take_dirty() || coarse || (moving && cx.peek(|a| a.screen == Screen::Edit)) {
         if let Some((g, size)) = ready(&c) {
             let th = cx.theme.get_untracked();
             cx.extra.update_value(|x| cx.peek(|a| paint::sheet(&g, a, x, &th, size, dt as f32)))
@@ -286,8 +328,9 @@ pub fn Stage(cx: Cx) -> impl IntoView {
     let moved = move |e: ev::PointerEvent| {
         let p = at(&e);
         let mut pinch = None;
+        let zooms = cx.peek(|a| a.prefs.pinch_sheet);
         cx.extra.update_value(|x| {
-            if x.touches.len() == 2 && x.touches.contains_key(&e.pointer_id()) {
+            if x.touches.len() == 2 && x.touches.contains_key(&e.pointer_id()) && zooms {
                 let other = x.touches.iter().find(|t| *t.0 != e.pointer_id()).map(|t| *t.1).unwrap_or(p);
                 let old = x.touches.insert(e.pointer_id(), p).unwrap_or(p);
                 let far = |a: (f32, f32)| (a.0 - other.0).hypot(a.1 - other.1).max(10.0);
@@ -395,6 +438,8 @@ pub fn Stage(cx: Cx) -> impl IntoView {
             role="img"
             aria-label=move || cx.see(|a| format!("{}: {}", cs_core::util::t("Hoja del circuito", "Circuit sheet"), a.proj.name))
             style:cursor=move || cursor.get()
+            // otherwise two fingers belong to the browser, which zooms the page
+            style:touch-action=move || cx.see(|a| if a.prefs.pinch_sheet { "none" } else { "pinch-zoom" })
             on:pointerdown=down
             on:pointermove=moved
             on:pointerup=up

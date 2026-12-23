@@ -5,6 +5,7 @@ mod dock;
 mod icons;
 mod inspector;
 mod keys;
+mod learn;
 mod menu;
 mod parts;
 mod real;
@@ -32,11 +33,14 @@ pub fn Root() -> impl IntoView {
                 let dock = cx.see(|a| if a.open.dock && !a.narrow { a.prefs.dock_h + 12.0 } else { 0.0 });
                 let [parts, side, code] = cx.see(|a| [a.prefs.parts_w, a.prefs.side_w, a.prefs.code_w]);
                 format!(
-                    "{}--dock:{dock}px;--parts:{parts}px;--side:{side}px;--code:{code}px;",
-                    cx.theme.get().vars()
+                    "{}--dock:{dock}px;--parts:{parts}px;--side:{side}px;--code:{code}px;--guide:{}px;",
+                    cx.theme.get().vars(),
+                    cx.see(|a| if a.guide.is_some() { a.guide_h + 8.0 } else { 0.0 })
                 )
             }
             class:phone=move || cx.see(|a| a.narrow)
+            class:flat=move || cx.see(|a| a.flat)
+            class:busy=move || cx.see(|a| a.open != Default::default() || a.code_for.is_some())
             class:touch=move || cx.see(|a| a.touch)
             class:docked=move || cx.see(|a| a.open.dock)
         >
@@ -49,6 +53,9 @@ pub fn Root() -> impl IntoView {
                     </div>
                     <Show when=move || cx.see(|a| a.screen != Screen::Edit)>
                         <menu::Menu cx />
+                    </Show>
+                    <Show when=move || cx.see(|a| a.guide.is_some() && a.screen == Screen::Edit)>
+                        <learn::Card cx />
                     </Show>
                     <Show when=move || cx.see(|a| a.tour.is_some() && a.screen == Screen::Edit)>
                         <tour::Tour cx />

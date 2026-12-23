@@ -42,8 +42,8 @@ const PAGES: [(&str, &str, &str, &str, &str, &str); 5] = [
         "#open-menu",
         "Lo demás está en el menú",
         "The rest is in the menu",
-        "Ejemplos listos para abrir, tus materias, microcontroladores con su programa y tus proyectos.",
-        "Ready-made examples, your courses, microcontrollers with their programs and your projects.",
+        "Ejemplos explicados, microcontroladores con su programa y tus proyectos. En Aprender hay lecciones cortas que revisan cada paso.",
+        "Explained examples, microcontrollers with their programs and your projects. Learn has short lessons that check every step.",
     ),
 ];
 
@@ -71,9 +71,9 @@ pub fn Tour(cx: Cx) -> impl IntoView {
                     <p>{t(p.4, p.5)}</p>
                     <div>
                         <span>{format!("{} {} {}", i + 1, t("de", "of"), PAGES.len())}</span>
-                        {(!last).then(|| view! { <button class="btn" on:click=move |_| go(None)>{t("Saltar", "Skip")}</button> })}
-                        <button class="btn main" on:click=move |_| go((!last).then_some(i + 1))>
-                            {if last { t("Empezar", "Start") } else { t("Siguiente", "Next") }}
+                        <button class="btn" on:click=move |_| go(None)>{if last { t("Cerrar", "Close") } else { t("Saltar", "Skip") }}</button>
+                        <button class="btn main" on:click=move |_| if last { cx.act(|a| a.start_lesson(0)) } else { go(Some(i + 1)) }>
+                            {if last { t("Ir a la primera lección", "Go to the first lesson") } else { t("Siguiente", "Next") }}
                         </button>
                     </div>
                 </section>

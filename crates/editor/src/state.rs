@@ -4,6 +4,7 @@ use crate::{
     file,
     host::Host,
     instruments::{Inst, Kind},
+    learn::Guide,
     sim::Sim,
     study::Study,
     view::View,
@@ -34,7 +35,7 @@ pub enum Tool {
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum Section {
     Start,
-    Subjects,
+    Learn,
     Projects,
     Examples,
     Library,
@@ -50,7 +51,7 @@ pub enum Section {
 }
 pub const SECTIONS: [(Section, (&str, &str)); 14] = [
     (Section::Start, ("Inicio", "Start")),
-    (Section::Subjects, ("Materias", "Courses")),
+    (Section::Learn, ("Aprender", "Learn")),
     (Section::Projects, ("Proyectos", "Projects")),
     (Section::Examples, ("Ejemplos", "Examples")),
     (Section::Library, ("Componentes", "Parts")),
@@ -94,6 +95,12 @@ pub struct Prefs {
     /// What shows under the program, and how tall it is.
     pub under: Under,
     pub under_h: f32,
+    /// Explain each part in its details.
+    pub about: bool,
+    /// Two fingers zoom the drawing instead of the whole page.
+    pub pinch_sheet: bool,
+    /// Lessons finished.
+    pub learned: BTreeSet<String>,
 }
 
 /// The lower half of the program window.
@@ -139,6 +146,9 @@ impl Default for Prefs {
             code_px: 13.0,
             under: Under::Nothing,
             under_h: 190.0,
+            about: true,
+            pinch_sheet: false,
+            learned: BTreeSet::new(),
         }
     }
 }
@@ -229,6 +239,8 @@ pub struct App {
     pub sim: Sim,
     pub touch: bool,
     pub narrow: bool,
+    /// A phone on its side: tools down the left and panels on the right.
+    pub flat: bool,
     pub real_for: Option<(String, Vec<&'static str>)>,
     pub toast: Option<(String, f64)>,
     pub time: f64,
@@ -242,6 +254,10 @@ pub struct App {
     pub menu: Option<(f32, f32)>,
     /// Page of the first tour, if it is on screen.
     pub tour: Option<usize>,
+    /// The lesson or explanation over the sheet, whether it is unfolded, and how tall it is on screen.
+    pub guide: Option<Guide>,
+    pub unfold: bool,
+    pub guide_h: f32,
     pub inst: Inst,
     pub study: Study,
     pub spice: String,
@@ -297,6 +313,7 @@ impl App {
             sim: Sim::default(),
             touch,
             narrow: false,
+            flat: false,
             real_for: None,
             toast: None,
             time: 0.0,
@@ -306,6 +323,9 @@ impl App {
             spent: false,
             menu: None,
             tour: None,
+            guide: None,
+            unfold: true,
+            guide_h: 0.0,
             inst: Inst::default(),
             study: Study::default(),
             spice: String::new(),
@@ -381,6 +401,7 @@ impl App {
         self.debug = None;
         self.breaks.clear();
         self.menu = None;
+        self.guide = None;
         self.inst.clear();
         self.study = Study::new(self.study.topic);
         self.armed = None;

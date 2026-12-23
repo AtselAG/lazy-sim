@@ -9,7 +9,7 @@ use cs_editor::state::{Screen, Section};
 use leptos::{ev, prelude::*};
 use std::{rc::Rc, time::Duration};
 
-fn fold(s: &str) -> String {
+pub fn fold(s: &str) -> String {
     let plain = |c| match c {
         'á' => 'a',
         'é' => 'e',
@@ -55,7 +55,7 @@ pub fn groups(tab: &str, mine: Vec<String>) -> Vec<(String, Vec<String>)> {
 #[component]
 pub fn Card(cx: Cx, ty: String) -> impl IntoView {
     let title = parts::get(&ty).map_or(String::new(), |d| d.title().to_string());
-    let tip = title.clone();
+    let tip = cs_editor::learn::about(&ty).map_or(title.clone(), |s| format!("{title}: {s}"));
     let art = symbol::part(&ty);
     let kind = StoredValue::new(ty);
     let on = move || cx.see(|a| a.armed.as_ref().map_or(false, |p| kind.with_value(|t| *t == p.ty)));

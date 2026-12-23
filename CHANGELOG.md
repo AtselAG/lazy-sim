@@ -2,6 +2,14 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Las versiones siguen [SemVer](https://semver.org/lang/es/).
 
+## [5.3.0] - 2026-12-22
+
+- Sección Aprender: 8 lecciones sobre la hoja que revisan cada paso, y 14 ideas básicas explicadas.
+- Cada pieza explica qué hace, y cada ejemplo dice qué pasa y qué probar.
+- Las materias se quitaron: los 52 ejemplos ahora se ordenan en 10 temas, con buscador.
+- Distribución nueva para el celular horizontal.
+- Pellizcar acerca toda la página. En Ajustes se puede elegir que acerque solo el circuito, y en el celular hay botones para acercarlo.
+
 ## [5.2.0] - 2026-12-22
 
 - Programas paso a paso, en las dos direcciones, con variables y marcas en las líneas.

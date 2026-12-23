@@ -1,0 +1,435 @@
+@vdc
+Mantiene un voltaje fijo entre sus terminales, sin importar cuánta corriente le pidan. Úsala para alimentar el circuito; el + es la terminal larga.
+Keeps a fixed voltage between its terminals, however much current is drawn. Use it to feed the circuit; the long line is +.
+@battery
+Como la fuente DC, pero con resistencia interna: si le pides mucha corriente, su voltaje baja, igual que una pila de verdad.
+Like the DC source but with internal resistance: draw a lot of current and its voltage drops, as in a real cell.
+@rail
+Da un voltaje respecto a tierra con una sola terminal. Sirve para alimentar varios chips sin cruzar la hoja de cables.
+Gives a voltage relative to ground with a single terminal. Handy to feed several chips without wires all over the sheet.
+@isrc
+Empuja una corriente fija y pone el voltaje que haga falta. Necesita un camino cerrado: si la dejas abierta, el voltaje se dispara.
+Pushes a fixed current and sets whatever voltage that takes. It needs a closed path: left open, its voltage shoots up.
+@vac
+Voltaje que sube y baja como una senoidal. La amplitud es el pico, no el valor RMS: 170 V de pico son unos 120 V RMS.
+A voltage that swings as a sine. Its amplitude is the peak, not the RMS value: 170 V peak is about 120 V RMS.
+@vpulse
+Salta entre dos voltajes. El ciclo de trabajo es el porcentaje del tiempo que pasa arriba; así se hace PWM.
+Jumps between two voltages. The duty cycle is the share of time it stays high; that is how PWM works.
+@vtri
+Sube y baja en línea recta. Sirve para ver cómo responde un circuito a todos los voltajes, uno tras otro.
+Rises and falls in straight lines. Good to see how a circuit answers to every voltage, one after another.
+@bsrc
+Su voltaje sale de una fórmula que tú escribes, con el tiempo o con otros voltajes del circuito.
+Its voltage comes from a formula you write, using time or other voltages of the circuit.
+@ground
+El punto de 0 V. Todos los voltajes se miden contra él, así que cada circuito necesita al menos una tierra.
+The 0 V point. Every voltage is measured against it, so each circuit needs at least one ground.
+@label
+Dos etiquetas con el mismo nombre están conectadas aunque no haya cable. Sirven para que el dibujo quede limpio.
+Two labels with the same name are connected even with no wire between them. They keep the drawing clean.
+@testpoint
+Marca un nodo para medirlo con los instrumentos. No consume corriente ni cambia el circuito.
+Marks a node so the instruments can measure it. It draws no current and does not change the circuit.
+@vcvs
+Su salida es un voltaje igual a la entrada por una ganancia. Es el modelo de un amplificador ideal.
+Its output is a voltage equal to the input times a gain. It models an ideal amplifier.
+@vccs
+Su salida es una corriente proporcional al voltaje de entrada. Así se modela un transistor en pequeña señal.
+Its output is a current proportional to the input voltage. That is how a transistor is modelled for small signals.
+@resistor
+Limita la corriente. Cumple V = R · I: con el mismo voltaje, el doble de resistencia deja pasar la mitad de corriente. Convierte la energía en calor, así que revisa su potencia en watts.
+Limits current. It follows V = R · I: at the same voltage, twice the resistance lets half the current through. It turns energy into heat, so check its power in watts.
+@capacitor
+Guarda carga. Su voltaje no puede cambiar de golpe: se carga poco a poco a través de una resistencia, en un tiempo τ = R · C. En DC, ya cargado, no deja pasar corriente.
+Stores charge. Its voltage cannot jump: it charges little by little through a resistor, in a time τ = R · C. In DC, once charged, it lets no current through.
+@cpol
+Capacitor de mucha capacidad que tiene polaridad: el + va al voltaje más alto. Al revés se daña. Se usa para filtrar fuentes.
+A large capacitor with polarity: + goes to the higher voltage. Reversed, it is damaged. Used to filter supplies.
+@inductor
+Guarda energía en un campo magnético. Su corriente no puede cambiar de golpe: si la cortas, produce un pico de voltaje. Por eso los motores y relevadores llevan un diodo.
+Stores energy in a magnetic field. Its current cannot jump: cut it and it makes a voltage spike. That is why motors and relays get a diode.
+@pot
+Resistencia con una perilla. Entre los extremos vale siempre lo mismo; la terminal de en medio reparte el voltaje según la posición. Se usa como divisor ajustable.
+A resistor with a knob. Between its ends the value is fixed; the middle terminal splits the voltage by position. Used as an adjustable divider.
+@ntc
+Su resistencia baja cuando sube la temperatura. Ponla en un divisor de voltaje para leerla con un micro.
+Its resistance falls as temperature rises. Put it in a voltage divider to read it with a microcontroller.
+@ldr
+Su resistencia baja cuando recibe más luz. Ponla en un divisor de voltaje para detectar si es de día o de noche.
+Its resistance falls with more light. Put it in a voltage divider to tell day from night.
+@xfmr
+Cambia el nivel de un voltaje AC según la relación de vueltas y separa eléctricamente los dos lados. No funciona con DC.
+Changes the level of an AC voltage by its turns ratio and isolates both sides. It does not work with DC.
+@crystal
+Vibra a una frecuencia muy exacta. Da el ritmo a relojes y microcontroladores.
+Vibrates at a very exact frequency. It sets the pace of clocks and microcontrollers.
+@fuse
+Se abre cuando la corriente pasa de su valor, para proteger lo demás. Va en serie, a la entrada de la alimentación.
+Opens when the current goes over its rating, to protect the rest. It goes in series, right at the supply.
+@switch
+Abre o cierra el paso de la corriente. Haz clic en él mientras el circuito corre.
+Opens or closes the path of the current. Click it while the circuit runs.
+@button
+Conduce solo mientras lo presionas. Con un micro ponle una resistencia de pull-up o pull-down, para que el pin no quede flotando.
+Conducts only while pressed. With a microcontroller add a pull-up or pull-down resistor, so the pin is never left floating.
+@spdt
+Manda una terminal común a uno de dos caminos. Sirve para elegir entre dos fuentes o dos cargas.
+Sends a common terminal to one of two paths. Use it to choose between two sources or two loads.
+@keypad
+16 teclas en 4 filas y 4 columnas. El micro activa una fila a la vez y lee qué columna responde, así bastan 8 pines.
+16 keys in 4 rows and 4 columns. The chip drives one row at a time and reads which column answers, so 8 pins are enough.
+@tswitch
+Interruptor que cambia solo en el instante que le digas. Sirve para ver qué pasa al conectar o desconectar algo.
+A switch that flips by itself at the moment you set. Use it to see what happens when something is connected or cut.
+@relay
+Una bobina mueve un contacto: con poca corriente controlas una carga grande, y los dos circuitos quedan separados. Pon un diodo en paralelo con la bobina.
+A coil moves a contact: a small current controls a large load, and both circuits stay isolated. Put a diode across the coil.
+@diode
+Deja pasar la corriente en un solo sentido, el del triángulo. Al conducir se queda con unos 0.7 V.
+Lets current through in one direction only, the way the triangle points. While conducting it keeps about 0.7 V.
+@schottky
+Diodo que cae solo unos 0.3 V y conmuta muy rápido. Se usa en fuentes conmutadas y con motores en PWM.
+A diode that drops only about 0.3 V and switches very fast. Used in switching supplies and with PWM motors.
+@zener
+Conectado al revés mantiene un voltaje fijo entre sus terminales. Necesita una resistencia en serie que limite su corriente.
+Connected in reverse, it holds a fixed voltage across itself. It needs a series resistor to limit its current.
+@led
+Diodo que da luz. Cae de 2 a 3 V según el color y no limita su corriente: siempre lleva una resistencia. Para 10 mA, R = (Vfuente − Vled) / 0.01.
+A diode that gives light. It drops 2 to 3 V depending on colour and does not limit its own current: always add a resistor. For 10 mA, R = (Vsupply − Vled) / 0.01.
+@bridge
+Cuatro diodos que convierten AC en pulsos de un solo sentido, aprovechando las dos mitades de la onda. Se pierde la caída de dos diodos.
+Four diodes that turn AC into pulses of a single direction, using both halves of the wave. You lose the drop of two diodes.
+@npn
+Una corriente chica en la base deja pasar una grande del colector al emisor. Como interruptor va entre la carga y tierra, y la base siempre lleva resistencia.
+A small base current lets a large one flow from collector to emitter. As a switch it sits between the load and ground, and the base always needs a resistor.
+@pnp
+El espejo del NPN: conduce cuando la base está por debajo del emisor. Como interruptor va entre la alimentación y la carga.
+The mirror of the NPN: it conducts when the base is below the emitter. As a switch it sits between the supply and the load.
+@nmos
+Interruptor controlado por voltaje: conduce cuando la compuerta supera a la fuente por más de su umbral. La compuerta casi no pide corriente. Va entre la carga y tierra.
+A voltage-controlled switch: it conducts when the gate is above the source by more than its threshold. The gate takes almost no current. It sits between the load and ground.
+@pmos
+Conduce cuando la compuerta está por debajo de la fuente. Se usa para cortar la alimentación desde el lado positivo.
+Conducts when the gate is below the source. Used to cut the supply on the positive side.
+@njf,pjf
+Transistor que conduce sin voltaje en la compuerta y se va cerrando al polarizarla al revés. Su entrada casi no toma corriente, por eso se usa con señales débiles.
+A transistor that conducts with no gate voltage and closes as the gate is reverse biased. Its input takes almost no current, so it suits weak signals.
+@scr
+Diodo con disparo: un pulso en la compuerta lo enciende y sigue encendido hasta que la corriente cae casi a cero.
+A diode with a trigger: a gate pulse turns it on, and it stays on until the current falls almost to zero.
+@triac
+Como dos SCR en sentidos opuestos: conduce en ambos sentidos después del disparo. Es el corazón de un atenuador de luz.
+Like two SCRs in opposite directions: once triggered it conducts both ways. It is the heart of a light dimmer.
+@opamp
+Multiplica muchísimo la diferencia entre sus dos entradas. Con realimentación a la entrada −, ajusta su salida hasta que ambas quedan iguales. No puede pasar de su voltaje de alimentación.
+Multiplies the difference between its two inputs enormously. With feedback to the − input it moves its output until both are equal. It cannot go beyond its supply.
+@comparator
+Compara dos voltajes y dice cuál es mayor: la salida se va a un extremo o al otro.
+Compares two voltages and says which is higher: the output goes to one end or the other.
+@ne555
+Temporizador. Cambia su salida cuando el voltaje de un capacitor cruza 1/3 y 2/3 de la alimentación. Con dos resistencias y un capacitor hace un oscilador.
+A timer. It flips its output when a capacitor's voltage crosses 1/3 and 2/3 of the supply. Two resistors and a capacitor make it an oscillator.
+@vreg
+Entrega un voltaje fijo aunque la entrada varíe. La entrada debe estar unos 2 V por encima, y lo que sobra se vuelve calor.
+Delivers a fixed voltage even if the input varies. The input must be about 2 V higher, and the excess becomes heat.
+@lm317
+Regulador que mantiene 1.25 V entre su salida y su terminal de ajuste. Con dos resistencias eliges el voltaje: 1.25 · (1 + R2/R1).
+A regulator that keeps 1.25 V between its output and its adjust pin. Two resistors set the voltage: 1.25 · (1 + R2/R1).
+@opto
+Un LED enciende un fototransistor dentro del chip. Pasa la señal con luz, así que los dos lados no se tocan eléctricamente.
+An LED turns on a phototransistor inside the chip. The signal travels as light, so the two sides never touch electrically.
+@uln2003
+Siete interruptores a tierra para cargas que un micro no puede mover solo: relevadores, motores a pasos, tiras de LED. Ya trae diodos de protección.
+Seven switches to ground for loads a chip cannot drive alone: relays, stepper motors, LED strips. It already has protection diodes.
+@l293d
+Dos puentes H: hace girar un motor en ambos sentidos con señales de un micro. EN lo habilita o le da velocidad con PWM.
+Two H-bridges: turns a motor both ways from a chip's signals. EN enables it, or sets the speed with PWM.
+@logicin
+Un 0 o un 1 que cambias con un clic. Úsala como entrada para probar tus compuertas.
+A 0 or a 1 you change with a click. Use it as an input to try your gates.
+@clock
+Alterna entre 0 y 1 a un ritmo fijo. Marca el paso de flip-flops, contadores y registros.
+Alternates between 0 and 1 at a steady pace. It sets the step of flip-flops, counters and registers.
+@hexin
+Da un número de 0 a F en cuatro cables, del bit menos significativo al más significativo.
+Gives a number from 0 to F on four wires, from the least to the most significant bit.
+@buf
+Repite su entrada. Sirve para dar más corriente o para separar dos partes del circuito.
+Repeats its input. Used to give more current or to separate two parts of the circuit.
+@not
+Invierte: 0 da 1, y 1 da 0.
+Inverts: 0 gives 1, and 1 gives 0.
+@and,and3
+Da 1 solo cuando todas sus entradas son 1. Es el «y» de la lógica, una multiplicación de bits.
+Gives 1 only when every input is 1. It is the logical “and”, a multiplication of bits.
+@or,or3
+Da 1 cuando al menos una entrada es 1. Es el «o» de la lógica.
+Gives 1 when at least one input is 1. It is the logical “or”.
+@nand,nand3
+Un AND invertido: da 0 solo cuando todas las entradas son 1. Con puras NAND se puede construir cualquier circuito lógico.
+An inverted AND: gives 0 only when every input is 1. Any logic circuit can be built from NANDs alone.
+@nor
+Un OR invertido: da 1 solo cuando todas las entradas son 0. También basta por sí sola para construir cualquier lógica.
+An inverted OR: gives 1 only when every input is 0. It is also enough by itself to build any logic.
+@xor
+Da 1 cuando las entradas son distintas. Suma dos bits sin acarreo.
+Gives 1 when the inputs differ. It adds two bits without the carry.
+@xnor
+Da 1 cuando las entradas son iguales. Sirve para comparar bits.
+Gives 1 when the inputs match. Used to compare bits.
+@schmitt
+Inversor con dos umbrales: uno para subir y otro para bajar. Limpia señales lentas o con ruido.
+An inverter with two thresholds: one going up and another going down. It cleans slow or noisy signals.
+@dff
+Guarda un bit. En el flanco de subida del reloj copia D a Q, y lo mantiene hasta el siguiente flanco.
+Stores one bit. On the rising edge of the clock it copies D to Q, and holds it until the next edge.
+@jkff
+Guarda un bit. En cada flanco: J pone 1, K pone 0, y con ambos en 1 cambia al contrario.
+Stores one bit. On each edge: J sets it, K clears it, and with both at 1 it toggles.
+@tff
+Con T en 1 cambia al contrario en cada flanco, así que divide la frecuencia del reloj entre dos.
+With T at 1 it toggles on every edge, so it divides the clock frequency by two.
+@srlatch
+Memoria de un bit sin reloj: S la pone en 1 y R en 0. No actives los dos a la vez.
+A one-bit memory with no clock: S sets it and R clears it. Do not activate both at once.
+@counter4,updown4
+Suma uno en cada flanco del reloj y saca la cuenta en 4 bits, de 0 a 15. El de arriba/abajo también puede restar.
+Adds one on every clock edge and shows the count on 4 bits, from 0 to 15. The up/down one can also subtract.
+@reg4
+Cuatro flip-flops con el mismo reloj: guarda un número de 4 bits.
+Four flip-flops on the same clock: it stores a 4-bit number.
+@shift4,hc595
+En cada flanco recorre los bits un lugar y mete uno nuevo. Convierte datos en serie a paralelo: con 3 pines controlas 8 salidas.
+On each edge it moves the bits one place and takes in a new one. It turns serial data into parallel: 3 pins control 8 outputs.
+@mux2,mux4
+Elige cuál de sus entradas pasa a la salida, según los bits de selección. Es un selector controlado por números.
+Chooses which input reaches the output, according to the select bits. It is a selector controlled by numbers.
+@demux4,dec38
+Recibe un número y activa solo la salida que le corresponde. Sirve para elegir un chip o una posición de memoria.
+Takes a number and activates only the matching output. Used to select a chip or a memory position.
+@adder4
+Suma dos números de 4 bits y un acarreo de entrada. El acarreo de salida te dice si el resultado no cupo.
+Adds two 4-bit numbers and a carry in. The carry out tells you when the result did not fit.
+@cmp4
+Dice si A es mayor, igual o menor que B.
+Tells whether A is greater than, equal to or less than B.
+@bcd7
+Convierte un dígito de 0 a 9 en los siete segmentos que hay que prender para verlo.
+Turns a digit from 0 to 9 into the seven segments that must light up to show it.
+@tribuf
+Con el permiso apagado su salida queda desconectada. Así varios circuitos comparten un mismo cable, uno a la vez.
+With its enable off, the output is disconnected. That lets several circuits share one wire, one at a time.
+@dac4
+Convierte un número de 4 bits en un voltaje. Cada paso vale 1/16 del voltaje de referencia.
+Turns a 4-bit number into a voltage. Each step is 1/16 of the reference voltage.
+@alu4
+La calculadora de un procesador: suma, resta y hace operaciones lógicas con dos números. OP elige la operación.
+The calculator of a processor: adds, subtracts and does logic with two numbers. OP picks the operation.
+@ram16x4
+Guarda 16 números de 4 bits. La dirección elige cuál; con WE en 1 escribe en el flanco del reloj. Se borra al apagar.
+Stores 16 numbers of 4 bits. The address picks one; with WE at 1 it writes on the clock edge. It forgets when powered off.
+@rom16x8
+16 números de 8 bits que tú escribes y no cambian al correr. Sirve para guardar un programa o una tabla.
+16 numbers of 8 bits that you write and that never change while running. Holds a program or a table.
+@probe
+Muestra si un cable está en 0 o en 1. No afecta al circuito.
+Shows whether a wire is at 0 or 1. It does not affect the circuit.
+@hexdisp
+Muestra como un dígito de 0 a F el número que llega en cuatro cables.
+Shows the number on four wires as a digit from 0 to F.
+@seg7
+Siete LEDs en forma de 8. Cada segmento necesita su resistencia, o un decodificador que los controle.
+Seven LEDs shaped like an 8. Each segment needs its own resistor, or a decoder to drive them.
+@csum
+Suma o resta señales. Restando la salida a la referencia obtienes el error de un lazo de control.
+Adds or subtracts signals. Subtracting the output from the reference gives the error of a control loop.
+@cgain
+Multiplica la señal por un número K.
+Multiplies the signal by a number K.
+@cint
+Acumula su entrada con el tiempo: con una entrada constante, la salida sube en rampa.
+Accumulates its input over time: with a constant input, the output ramps up.
+@ctf1
+Sistema que responde poco a poco: llega al 63.2 % en un tiempo τ y casi al final en 5τ. Así se comportan un filtro RC o un motor.
+A system that responds gradually: it reaches 63.2 % in a time τ and is almost there after 5τ. An RC filter or a motor behaves this way.
+@ctf2
+Sistema que puede oscilar. ωn dice qué tan rápido y ζ qué tan amortiguado: con ζ menor que 1 se pasa de la meta, con ζ de 1 o más no.
+A system that can oscillate. ωn says how fast and ζ how damped: below 1 it overshoots, at 1 or more it does not.
+@ctf
+Escribe los coeficientes de tu H(s), de la potencia mayor a la menor, y mira su respuesta en el tiempo o en Bode.
+Write the coefficients of your H(s), highest power first, and see its response in time or in Bode.
+@cpid
+Corrige el error de tres formas: Kp según lo que falta, Ki según lo acumulado y Kd según qué tan rápido cambia. Ki quita el error final; demasiado hace oscilar.
+Corrects the error in three ways: Kp by how much is missing, Ki by what has built up and Kd by how fast it changes. Ki removes the final error; too much makes it oscillate.
+@csat
+Corta la señal en un máximo y un mínimo, como un actuador que ya no da más.
+Clips the signal at a maximum and a minimum, like an actuator that can give no more.
+@cdelay
+Entrega la señal igual, pero más tarde. Los retardos vuelven inestables a los lazos de control.
+Delivers the same signal, only later. Delays make control loops unstable.
+@cstep
+Salta de un valor a otro en el instante que elijas. Es la prueba clásica para ver cómo responde un sistema.
+Jumps from one value to another at the moment you choose. It is the classic test of how a system responds.
+@atmega328p
+El micro del Arduino Uno, sin la placa. Necesita 5 V en VCC, tierra en GND y tu programa. Cada pin da como máximo 40 mA.
+The chip of the Arduino Uno, without the board. It needs 5 V on VCC, ground on GND and your program. Each pin gives 40 mA at most.
+@atmega2560
+El micro del Arduino Mega: 86 pines de entrada y salida, 16 entradas analógicas y 6 temporizadores. Para proyectos con muchas conexiones.
+The chip of the Arduino Mega: 86 input and output pins, 16 analog inputs and 6 timers. For projects with many connections.
+@atmega32,atmega16
+Micros AVR clásicos de 40 pines. Se programan casi siempre con registros, y sus nombres difieren un poco de los del ATmega328P.
+Classic 40-pin AVR chips. They are mostly programmed with registers, whose names differ a little from the ATmega328P's.
+@attiny85
+Micro de 8 pines para proyectos chicos: 5 pines útiles, 3 de ellos analógicos.
+An 8-pin chip for small projects: 5 usable pins, 3 of them analog.
+@pic16f877a
+PIC de 40 pines muy usado en clases. Se programa en C con XC8: TRIS elige entrada o salida y PORT lee o escribe.
+A 40-pin PIC common in courses. Programmed in C with XC8: TRIS picks input or output and PORT reads or writes.
+@pic16f887
+Como el 877A, con 14 entradas analógicas. Sus pines arrancan analógicos: escribe ANSEL = 0 y ANSELH = 0 para usarlos como digitales.
+Like the 877A, with 14 analog inputs. Its pins start as analog: write ANSEL = 0 and ANSELH = 0 to use them as digital.
+@pic16f628a
+PIC de 18 pines sin convertidor analógico. Escribe CMCON = 7 para usar RA0 a RA3 como digitales.
+An 18-pin PIC with no analog converter. Write CMCON = 7 to use RA0 to RA3 as digital.
+@pic18f4550
+PIC de 40 pines con más memoria. Escribe en LAT y lee en PORT. ADCON1 = 0x0F hace digitales todos los pines.
+A 40-pin PIC with more memory. Write to LAT and read from PORT. ADCON1 = 0x0F makes every pin digital.
+@esp32
+Micro de 240 MHz con WiFi en la vida real; aquí el WiFi no se simula. Trabaja a 3.3 V: 5 V en un pin lo dañan.
+A 240 MHz chip with WiFi in real life; WiFi is not simulated here. It works at 3.3 V: 5 V on a pin damages it.
+@esp32s3
+Versión nueva del ESP32 con más pines y 20 entradas analógicas. Trabaja a 3.3 V.
+A newer ESP32 with more pins and 20 analog inputs. It works at 3.3 V.
+@esp32c3
+ESP32 chico y barato de un solo núcleo. Trabaja a 3.3 V.
+A small, cheap, single-core ESP32. It works at 3.3 V.
+@esp8266
+El antecesor del ESP32: menos pines y una sola entrada analógica. Trabaja a 3.3 V.
+The ESP32's predecessor: fewer pins and a single analog input. It works at 3.3 V.
+@stm32f103
+Micro ARM de la placa Blue Pill. Antes de usar un puerto hay que encender su reloj en RCC. Trabaja a 3.3 V.
+The ARM chip of the Blue Pill board. Before using a port you must turn on its clock in RCC. It works at 3.3 V.
+@stm32f411
+Micro ARM de la placa Black Pill, más rápido que el F103. Sus pines se configuran con MODER. Trabaja a 3.3 V.
+The ARM chip of the Black Pill board, faster than the F103. Its pins are set up with MODER. It works at 3.3 V.
+@rp2040
+El micro de la Raspberry Pi Pico: dos núcleos y 30 pines. Trabaja a 3.3 V.
+The chip of the Raspberry Pi Pico: two cores and 30 pins. It works at 3.3 V.
+@mpu6050
+Mide aceleración y giro en tres ejes, por I²C. Quieto y plano marca 1 g en Z, que es la gravedad. Arranca dormido: hay que despertarlo.
+Measures acceleration and rotation on three axes, over I²C. Still and flat it reads 1 g on Z, which is gravity. It starts asleep: wake it first.
+@bmp280
+Mide presión y temperatura por I²C. Con la presión se calcula la altitud.
+Measures pressure and temperature over I²C. Altitude is worked out from the pressure.
+@ds1307
+Reloj que lleva hora y fecha aunque el micro se apague. Se lee por I²C y guarda sus números en BCD.
+A clock that keeps time and date even when the chip is off. Read over I²C; it stores its numbers in BCD.
+@tmp36
+Da un voltaje según la temperatura: 750 mV a 25 °C y 10 mV más por cada grado.
+Gives a voltage that follows temperature: 750 mV at 25 °C and 10 mV more per degree.
+@dht22
+Manda temperatura y humedad por un solo cable. Se lee con su librería, cada 2 segundos como mucho.
+Sends temperature and humidity over one wire. Read it with its library, no more than once every 2 seconds.
+@soil
+Da un voltaje según la humedad de la tierra. Se lee con una entrada analógica.
+Gives a voltage that follows soil moisture. Read it with an analog input.
+@gas
+Da más voltaje mientras más gas detecta. El de verdad necesita calentarse antes de medir bien.
+Gives more voltage the more gas it detects. A real one must warm up before it measures well.
+@hcsr04
+Mide distancia con ultrasonido: mandas un pulso a TRIG y ECHO dura arriba lo que tardó el eco. Centímetros = microsegundos / 58.
+Measures distance with ultrasound: pulse TRIG, and ECHO stays high for as long as the echo took. Centimetres = microseconds / 58.
+@pir
+Se pone en alto cuando detecta movimiento de algo caliente, como una persona.
+Goes high when it detects something warm moving, such as a person.
+@irobst
+Detecta si hay algo enfrente por el reflejo de luz infrarroja.
+Detects something in front of it by the reflection of infrared light.
+@touch
+Botón que funciona con el roce del dedo. Entrega una señal digital limpia.
+A button that works at the touch of a finger. It gives a clean digital signal.
+@joystick
+Dos potenciómetros, uno por eje, y un botón. En el centro cada eje da la mitad del voltaje.
+Two potentiometers, one per axis, and a button. At the centre each axis gives half the voltage.
+@pbno
+Pulsador normalmente abierto: conduce solo mientras lo presionas. En tableros es el de arranque.
+Normally open push button: it conducts only while pressed. In control panels it is the start button.
+@pbnc
+Pulsador normalmente cerrado: conduce hasta que lo presionas. En tableros es el de paro.
+Normally closed push button: it conducts until pressed. In control panels it is the stop button.
+@estop
+Al presionarlo corta el circuito y se queda así hasta que lo sueltas a propósito. Va en serie con todo el control.
+Pressing it cuts the circuit and it stays that way until released on purpose. It goes in series with all the control wiring.
+@limitsw
+Interruptor que acciona una máquina al llegar a cierta posición.
+A switch pressed by a machine when it reaches a given position.
+@tonrelay
+Cierra su contacto un tiempo después de energizarlo. Sirve para arrancar cosas una tras otra.
+Closes its contact some time after being energised. Used to start things one after another.
+@toffrelay
+Cierra al energizarlo y espera un tiempo para abrir cuando se lo quitas.
+Closes when energised and waits some time to open once power is removed.
+@pilot
+Lámpara de tablero que indica si algo está encendido. Trabaja al voltaje del control.
+A panel light showing that something is on. It runs at the control voltage.
+@contactor
+Relevador grande para motores: tres contactos de potencia y uno auxiliar, que se usa para la autorretención.
+A large relay for motors: three power contacts and an auxiliary one, used to latch itself on.
+@src3
+Tres voltajes iguales separados 120°. Es la alimentación de la industria.
+Three equal voltages 120° apart. It is how industry is fed.
+@motor3
+Carga trifásica formada por resistencia y bobina en cada fase, como la ve la red. No simula el giro.
+A three-phase load with a resistance and a coil per phase, as the mains sees it. Its rotation is not simulated.
+@rgbled
+Tres LEDs en uno: rojo, verde y azul. Mezclando su brillo sale cualquier color. Cada uno lleva su resistencia.
+Three LEDs in one: red, green and blue. Mixing their brightness gives any colour. Each needs its own resistor.
+@lamp
+Foco incandescente: brilla según la potencia que recibe. Funciona en DC y en AC.
+An incandescent bulb: it glows with the power it receives. Works on DC and AC.
+@bargraph
+Ocho LEDs en fila para mostrar un nivel. Cada uno necesita su resistencia.
+Eight LEDs in a row to show a level. Each needs its own resistor.
+@neopixel
+LEDs de color que reciben órdenes por un solo cable. Cada uno toma su dato y pasa el resto al siguiente.
+Colour LEDs that take orders over a single wire. Each keeps its own data and passes the rest along.
+@lcd1602
+Pantalla de 16 letras por 2 renglones, conectada con 6 cables. El contraste se ajusta en V0.
+A display of 16 characters by 2 lines, connected with 6 wires. Contrast is set on V0.
+@lcdi2c
+La misma pantalla de 16×2 con un adaptador I²C: solo ocupa SDA y SCL. Su dirección suele ser 0x27.
+The same 16×2 display with an I²C adapter: it only needs SDA and SCL. Its address is usually 0x27.
+@oled
+Pantalla de 128×64 puntos por I²C. Dibujas en memoria y luego la mandas completa con display().
+A 128×64 dot display over I²C. You draw in memory and then send it all with display().
+@servo
+Motor que va a un ángulo y se queda ahí. El ángulo lo dice el ancho de un pulso, de unos 1 a 2 ms, que se repite cada 20 ms.
+A motor that goes to an angle and stays there. The angle comes from the width of a pulse, about 1 to 2 ms, repeated every 20 ms.
+@motor
+Gira según su voltaje. Al arrancar pide mucha más corriente que en marcha: un pin de micro no puede moverlo, usa un transistor y un diodo.
+Turns according to its voltage. It draws far more current when starting: a chip's pin cannot move it, so use a transistor and a diode.
+@stepper
+Avanza en pasos exactos al energizar sus dos bobinas en orden. Necesita un puente H por bobina.
+Moves in exact steps as its two coils are energised in order. It needs an H-bridge per coil.
+@byj48
+Motor a pasos chico con engranes. Se maneja con un ULN2003 activando cuatro fases en orden.
+A small geared stepper. Driven by a ULN2003, activating four phases in order.
+@buzzer
+Suena cuando le das voltaje. Con un micro puedes tocar tonos con tone().
+Sounds when given voltage. With a microcontroller you can play notes with tone().
+@speaker
+Convierte la señal en sonido. Tiene solo unos ohms, así que pide mucha corriente. Escúchala con el botón de bocina del osciloscopio.
+Turns the signal into sound. It has only a few ohms, so it draws a lot of current. Listen to it with the oscilloscope's speaker button.
+@voltmeter
+Mide el voltaje entre dos puntos. Se conecta en paralelo, sin abrir el circuito.
+Measures the voltage between two points. Connect it in parallel, without opening the circuit.
+@ammeter
+Mide la corriente que pasa por él. Se conecta en serie: hay que abrir el circuito y meterlo en medio. En paralelo hace corto.
+Measures the current through it. Connect it in series: open the circuit and put it in between. In parallel it is a short circuit.
+@wattmeter
+Mide potencia: combina el voltaje de la carga con la corriente que pasa por ella.
+Measures power: it combines the load's voltage with the current through it.
+@note
+Texto para explicar tu circuito. No se conecta a nada.
+Text to explain your circuit. It connects to nothing.

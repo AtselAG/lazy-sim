@@ -96,7 +96,7 @@ Todo esto lo decide `editor/src/sim.rs`. Al llegar al final, los circuitos con p
 | `sim` | Cuándo correr ngspice y qué hacer con la respuesta (`App::drive`) |
 | `instruments` | Los instrumentos, sus análisis y lo que muestra cada uno |
 | `study` | Teoría de circuitos, respuesta al escalón y minimización lógica. La matemática está en `cs-core` (`theory`, `control`, `boolean`) |
-| `courses` | La lista de materias |
+| `learn` | Lecciones que revisan cada paso, y las explicaciones de piezas, ejemplos e ideas (textos en `editor/data/`) |
 | `file` | Formato `.csim` y enlaces compartidos |
 | `code` | Colores, sangría y autocompletado del editor de programas |
 | `host` | El trait `Host`: hora, almacenamiento, motor y cuenta |

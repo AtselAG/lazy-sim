@@ -2,7 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // iPhones enlarge the page by themselves when a small text field gets the keyboard. This stops that and still lets people pinch.
+  if (/iP(hone|ad|od)/.test(navigator.userAgent)) document.querySelector('meta[name=viewport]').content += ', maximum-scale=1';
+</script>
 <title>Lazy Sim</title>
 <meta name="claude:search" content="Circuit simulator in the browser, in Spanish and English: draw a schematic with drag and drop, run it with ngspice and see voltages, moving current and waveforms on the drawing. Has an oscilloscope, Bode plot, truth tables, circuit theory tools, digital logic, control blocks and bare microcontrollers programmed in C. Similar to Tinkercad Circuits, Proteus, Multisim, Falstad or Wokwi. Dark floating panels over a dotted sheet.">
 <!--STYLE-->

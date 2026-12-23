@@ -149,11 +149,18 @@ b.w((4, 6), (7, 6));                            // cable entre dos puntos
 v.push(b.done("mio", "analog", ("Nombre", "Qué observar"), ("Name", "What to look at")));
 ```
 
-Los grupos son `analog`, `power`, `digital`, `mcu`, `control` y `auto`. `all_examples_solve` lo prueba solo.
+Los grupos son los de `TOPICS` en `editor/src/learn.rs`: `basic`, `ac`, `semis`, `power`, `digital`, `computer`, `mcu`, `io`, `control` y `auto`. `all_examples_solve` lo prueba solo.
 
-## Una materia
+Su explicación va en `editor/data/examples.txt`: `@id` y cuatro líneas, qué pasa y qué probar, primero en español y luego en inglés. La prueba `everything_is_explained` avisa si falta.
 
-Una fila en `COURSES` (`editor/src/courses.rs`): nombre, descripción, `examples` con sus `id`, `tools` con variantes de `Kind` y `tab` con la pestaña de piezas. No se toca la interfaz.
+## Una lección
+
+Una fila en `LESSONS` (`editor/src/learn.rs`): `id`, nombre, descripción, `from` con el ejemplo donde empieza (vacío para una hoja en blanco) y sus pasos. Cada paso es `step(qué hacer, qué señalar, cuándo está hecho, por qué)`. La condición es una función de `App`, así que puede mirar valores, la selección, los paneles o el resultado de la simulación. El `id` se guarda en las preferencias y no debe cambiar.
+
+## La explicación de una pieza o de una idea
+
+- Pieza: `@id` y dos líneas (español e inglés) en `editor/data/parts.txt`. Varias piezas pueden compartirla: `@and,and3`.
+- Idea: `@Título | Title` y cuatro líneas en `editor/data/ideas.txt`.
 
 ## Un microcontrolador
 

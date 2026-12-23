@@ -1,0 +1,70 @@
+@Voltaje, corriente y resistencia | Voltage, current and resistance
+Piensa en agua en una tubería. El voltaje es la presión que empuja, la corriente es cuánta agua pasa y la resistencia es qué tan angosto es el tubo.
+El voltaje se mide entre dos puntos, en volts. La corriente pasa a través de una pieza, en amperes. En la hoja, el color del cable es su voltaje y los puntos que se mueven son la corriente.
+Think of water in a pipe. Voltage is the pressure that pushes, current is how much water flows and resistance is how narrow the pipe is.
+Voltage is measured between two points, in volts. Current goes through a part, in amperes. On the sheet, a wire's colour is its voltage and the moving dots are the current.
+@Ley de Ohm: V = R · I | Ohm's law: V = R · I
+Con dos valores sacas el tercero. Una resistencia de 330 Ω con 7 V deja pasar I = 7 / 330 = 21 mA.
+Cuida los prefijos: 1 kΩ son 1000 Ω y 1 mA es 0.001 A. En los valores puedes escribir 4.7k, 100n o 10m.
+Two values give you the third. A 330 Ω resistor with 7 V across it lets I = 7 / 330 = 21 mA through.
+Mind the prefixes: 1 kΩ is 1000 Ω and 1 mA is 0.001 A. In values you can write 4.7k, 100n or 10m.
+@Tierra y nodos | Ground and nodes
+Un nodo es todo lo que está unido por cable: tiene el mismo voltaje en todas partes. Tierra es el nodo que llamamos 0 V, y los demás se miden contra él.
+Lo que entra a un nodo es igual a lo que sale (ley de corrientes de Kirchhoff). En una vuelta cerrada, los voltajes suman cero (ley de voltajes).
+A node is everything joined by wire: its voltage is the same everywhere. Ground is the node we call 0 V, and the rest are measured against it.
+What enters a node equals what leaves it (Kirchhoff's current law). Around a closed loop, voltages add up to zero (voltage law).
+@Serie y paralelo | Series and parallel
+En serie pasa la misma corriente por todas, y las resistencias se suman: 1k + 2k = 3k.
+En paralelo comparten el mismo voltaje, y el total es menor que la más chica: dos de 1k dan 500 Ω.
+In series the same current goes through all of them, and resistances add: 1k + 2k = 3k.
+In parallel they share the same voltage, and the total is less than the smallest: two of 1k give 500 Ω.
+@Potencia y calor: P = V · I | Power and heat: P = V · I
+La potencia es la energía por segundo, en watts. En una resistencia se vuelve calor: P = I² · R.
+Una resistencia común aguanta 1/4 W. Si le toca más, se quema; el simulador te avisa.
+Power is energy per second, in watts. In a resistor it becomes heat: P = I² · R.
+A common resistor stands 1/4 W. Give it more and it burns; the simulator warns you.
+@Capacitores y el tiempo: τ = R · C | Capacitors and time: τ = R · C
+Un capacitor se carga rápido al principio y cada vez más lento. En τ lleva el 63 %, en 3τ el 95 % y en 5τ se considera cargado.
+Con 1 kΩ y 1 µF, τ es 1 ms. Sirve para hacer esperas, filtrar ruido y emparejar fuentes.
+A capacitor charges fast at first and then ever more slowly. At τ it has 63 %, at 3τ 95 %, and at 5τ it counts as charged.
+With 1 kΩ and 1 µF, τ is 1 ms. Used for delays, filtering noise and smoothing supplies.
+@Corriente alterna | Alternating current
+El voltaje cambia de sentido muchas veces por segundo; esas veces son la frecuencia, en hertz. En México la casa recibe unos 127 V a 60 Hz.
+Esos 127 V son el valor RMS: el DC que calentaría lo mismo. El pico es 1.414 veces mayor, unos 180 V.
+Voltage changes direction many times a second; how many is the frequency, in hertz. Homes in Mexico get about 127 V at 60 Hz.
+Those 127 V are the RMS value: the DC that would heat the same. The peak is 1.414 times higher, about 180 V.
+@Filtros y Bode | Filters and Bode
+Un filtro deja pasar unas frecuencias y frena otras. La frecuencia de corte es donde sale el 70.7 % de la señal, que son −3 dB.
+La gráfica de Bode muestra cuánto pasa en cada frecuencia. −20 dB significa una décima parte.
+A filter lets some frequencies through and holds others back. The cut-off is where 70.7 % of the signal gets out, which is −3 dB.
+A Bode plot shows how much passes at each frequency. −20 dB means one tenth.
+@Digital: ceros y unos | Digital: zeros and ones
+Un cable digital solo tiene dos estados: cerca de 0 V es 0 y cerca de la alimentación es 1. Las compuertas combinan esos bits.
+Con 4 bits cuentas de 0 a 15, que en hexadecimal se escribe de 0 a F. Un pin sin conectar no es 0: queda flotando.
+A digital wire has only two states: near 0 V is 0 and near the supply is 1. Gates combine those bits.
+With 4 bits you count from 0 to 15, written 0 to F in hexadecimal. An unconnected pin is not 0: it floats.
+@Pull-up y pull-down | Pull-up and pull-down
+Un botón suelto no conecta a nada, y el pin leería ruido. Una resistencia de unos 10 kΩ a la alimentación (pull-up) o a tierra (pull-down) le da un valor fijo mientras tanto.
+Casi todos los micros traen un pull-up interno: pinMode(2, INPUT_PULLUP). Con él, el botón va a tierra y presionado se lee 0.
+A released button connects to nothing, and the pin would read noise. A resistor of about 10 kΩ to the supply (pull-up) or to ground (pull-down) gives it a fixed value meanwhile.
+Most chips have an internal pull-up: pinMode(2, INPUT_PULLUP). With it the button goes to ground, and pressed reads as 0.
+@PWM: brillo y velocidad | PWM: brightness and speed
+Un pin digital solo da 0 o 5 V, pero prendiéndolo y apagándolo muy rápido el promedio puede ser cualquiera. Con 25 % del tiempo arriba, el promedio es 1.25 V.
+Así se controla el brillo de un LED o la velocidad de un motor.
+A digital pin only gives 0 or 5 V, but switching it very fast the average can be anything. High 25 % of the time, the average is 1.25 V.
+That is how an LED's brightness or a motor's speed is controlled.
+@Leer un voltaje: el ADC | Reading a voltage: the ADC
+El convertidor analógico a digital cambia un voltaje por un número. Con 10 bits, 0 V es 0 y 5 V es 1023, así que cada paso vale unos 4.9 mV.
+Para regresar a volts: lectura × 5 / 1023.
+The analog-to-digital converter turns a voltage into a number. With 10 bits, 0 V is 0 and 5 V is 1023, so each step is about 4.9 mV.
+To go back to volts: reading × 5 / 1023.
+@I²C: muchos chips en dos cables | I²C: many chips on two wires
+SDA lleva los datos y SCL el ritmo. Cada dispositivo tiene una dirección, y solo contesta cuando el micro lo llama por ella.
+Los dos cables necesitan resistencias de pull-up. Si un sensor no aparece, revisa la dirección y que SDA y SCL no estén cambiados.
+SDA carries the data and SCL the pace. Each device has an address, and only answers when the chip calls it by it.
+Both wires need pull-up resistors. If a sensor does not show up, check its address and that SDA and SCL are not swapped.
+@Mi circuito no funciona | My circuit does not work
+Revisa en este orden: que haya una tierra, que la corriente tenga un camino completo de ida y vuelta, que los diodos apunten bien y que cada chip tenga alimentación.
+Luego abre Revisión del circuito en el menú: ahí salen los cables sueltos, las piezas pasadas de su límite y los errores del programa.
+Check in this order: there is a ground, the current has a complete path out and back, diodes point the right way and each chip has power.
+Then open Circuit review in the menu: it lists loose wires, parts beyond their limits and program errors.

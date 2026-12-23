@@ -36,7 +36,7 @@ pub fn list() -> Vec<Example> {
     b.p("probe", 34, 15, 0, &[("name", "C")]);
     b.p("probe", 34, 19, 0, &[("name", "Z")]);
     b.w((24, 13), (32, 15)).w((24, 15), (32, 19));
-    v.push(b.done("alu", "digital", ("ALU de 4 bits", "Cambia OP2 OP1 OP0: 000 suma, 001 resta, 010 AND, 011 OR, 100 XOR, 101 NOT A, 110 A<<1, 111 pasa B"), ("4-bit ALU", "Change OP2 OP1 OP0: 000 add, 001 subtract, 010 AND, 011 OR, 100 XOR, 101 NOT A, 110 A<<1, 111 pass B")));
+    v.push(b.done("alu", "computer", ("ALU de 4 bits", "Cambia OP2 OP1 OP0: 000 suma, 001 resta, 010 AND, 011 OR, 100 XOR, 101 NOT A, 110 A<<1, 111 pasa B"), ("4-bit ALU", "Change OP2 OP1 OP0: 000 add, 001 subtract, 010 AND, 011 OR, 100 XOR, 101 NOT A, 110 A<<1, 111 pass B")));
 
     let mut b = B::new("40m");
     hex(&mut b, "hexin", 6, 7, "10", "D");
@@ -68,7 +68,7 @@ pub fn list() -> Vec<Example> {
     hex(&mut b, "hexdisp", 60, 14, "", "Y");
     v.push(b.done(
         "regbank",
-        "digital",
+        "computer",
         (
             "Banco de 4 registros",
             "W1 W0 elige dónde escribir, WE lo permite; R1 R0 elige cuál se lee, como en un procesador",
@@ -90,7 +90,7 @@ pub fn list() -> Vec<Example> {
     bus(&mut b, u, Q, "Q");
     b.w((8, 26), (16, 18)).w((8, 30), (16, 19));
     hex(&mut b, "hexdisp", 34, 10, "", "Q");
-    v.push(b.done("ram", "digital", ("RAM: escribir y leer", "Con WE en 1, cada flanco de subida guarda D en la dirección A. Pon WE en 0 y recorre las direcciones para leer"), ("RAM: write and read", "With WE at 1, each rising edge stores D at address A. Set WE to 0 and step through the addresses to read")));
+    v.push(b.done("ram", "computer", ("RAM: escribir y leer", "Con WE en 1, cada flanco de subida guarda D en la dirección A. Pon WE en 0 y recorre las direcciones para leer"), ("RAM: write and read", "With WE at 1, each rising edge stores D at address A. Set WE to 0 and step through the addresses to read")));
 
     // Q1 Q0: 00 green, 01 yellow, 10 and 11 red. D0 = Q0', D1 = Q1 xor Q0
     let mut b = B::new("4");
@@ -144,7 +144,7 @@ pub fn list() -> Vec<Example> {
     hex(&mut b, "hexdisp", 48, 11, "", "S");
     v.push(b.done(
         "addsub",
-        "digital",
+        "computer",
         (
             "Sumador y restador",
             "M = 0 suma. M = 1 invierte B y mete un 1 de acarreo: A + B' + 1 = A − B en complemento a 2",

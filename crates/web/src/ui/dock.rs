@@ -9,10 +9,6 @@ use cs_editor::{
 };
 use leptos::{ev, html, prelude::*};
 
-pub fn name_of(k: Kind) -> &'static str {
-    KINDS.iter().find(|x| x.0 == k).map_or("", |x| t(x.1 .0, x.1 .1))
-}
-
 #[component]
 pub fn Dock(cx: Cx) -> impl IntoView {
     let fig = RwSignal::new_local(Figure::Hint(String::new()));

@@ -1,0 +1,260 @@
+@led
+La fuente empuja corriente por el interruptor, la resistencia y el LED, y regresa por tierra. El LED se queda con unos 2 V y la resistencia con el resto: (9 − 2) / 330 da unos 21 mA.
+Cambia R1 a 1k y mira cómo baja la corriente y el brillo.
+The source pushes current through the switch, the resistor and the LED, and back through ground. The LED keeps about 2 V and the resistor the rest: (9 − 2) / 330 gives about 21 mA.
+Change R1 to 1k and watch the current and the brightness fall.
+@divider
+R1 y R2 se reparten los 12 V. Solas darían 8.25 V en medio, pero R3 toma corriente de ese punto y lo baja a 7.2 V. A eso se le llama cargar el divisor.
+Sube R3 a 1M: casi no pide corriente y el voltaje regresa a 8.25 V.
+R1 and R2 share the 12 V. Alone they would give 8.25 V in the middle, but R3 takes current from that point and pulls it down to 7.2 V. That is called loading the divider.
+Raise R3 to 1M: it draws almost nothing and the voltage goes back to 8.25 V.
+@mesh2
+Dos fuentes alimentan la misma resistencia, R3. Con superposición calculas lo que aporta cada una por separado y lo sumas: 6 V de V1 más 1.5 V de V2.
+Pon V2 en 0 y comprueba que quedan solo los 6 V.
+Two sources feed the same resistor, R3. With superposition you work out what each gives on its own and add them: 6 V from V1 plus 1.5 V from V2.
+Set V2 to 0 and check that only the 6 V remain.
+@thevenin
+Visto desde R4, todo lo demás se comporta como una sola fuente de 8 V con 3 kΩ en serie. Ese es el equivalente de Thévenin.
+Prueba R4 con 1k, 3k y 10k y anota su potencia: es máxima en 3k, igual que la resistencia interna.
+Seen from R4, everything else behaves as a single 8 V source with 3 kΩ in series. That is the Thévenin equivalent.
+Try R4 at 1k, 3k and 10k and note its power: it peaks at 3k, the same as the internal resistance.
+@wheatstone
+Son dos divisores lado a lado, y el voltímetro mide la diferencia entre ellos. Cuando las dos ramas reparten igual, marca cero. Así se miden resistencias con mucha precisión.
+Pon R4 en 2k y el puente queda en equilibrio.
+Two dividers side by side, with the voltmeter reading the difference. When both branches split alike it reads zero. This is how resistances are measured very precisely.
+Set R4 to 2k and the bridge is balanced.
+@rc
+La onda cuadrada carga y descarga el capacitor a través de R1. En un tiempo τ = R · C = 1 ms llega al 63 %, y en 5 ms ya casi terminó.
+Cambia C1 a 4.7u: tarda más que cada medio ciclo y ya no alcanza a cargarse.
+The square wave charges and discharges the capacitor through R1. In a time τ = R · C = 1 ms it reaches 63 %, and after 5 ms it is almost done.
+Change C1 to 4.7u: it needs longer than each half cycle and no longer charges fully.
+@lowpass
+A baja frecuencia el capacitor casi no conduce y la señal pasa entera. A alta frecuencia la manda a tierra. El corte, 1 / (2πRC), queda en 1 kHz: ahí sale el 70.7 %.
+Abre Bode en Instrumentos y cambia C1 para mover el corte.
+At low frequency the capacitor barely conducts and the signal passes whole. At high frequency it sends it to ground. The cut-off, 1 / (2πRC), is at 1 kHz, where 70.7 % gets through.
+Open Bode in Instruments and change C1 to move the cut-off.
+@resonance
+A 1.59 kHz la bobina y el capacitor se cancelan entre sí, y solo queda R1. La corriente es máxima y el capacitor junta 10 veces el voltaje de la fuente.
+Cambia la frecuencia de V1 a 1k y mira cómo se desploma.
+At 1.59 kHz the coil and the capacitor cancel out and only R1 is left. Current peaks and the capacitor builds up 10 times the source voltage.
+Change V1's frequency to 1k and watch it collapse.
+@pfactor
+La bobina atrasa la corriente respecto al voltaje, y la fuente entrega más corriente de la que aprovecha la carga. El capacitor da justo la parte que pide la bobina.
+Cierra SW1: el factor de potencia sube de 0.6 a 0.95 y la fuente entrega menos corriente para el mismo trabajo.
+The coil makes the current lag the voltage, and the source delivers more current than the load uses. The capacitor supplies just the part the coil asks for.
+Close SW1: the power factor rises from 0.6 to 0.95 and the source delivers less current for the same work.
+@rect
+El diodo solo deja pasar la mitad positiva de la onda. C1 se carga en cada pico y alimenta a R1 mientras llega el siguiente; por eso el voltaje queda con un rizo.
+Sube C1 a 470u y el rizo casi desaparece.
+The diode only lets the positive half of the wave through. C1 charges at each peak and feeds R1 until the next one, which leaves a ripple.
+Raise C1 to 470u and the ripple almost disappears.
+@bjt
+Al cerrar SW1 entra menos de 1 mA a la base, y con eso el transistor deja pasar unos 20 mA por el LED. Está saturado: funciona como un interruptor cerrado.
+Sube R2 a 1M: la base ya no recibe suficiente y el LED queda tenue.
+Closing SW1 sends less than 1 mA into the base, and that lets about 20 mA through the LED. It is saturated: it works as a closed switch.
+Raise R2 to 1M: the base no longer gets enough and the LED turns dim.
+@opamp
+El op-amp mueve su salida hasta que su entrada − queda en 0 V. Para lograrlo, la corriente de R1 tiene que irse por R2, y sale una señal invertida y 4.7 veces mayor.
+Cambia R2 a 10k: la ganancia es −R2/R1, así que ahora vale −10.
+The op-amp moves its output until its − input sits at 0 V. For that, the current of R1 has to go through R2, and out comes an inverted signal 4.7 times larger.
+Change R2 to 10k: the gain is −R2/R1, so it is now −10.
+@ceamp
+R1 y R2 dejan al transistor a medio conducir. Los 10 mV de entrada mueven un poco la base, y esa variación sale amplificada e invertida en R3.
+Quita C1 y la ganancia se desploma, porque R4 empieza a frenar al transistor.
+R1 and R2 leave the transistor half conducting. The 10 mV input moves the base slightly, and that change comes out amplified and inverted across R3.
+Remove C1 and the gain collapses, because R4 starts to hold the transistor back.
+@555
+C1 se carga por R1 y R2 hasta 2/3 de la alimentación y luego se descarga por R2 hasta 1/3. El 555 cambia su salida en cada cruce, y el LED parpadea.
+Cambia C1 a 10u y el parpadeo se hace 10 veces más lento.
+C1 charges through R1 and R2 up to 2/3 of the supply, then discharges through R2 down to 1/3. The 555 flips its output at each crossing, and the LED blinks.
+Change C1 to 10u and it blinks 10 times slower.
+@supply
+Así es una fuente clásica: el puente endereza la AC, C1 rellena los huecos entre picos y el regulador quita lo que sobra hasta dejar 5 V parejos.
+Baja C1 a 47u: el rizo crece y, si la entrada baja demasiado, el regulador ya no puede mantener los 5 V.
+A classic power supply: the bridge straightens the AC, C1 fills the gaps between peaks and the regulator removes the excess to leave a steady 5 V.
+Lower C1 to 47u: the ripple grows and, if the input dips too far, the regulator can no longer hold 5 V.
+@relay
+Con 5 V y 50 mA en la bobina se cierra un contacto que maneja 12 V. Los dos circuitos no se tocan. D1 absorbe el pico que suelta la bobina al apagarse.
+Abre y cierra SW1. Luego borra D1 y mira el voltaje de la bobina al abrir.
+With 5 V and 50 mA in the coil, a contact that handles 12 V closes. The two circuits never touch. D1 absorbs the spike the coil releases when it turns off.
+Open and close SW1. Then delete D1 and look at the coil voltage as it opens.
+@mosfet
+El MOSFET prende y apaga el motor 500 veces por segundo. El motor no alcanza a seguir cada pulso, así que siente el promedio: eso es PWM.
+Baja el ciclo de trabajo de V1 y el motor frena. D1 le da camino a la corriente cuando el transistor se apaga.
+The MOSFET switches the motor 500 times a second. The motor cannot follow each pulse, so it feels the average: that is PWM.
+Lower V1's duty cycle and the motor slows down. D1 gives the current a path while the transistor is off.
+@adder
+Suma dos bits. XOR da la suma y AND da el acarreo, porque 1 + 1 = 10 en binario.
+Pon A y B en 1: la suma queda en 0 y el acarreo en 1.
+It adds two bits. XOR gives the sum and AND the carry, because 1 + 1 = 10 in binary.
+Set A and B to 1: the sum is 0 and the carry is 1.
+@latch
+Cada compuerta alimenta a la otra, y por eso el circuito recuerda. S pone la salida en 1, y ahí se queda aunque sueltes S.
+Pon S en 1, regrésala a 0 y mira que la salida no cambia. R la borra.
+Each gate feeds the other, and that is why the circuit remembers. S sets the output to 1, and it stays there even after S is released.
+Set S to 1, put it back to 0 and see that the output does not change. R clears it.
+@counter
+Cada flip-flop cambia una vez por cada dos flancos de su reloj, así que divide la frecuencia entre dos. Juntos cuentan 00, 01, 10, 11.
+Agrega un tercero igual, conectado a la salida del segundo, para contar hasta 7.
+Each flip-flop changes once for every two edges of its clock, so it halves the frequency. Together they count 00, 01, 10, 11.
+Add a third one, fed by the second, to count up to 7.
+@count16
+El contador suma uno en cada flanco del reloj y el display muestra sus cuatro bits como un dígito hexadecimal.
+Baja la frecuencia del reloj para seguir la cuenta con calma.
+The counter adds one on every clock edge and the display shows its four bits as a hexadecimal digit.
+Lower the clock frequency to follow the count at ease.
+@logic3
+La salida es 1 cuando A y B son 1, o cuando C es 0. Cada compuerta hace una parte de la expresión.
+Abre Tabla de verdad en Instrumentos para ver las 8 combinaciones, o Karnaugh para simplificarla.
+The output is 1 when A and B are 1, or when C is 0. Each gate does one part of the expression.
+Open Truth table in Instruments to see all 8 combinations, or Karnaugh to simplify it.
+@traffic
+Dos flip-flops guardan en qué luz va el semáforo. Las compuertas calculan la siguiente a partir de la actual: eso es una máquina de estados.
+Cambia la frecuencia del reloj para que cada luz dure más.
+Two flip-flops hold which light is on. The gates work out the next one from the current one: that is a state machine.
+Change the clock frequency to make each light last longer.
+@addsub
+Para restar se suma el complemento a 2: invertir todos los bits y sumar 1. Los XOR invierten B cuando M es 1, y M entra también como acarreo.
+Pon A = 7, B = 5 y M en 1: sale 2.
+Subtracting is adding the two's complement: invert every bit and add 1. The XORs invert B when M is 1, and M also goes in as the carry.
+Set A = 7, B = 5 and M to 1: you get 2.
+@alu
+La ALU hace todas las operaciones de un procesador con las mismas entradas. Los tres bits de OP eligen cuál sale.
+Recorre OP de 000 a 111 y compara el resultado con la cuenta hecha a mano.
+The ALU does every operation of a processor on the same inputs. The three OP bits choose which one comes out.
+Walk OP from 000 to 111 and compare the result with your own sums.
+@regbank
+Cuatro registros guardan un número cada uno. El demultiplexor decide cuál se escribe y los multiplexores cuál se lee.
+Escribe un número distinto en cada registro y luego recorre R1 R0 para leerlos.
+Four registers hold one number each. The demultiplexer picks which one is written and the multiplexers which one is read.
+Write a different number into each register, then walk R1 R0 to read them back.
+@ram
+La dirección A elige una de 16 casillas. Con WE en 1, el dato D se guarda ahí en cada flanco del reloj; con WE en 0 solo se lee.
+Guarda tres números en direcciones distintas, apaga WE y búscalos.
+Address A picks one of 16 cells. With WE at 1, data D is stored there on each clock edge; with WE at 0 it is only read.
+Store three numbers at different addresses, turn WE off and find them again.
+@cfirst
+Un sistema de primer orden se acerca a su meta cada vez más despacio. A los τ segundos lleva el 63.2 %, y en 4τ el 98 %.
+Cambia τ en B1 y mira que la forma es la misma, solo más lenta o más rápida.
+A first-order system approaches its goal ever more slowly. After τ seconds it is at 63.2 %, and after 4τ at 98 %.
+Change τ in B1 and see that the shape is the same, only slower or faster.
+@csecond
+Con poco amortiguamiento el sistema se pasa de la meta y oscila antes de quedarse quieto, como un resorte.
+Sube ζ a 0.7: casi no se pasa y se asienta rápido. Con 1 o más ya no oscila.
+With little damping the system overshoots and oscillates before settling, like a spring.
+Raise ζ to 0.7: it barely overshoots and settles fast. At 1 or more it no longer oscillates.
+@cpid
+El controlador compara la salida con la referencia y corrige el error. La parte proporcional empuja, la integral quita lo que falta y la derivativa frena.
+Pon Ki en 0: la salida se queda corta. Luego sube Kp y verás que se acerca, pero oscila más.
+The controller compares the output with the reference and corrects the error. The proportional part pushes, the integral removes what is missing and the derivative brakes.
+Set Ki to 0: the output falls short. Then raise Kp and it gets closer, but oscillates more.
+@cmotor
+Es el modelo de un motor en bloques: la parte eléctrica produce corriente, la corriente da par y el par acelera la masa. La contraelectromotriz se resta al voltaje.
+Quita la parte integral (Ki = 0) y mira cuánta velocidad falta.
+A motor as blocks: the electrical part makes current, current gives torque and torque speeds up the mass. The back-EMF is subtracted from the voltage.
+Remove the integral part (Ki = 0) and see how much speed is missing.
+@crc
+Arriba está el circuito real y abajo su función de transferencia. Las dos curvas son la misma: H(s) = 1 / (RCs + 1) describe exactamente al filtro.
+Cambia C1 a 2u y luego corrige los coeficientes de B1 para que vuelvan a coincidir.
+The real circuit is on top and its transfer function below. Both curves match: H(s) = 1 / (RCs + 1) describes the filter exactly.
+Change C1 to 2u and then fix B1's coefficients so they match again.
+@cfourier
+Una onda cuadrada es una suma de senoidales: 100, 300, 500 Hz y así. El sistema resuena en 100 Hz, deja pasar esa y borra casi todas las demás.
+Mira la entrada y la salida en Espectro.
+A square wave is a sum of sines: 100, 300, 500 Hz and so on. The system resonates at 100 Hz, lets that one through and wipes out nearly all the others.
+Look at the input and the output in Spectrum.
+@startstop
+Al presionar S2 se energiza la bobina KM1, y su contacto auxiliar queda en paralelo con el botón: aunque lo sueltes, la corriente sigue por ahí. S1 la corta.
+Presiona S2, suéltalo y luego presiona S1.
+Pressing S2 energises coil KM1, and its auxiliary contact sits in parallel with the button: release it and current still flows that way. S1 cuts it.
+Press S2, release it and then press S1.
+@delaystart
+Al cerrar SQ1 arranca el temporizador KT1. Un segundo después cierra su contacto y entra el contactor.
+Presiona el paro de emergencia: todo se apaga y hay que empezar de nuevo.
+Closing SQ1 starts timer KT1. One second later its contact closes and the contactor pulls in.
+Press the emergency stop: everything goes off and has to start over.
+@star3
+Las tres corrientes están separadas 120°, y en todo instante suman cero. Por eso el neutro no lleva corriente con una carga pareja.
+Mira las tres fases en el osciloscopio y suma sus valores en un mismo instante.
+The three currents are 120° apart and add up to zero at every moment. That is why the neutral carries nothing with a balanced load.
+Look at the three phases on the oscilloscope and add their values at one moment.
+@mblink
+setup() corre una vez y hace salida al pin 13. loop() se repite: lo prende, espera, lo apaga y espera.
+Cambia los números de delay() para que parpadee más rápido.
+setup() runs once and makes pin 13 an output. loop() repeats: turn on, wait, turn off, wait.
+Change the numbers in delay() to make it blink faster.
+@mfade
+analogWrite prende y apaga el pin cientos de veces por segundo. Tu ojo ve el promedio: con 64 de 255, una cuarta parte del brillo.
+Abre el osciloscopio en el LED y mira cómo se ensancha el pulso.
+analogWrite switches the pin hundreds of times a second. Your eye sees the average: at 64 out of 255, a quarter of the brightness.
+Open the oscilloscope on the LED and watch the pulse get wider.
+@mknob
+El potenciómetro da de 0 a 5 V, analogRead lo convierte en un número de 0 a 1023 y map() lo pasa a grados para el servo.
+Mueve RV1 mientras corre.
+The potentiometer gives 0 to 5 V, analogRead turns that into a number from 0 to 1023 and map() makes it degrees for the servo.
+Move RV1 while it runs.
+@mtiny
+Lo mismo que el parpadeo, pero hablándole directo al chip: DDRB elige si el pin es salida y PORTB le pone 1 o 0.
+Usa el paso a paso (F9) para ver cada línea.
+The same blink, talking straight to the chip: DDRB makes the pin an output and PORTB sets it to 1 or 0.
+Use step by step (F9) to see each line.
+@mstm
+Un micro ARM a 3.3 V que parpadea el LED de PC13. El programa se parece al de Arduino, pero el chip es otro.
+Abre Pines en la ventana del programa para ver qué puede hacer cada uno.
+A 3.3 V ARM chip blinking the LED on PC13. The program looks like Arduino's, but the chip is different.
+Open Pins in the program window to see what each one can do.
+@pic
+En un PIC, TRISB decide si cada pin de PORTB es entrada (1) o salida (0). __delay_ms necesita saber la velocidad del reloj, por eso está _XTAL_FREQ.
+Prende otro bit de PORTB y conéctale un LED.
+On a PIC, TRISB decides whether each pin of PORTB is an input (1) or an output (0). __delay_ms needs the clock speed, hence _XTAL_FREQ.
+Turn on another bit of PORTB and give it an LED.
+@keypad
+La librería prende una fila a la vez y revisa las columnas; el cruce dice qué tecla es.
+Abre la consola y presiona teclas en la hoja.
+The library drives one row at a time and checks the columns; the crossing tells which key it is.
+Open the console and press keys on the sheet.
+@msonar
+El micro manda un pulso al sensor y mide cuánto tarda el eco. Con la velocidad del sonido lo pasa a centímetros, y lo divide entre dos porque va y regresa.
+Mueve la distancia de US1 por debajo de 30 cm y el LED prende.
+The chip pulses the sensor and times the echo. The speed of sound turns that into centimetres, halved because it goes there and back.
+Move US1's distance below 30 cm and the LED turns on.
+@mesp
+El TMP36 da 10 mV por grado más 500 mV. El ESP32 lee ese voltaje, calcula la temperatura y prende el LED si pasa de 30 °C.
+Sube la temperatura de TS1.
+The TMP36 gives 10 mV per degree plus 500 mV. The ESP32 reads that voltage, works out the temperature and lights the LED above 30 °C.
+Raise TS1's temperature.
+@lcd
+El micro manda cada letra en dos mitades de 4 bits, y un pulso en E le dice a la pantalla cuándo leerlas.
+Cambia el texto de lcd.print en el programa.
+The chip sends each character as two halves of 4 bits, and a pulse on E tells the display when to read them.
+Change the text of lcd.print in the program.
+@clock
+El reloj y la pantalla comparten dos cables. Cada uno tiene su dirección, 0x68 y 0x27, y solo contesta cuando lo llaman por ella.
+Cambia la hora de SN1 en su panel.
+The clock and the display share two wires. Each has its own address, 0x68 and 0x27, and only answers when called by it.
+Change SN1's time in its panel.
+@tilt
+Quieto, el sensor solo siente la gravedad. Según cuánta caiga en X y cuánta en Z, atan2 calcula la inclinación.
+Mueve la aceleración X de SN1 y mira el ángulo en la consola.
+At rest the sensor only feels gravity. From how much falls on X and how much on Z, atan2 works out the tilt.
+Move SN1's X acceleration and watch the angle in the console.
+@oled
+El programa borra la memoria, dibuja la bola en su nueva posición y manda todo a la pantalla. Repetido rápido, se ve como movimiento.
+Cambia cuánto avanza la bola en cada vuelta.
+The program clears the memory, draws the ball at its new place and sends it all to the display. Repeated quickly, it looks like motion.
+Change how far the ball moves on each lap.
+@neopixel
+Un solo cable lleva el color de todos los LEDs. Cada uno se queda con los primeros 24 bits que recibe y pasa el resto.
+Baja el brillo con setBrightness.
+A single wire carries the colour of every LED. Each keeps the first 24 bits it receives and passes the rest on.
+Lower the brightness with setBrightness.
+@hbridge
+El puente H conecta el motor en un sentido o en el otro según qué entrada esté en 1. Con las dos iguales, frena.
+Usa analogWrite en EN para controlar la velocidad.
+The H-bridge connects the motor one way or the other depending on which input is at 1. With both alike, it brakes.
+Use analogWrite on EN to control the speed.
+@stepper
+El ULN2003 energiza las cuatro bobinas en orden, y el rotor avanza un paso cada vez. Invertir el orden invierte el giro.
+Cambia la espera entre pasos para ir más rápido.
+The ULN2003 energises the four coils in order, and the rotor moves one step each time. Reversing the order reverses the turn.
+Change the wait between steps to go faster.

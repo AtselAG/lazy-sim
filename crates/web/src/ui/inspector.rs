@@ -1,5 +1,5 @@
 //! What is selected: its readings, its values and what the review says about it.
-use super::{Grip, Tool};
+use super::{Grip, Icon, Tool};
 use crate::{
     cx::Cx,
     stage::key_name,
@@ -12,7 +12,10 @@ use cs_core::{
     util::*,
     wires,
 };
-use cs_editor::state::{App, Screen, Section};
+use cs_editor::{
+    learn,
+    state::{App, Screen, Section},
+};
 use leptos::{ev, prelude::*};
 use std::sync::Arc;
 
@@ -148,6 +151,21 @@ fn PartPanel(cx: Cx, id: String) -> impl IntoView {
         });
         view! { <button class="btn main wide" on:click=run>{t("Abrir el programa", "Open the program")}</button> }
     });
+    let ty = p.ty.clone();
+    let phone = cx.peek(|a| a.narrow);
+    let about = move || {
+        learn::about(&ty).map(|s| {
+            let open = Memo::new(move |_| cx.see(|a| a.prefs.about));
+            view! {
+                <div class="about" class:on=open>
+                    <button class="fold" aria-expanded=move || open.get().to_string() on:click=move |_| cx.act(|a| { a.prefs.about = !a.prefs.about; a.save_prefs() })>
+                        {t("Qué hace", "What it does")}<Icon name="down" />
+                    </button>
+                    <Show when=move || open.get()><p>{s}</p></Show>
+                </div>
+            }
+        })
+    };
     view! {
         <div class="head">
             <input class="ref" aria-label=t("Referencia", "Reference") maxlength="8" value=id.clone() on:change=rename />
@@ -157,6 +175,7 @@ fn PartPanel(cx: Cx, id: String) -> impl IntoView {
         <div class="body">
             {move || issues.get().into_iter().map(|i| issue(cx, i.0, false)).collect_view()}
             {chip}
+            {(!phone).then(&about)}
             {(!now.is_empty()).then(|| view! {
                 <h4>{t("Muévelo mientras corre", "Move it while it runs")}</h4>
                 {now.into_iter().map(field).collect_view()}
@@ -176,6 +195,7 @@ fn PartPanel(cx: Cx, id: String) -> impl IntoView {
                 <h4>{t("Valores", "Values")}</h4>
                 {rest.into_iter().map(field).collect_view()}
             })}
+            {phone.then(&about)}
         </div>
         <Edit cx />
     }

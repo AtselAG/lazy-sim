@@ -5,19 +5,19 @@
 //! - [`sim`]: when to run the engine and what to do with the answer.
 //! - [`instruments`]: measurements and the analyses behind them.
 //! - [`study`]: circuit theory, step response and logic minimisation.
-//! - [`courses`]: which examples and instruments go with each course.
+//! - [`learn`]: lessons that check each step, and explanations of parts, examples and ideas.
 //! - [`file`]: the `.csim` format, shared links and imports.
 //! - [`code`]: colours and completion for the program editor.
 //!
 //! The outside world (engine, storage, account) comes in through the [`host::Host`] trait, so all
 //! of this runs in ordinary tests.
 pub mod code;
-pub mod courses;
 pub mod debug;
 pub mod file;
 pub mod host;
 pub mod instruments;
 pub mod keys;
+pub mod learn;
 pub mod pointer;
 pub mod sim;
 pub mod state;

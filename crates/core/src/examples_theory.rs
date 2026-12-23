@@ -37,7 +37,7 @@ pub fn list() -> Vec<Example> {
     );
     v.push(b.done(
         "mesh2",
-        "analog",
+        "basic",
         (
             "Dos mallas con dos fuentes",
             "Superposición: V1 aporta 6 V y V2 aporta 1.5 V a la resistencia de en medio",
@@ -66,7 +66,7 @@ pub fn list() -> Vec<Example> {
     );
     v.push(b.done(
         "thevenin",
-        "analog",
+        "basic",
         (
             "Thévenin con carga",
             "R4 es la carga: ve 8 V detrás de 3 kΩ, así que la potencia es máxima con 3 kΩ",
@@ -100,7 +100,7 @@ pub fn list() -> Vec<Example> {
     );
     v.push(b.done(
         "wheatstone",
-        "analog",
+        "basic",
         ("Puente de Wheatstone", "Pon R4 en 2 kΩ y el voltímetro marca cero: el puente queda en equilibrio"),
         ("Wheatstone bridge", "Set R4 to 2 kΩ and the voltmeter reads zero: the bridge is balanced"),
     ));
@@ -124,7 +124,7 @@ pub fn list() -> Vec<Example> {
     );
     v.push(b.done(
         "resonance",
-        "analog",
+        "ac",
         (
             "Resonancia RLC en serie",
             "A 1.59 kHz el capacitor llega a 10 veces el voltaje de la fuente (Q = 10)",
@@ -154,7 +154,7 @@ pub fn list() -> Vec<Example> {
     );
     v.push(b.done(
         "pfactor",
-        "analog",
+        "ac",
         ("Factor de potencia", "Carga con factor 0.6; cierra el interruptor y el capacitor lo sube a 0.95"),
         ("Power factor", "A load with factor 0.6; close the switch and the capacitor raises it to 0.95"),
     ));

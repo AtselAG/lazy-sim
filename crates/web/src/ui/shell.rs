@@ -319,10 +319,12 @@ fn PhoneBar(cx: Cx) -> impl IntoView {
             <button on:click=move |_| { cx.act(|a| a.clear_sel()); panel(|o| o.info = true) }>
                 <Icon name="settings" />{t("Hoja", "Sheet")}
             </button>
-            <button on:click=move |_| cx.act(|a| a.fit = true)>
-                <Icon name="fit" />{t("Centrar", "Fit")}
-            </button>
         </nav>
+        <div class="pill zoom">
+            <Tool icon="plus" name=t("Acercar", "Zoom in") run=move |_| cx.act(|a| a.zoom(1.25)) />
+            <Tool icon="minus" name=t("Alejar", "Zoom out") run=move |_| cx.act(|a| a.zoom(0.8)) />
+            <Tool icon="fit" name=t("Ver todo", "Fit") run=move |_| cx.act(|a| a.fit = true) />
+        </div>
     }
 }
 
@@ -341,7 +343,7 @@ fn Banner(cx: Cx) -> impl IntoView {
             if !a.sim.err.is_empty() {
                 return Some((a.sim.err.clone(), true));
             }
-            if a.doc.comps.is_empty() && a.armed.is_none() {
+            if a.doc.comps.is_empty() && a.armed.is_none() && a.guide.is_none() {
                 let s = if a.narrow {
                     t(
                         "Abre Piezas, toca una y luego toca la hoja",

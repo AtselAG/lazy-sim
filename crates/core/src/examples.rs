@@ -122,11 +122,6 @@ fn code(ty: &str, es: &str, en: &str) -> String {
 pub fn all() -> Vec<Example> {
     let mut v: Vec<Example> =
         serde_json::from_str(include_str!("../data/examples.json")).expect("examples.json");
-    for e in &mut v {
-        if e.g == "analog" && matches!(e.id.as_str(), "555" | "supply" | "relay") {
-            e.g = "power".into()
-        }
-    }
     let mut b = B::new("20m");
     let s = b.p("vac", 4, 8, 1, &[("amp", "1"), ("f", "1k"), ("ph", "0")]);
     b.p("resistor", 9, 6, 0, &[("r", "1.6k")]);
@@ -139,7 +134,7 @@ pub fn all() -> Vec<Example> {
     b.d.opts.win = "5m".into();
     v.push(b.done(
         "lowpass",
-        "analog",
+        "ac",
         ("Filtro pasabajas RC", "Mídelo con el instrumento Bode: corta en 1 kHz"),
         ("RC low-pass filter", "Measure it with the Bode instrument: it cuts at 1 kHz"),
     ));
@@ -179,7 +174,7 @@ pub fn all() -> Vec<Example> {
     b.d.opts.start = "steady".into();
     v.push(b.done(
         "ceamp",
-        "analog",
+        "semis",
         ("Amplificador emisor común", "Un 2N3904 real amplifica 10 mV más de 100 veces"),
         ("Common-emitter amplifier", "A real 2N3904 amplifies 10 mV more than 100 times"),
     ));
@@ -244,7 +239,7 @@ pub fn all() -> Vec<Example> {
     b.tie(l, "A", "luz").tie(r, "+", "5V").tie(r, "−", "luz");
     v.push(b.done(
         "lcd",
-        "mcu",
+        "io",
         ("ATmega328P y LCD 16×2", "El LCD se decodifica de los voltajes reales de sus pines"),
         ("ATmega328P and a 16×2 LCD", "The LCD is decoded from the real voltages on its pins"),
     ));
@@ -270,7 +265,7 @@ pub fn all() -> Vec<Example> {
     b.tie(m, "+", "Y1").tie(m, "−", "Y2");
     v.push(b.done(
         "hbridge",
-        "mcu",
+        "io",
         ("Puente H con L293D", "El motor cambia de sentido cada medio segundo"),
         ("H-bridge with an L293D", "The motor reverses every half second"),
     ));
@@ -289,7 +284,7 @@ pub fn all() -> Vec<Example> {
     b.ties(r, &[("VCC", "5V"), ("GND", "GND"), ("SDA", "SDA"), ("SCL", "SCL")]);
     v.push(b.done(
         "clock",
-        "mcu",
+        "io",
         ("Reloj con DS1307 y LCD", "Los dos comparten el bus I²C"),
         ("Clock with DS1307 and LCD", "Both share the I²C bus"),
     ));
@@ -306,7 +301,7 @@ pub fn all() -> Vec<Example> {
     b.ties(m, &[("VCC", "5V"), ("GND", "GND"), ("SDA", "SDA"), ("SCL", "SCL")]);
     v.push(b.done(
         "tilt",
-        "mcu",
+        "io",
         ("Inclinación con MPU6050", "Cambia su aceleración y mira la consola"),
         ("Tilt with MPU6050", "Change its acceleration and watch the console"),
     ));
@@ -320,7 +315,7 @@ pub fn all() -> Vec<Example> {
     b.ties(o, &[("GND", "GND"), ("VCC", "3.3V"), ("SDA", "SDA"), ("SCL", "SCL")]);
     v.push(b.done(
         "oled",
-        "mcu",
+        "io",
         ("ESP32 y pantalla OLED", "Dibuja texto y una bola que se mueve"),
         ("ESP32 and an OLED display", "Draws text and a moving ball"),
     ));
@@ -331,7 +326,7 @@ pub fn all() -> Vec<Example> {
     b.ties(n, &[("5V", "5V"), ("DIN", "tira"), ("GND", "GND")]);
     v.push(b.done(
         "neopixel",
-        "mcu",
+        "io",
         ("RP2040 y tira NeoPixel", "Un arcoíris que avanza"),
         ("RP2040 and a NeoPixel strip", "A moving rainbow"),
     ));
@@ -371,7 +366,7 @@ pub fn all() -> Vec<Example> {
     b.ties(m, &[("COM", "5V"), ("1", "F1"), ("2", "F2"), ("3", "F3"), ("4", "F4")]);
     v.push(b.done(
         "stepper",
-        "mcu",
+        "io",
         ("Motor a pasos 28BYJ-48", "Un ULN2003 mueve las cuatro fases"),
         ("28BYJ-48 stepper motor", "A ULN2003 drives the four phases"),
     ));
