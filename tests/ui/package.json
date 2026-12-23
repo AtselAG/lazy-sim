@@ -1,0 +1,14 @@
+{
+  "name": "lazy-sim-ui-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}

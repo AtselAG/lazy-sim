@@ -24,14 +24,16 @@ cargo fmt --check
 cargo test --release
 cargo test -p cs-web
 node tools/build.mjs
+(cd tests/ui && npm ci && npx playwright install chromium && npm test)
 ```
 
 - New part: a test with a value you can work out by hand, in `crates/cli/tests/regression.rs`.
 - Editor action (undo, move, queue runs): `crates/editor/tests/editor.rs`, with its test `Host`.
 - Function or library for programs: `crates/mcu/tests/lang.rs`; common classroom mistakes, `student.rs`; registers and timers, `timers.rs`.
+- What a person does on the page (place, wire, simulate, undo, edit a program, save and open): `tests/ui`, on a desktop and on a phone upright and sideways ([how](tests/ui/README.md)).
 - Fixed bug: a test that fails without the fix.
 
-In the interface, only the contrast of the themes is tested. Check your changes on a desktop, on a phone or in a narrow window, with the keyboard only and in the initial dark theme.
+The rest of the interface has no tests besides the contrast of the themes. Check your changes on a desktop, on a phone or in a narrow window, with the keyboard only and in the initial dark theme.
 
 ## Send the change
 

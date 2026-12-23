@@ -80,3 +80,18 @@ jobs:
           name: lazy-sim
           path: dist/site
           if-no-files-found: error
+
+      - name: Interface tests
+        working-directory: tests/ui
+        run: |
+          npm ci
+          npm run check
+          npx playwright install --with-deps chromium
+          npm test
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: interface-tests
+          path: tests/ui/playwright-report
+          if-no-files-found: ignore
