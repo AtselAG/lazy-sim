@@ -71,6 +71,16 @@ The program and the circuit depend on each other. Instead of advancing both step
 
 A program that does not read inputs and gets the expected supply is ready in one pass. `Cosim::power` checks in each solution when the chip starts, whether it shuts down and whether its reset is low.
 
+### Why this converges: waveform relaxation
+
+This is waveform relaxation, a known way to simulate two coupled systems with separate solvers. Each side solves the whole time window with the other side's waveforms held fixed, and they repeat until the waveforms stop changing.
+
+- **The iteration is of the Gauss-Seidel type.** ngspice always gets the pin lines the programs have just produced, not those of the previous pass. In a Jacobi iteration both sides would use the previous pass, and it would usually take more passes.
+- **Between chips it is Jacobi.** All the programs of a pass read the same ngspice solution, so what one chip writes reaches another one in the next pass. A chain of chips that answer each other needs about one pass per link.
+- **The stopping test is exact.** Pin lines are lists of `(instant, Drive)`, so they are compared for equality, without a tolerance. The voltages are not compared: if the pins are the same, so is the netlist and therefore its solution.
+- **Why it usually takes few passes.** A program only affects what comes after its reads. Once the lines agree up to an instant, the next pass reads the same values up to there and the agreement moves forward.
+- **When it does not converge.** Fast feedback, such as a pin that reads its own output through a short RC, advances only one change per pass and can reach `MAX_PASS`. The result is still shown, with a warning that the end of the run may be off. Splitting the window into shorter ones would help, but it is not done today.
+
 `Cosim` is a state machine without input or output: it returns `Step::Run(netlist)` and waits for the result in `feed`. That is why the same code works with the browser's worker and with the Node process.
 
 The interpreter works in stages: `lex.rs` (tokens and preprocessor), `comp.rs` (typed tree), `vm.rs` (execution, pins and time). `vm/` has the registers by name (`regs.rs`), the timers and interrupts (`timers.rs`) and the FreeRTOS tasks (`tasks.rs`). The timers do not advance step by step: what happened since the last time is calculated, and also when to look again. `api.rs` lists the functions, `objs.rs` the libraries, and `prelude/` what can be written in C.
